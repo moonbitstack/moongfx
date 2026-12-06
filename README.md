@@ -379,6 +379,17 @@ The worst pixel is one on an edge, where the two sides sample differently: this 
 | `Canvas::fill`, `Canvas::stroke_path`, `Canvas::clip` | Draw through a canvas |
 | `Canvas::fill_text` | Draw a run, returning the advance |
 
+### Subpackages
+
+| Package | What it provides |
+| :-- | :-- |
+| `moongfx/soft` | Software RGBA rasteriser |
+| `moongfx/gpu` | GPU vertex, index, `DrawCmd`, `PipelineDesc`, and batch encoder |
+| `moongfx/bool` | 2D polygon clipping and boolean operations (`clip_rect`, `clip_poly`, `union`, `intersect`, `diff`, `xor`) |
+| `moongfx/mesh` | Constrained Delaunay triangulation (`cdt`) over `moonmath/geom` |
+| `moongfx/fx` | Separable `box_blur`, `gauss_blur`, and `drop_shadow` on masks |
+| `moongfx/text` | Text alignment, word/char wrapping (`layout_text`), and `FontFace` over `moonfont` |
+
 ## What it is not
 
 No window, no event loop, no device. This is the drawing half of a UI toolkit: it turns paths, glyphs and paints into pixels or into a batch, and leaves the pixels to whoever owns a window and the batch to whoever owns a GPU.

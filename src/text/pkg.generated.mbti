@@ -1,0 +1,56 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moongfx/text"
+
+import {
+  "moonbitstack/moonfont",
+  "moonbitstack/moongfx",
+}
+
+// Values
+pub fn layout_text(&@moongfx.GlyphSource, String, Float, TextBox) -> Array[Line]
+
+pub fn wrap_lines(&@moongfx.GlyphSource, String, Float, Float, wrap? : Wrap) -> Array[String]
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub(all) enum Align {
+  Left
+  Center
+  Right
+}
+
+pub struct FontFace {
+  face : @moonfont.Face
+}
+pub fn FontFace::new(@moonfont.Face) -> Self
+pub impl @moongfx.GlyphSource for FontFace
+
+#derive(Eq)
+pub(all) struct Line {
+  text : String
+  x : Float
+  y : Float
+  width : Float
+}
+
+#derive(Eq)
+pub(all) struct TextBox {
+  width : Float
+  line_height : Float
+  align : Align
+  wrap : Wrap
+}
+pub fn TextBox::new(Float, line_height? : Float, align? : Align, wrap? : Wrap) -> Self
+
+#derive(Eq)
+pub(all) enum Wrap {
+  NoWrap
+  Word
+  Char
+}
+
+// Type aliases
+
+// Traits

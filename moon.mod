@@ -1,6 +1,6 @@
 name = "moonbitstack/moongfx"
 
-version = "0.0.1"
+version = "0.1.0"
 
 readme = "README.md"
 
@@ -36,7 +36,8 @@ description = "Two-dimensional drawing for MoonBit: paths, fill and stroke tesse
 source = "src"
 
 import {
-  "moonbitstack/moonimage@0.2.1",
-  "moonbitstack/moonmath@0.2.1",
-  "moonbitstack/moonrgba@0.2.1",
+  "moonbitstack/moonfont@0.1.0",
+  "moonbitstack/moonimage@0.2.2",
+  "moonbitstack/moonmath@0.3.0",
+  "moonbitstack/moonrgba@0.2.2",
 }

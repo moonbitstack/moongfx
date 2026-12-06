@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moongfx/fx"
+
+import {
+  "moonbitstack/moongfx",
+}
+
+// Values
+pub fn box_blur(@moongfx.Mask, Int32) -> @moongfx.Mask
+
+pub fn drop_shadow(@moongfx.Mask, Int32, Int32, Double) -> @moongfx.Mask
+
+pub fn gauss_blur(@moongfx.Mask, Double) -> @moongfx.Mask
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

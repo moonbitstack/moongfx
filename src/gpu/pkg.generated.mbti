@@ -5,6 +5,7 @@ import {
   "moonbitlang/core/debug",
   "moonbitstack/moongfx",
   "moonbitstack/moonmath",
+  "moonbitstack/moonrgba",
 }
 
 // Values
@@ -36,6 +37,18 @@ pub fn BatchBuilder::mask_quad(Self, @moongfx.Bounds, @moongfx.Quad, @moongfx.Pa
 pub fn BatchBuilder::new() -> Self
 pub fn BatchBuilder::set_clip(Self, Int32) -> Unit
 
+#derive(Eq)
+pub(all) struct ColorVertex {
+  x : Float
+  y : Float
+  u : Float
+  v : Float
+  r : Float
+  g : Float
+  b : Float
+  a : Float
+}
+
 #derive(@debug.Debug)
 pub(all) struct DrawCall {
   first : Int32
@@ -43,6 +56,28 @@ pub(all) struct DrawCall {
   paint : @moongfx.Paint
   texture : Texture
   clip : Int32
+}
+
+#derive(Eq)
+pub(all) struct DrawCmd {
+  first_index : Int32
+  index_count : Int32
+  clip : @moongfx.Bounds?
+  pipeline : PipelineDesc
+}
+
+pub struct Encode {
+  vertices : Array[ColorVertex]
+  indices : Array[Int32]
+  cmds : Array[DrawCmd]
+}
+pub fn Encode::new() -> Self
+pub fn Encode::push_triangles(Self, Array[@moongfx.Triangle], @moonrgba.Color, clip? : @moongfx.Bounds?) -> Unit
+
+#derive(Eq)
+pub(all) struct PipelineDesc {
+  textured : Bool
+  blend_alpha : Bool
 }
 
 #derive(Eq, @debug.Debug)
