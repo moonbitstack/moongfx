@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>moongfx</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles/theme.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <img src="./assets/logo.svg" alt="moongfx" />
+        <span>moongfx</span>
+      </a>
+      <div class="controls">
+        <button class="pill" data-theme-btn="system" data-zh="跟随系统" data-en="System">跟随系统</button>
+        <button class="pill" data-theme-btn="light" data-zh="浅色" data-en="Light">浅色</button>
+        <button class="pill" data-theme-btn="dark" data-zh="暗色" data-en="Dark">暗色</button>
+        <button class="pill" data-theme-btn="scheduled" data-zh="定时" data-en="Scheduled">定时</button>
+        <button class="pill" data-lang-btn="zh">中文</button>
+        <button class="pill" data-lang-btn="en">EN</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>moongfx</h1>
+        <p data-zh="二维光栅化与几何引擎：贝塞尔扁平化、描边与三角剖分、字形图集、布尔裁剪、滤波与 moonsurf/soft 像素渲染。" data-en="2D rasterizer and geometry engine for MoonBit: path tessellation, glyph atlas, boolean ops, blur FX, and moonsurf/soft pixels.">二维光栅化与几何引擎：贝塞尔扁平化、描边与三角剖分、字形图集、布尔裁剪、滤波与 moonsurf/soft 像素渲染。</p>
+        <div class="stats">
+          <span class="stat"><span data-zh="版本：" data-en="Version: ">版本：</span><strong id="mod-version">-</strong></span>
+          <span class="stat"><span data-zh="子包：" data-en="Packages: ">子包：</span><strong id="pkg-count">-</strong></span>
+          <span class="stat"><span data-zh="公开项：" data-en="API: ">公开项：</span><strong id="api-count">-</strong></span>
+        </div>
+      </div>
+      <div class="loupe-panel">
+        <div class="loupe-row">
+          <strong data-zh="16x 亚像素覆盖放大镜" data-en="16x Subpixel Coverage Loupe">16x 亚像素覆盖放大镜</strong>
+          <div>
+            <button class="pill active" data-mode="rgba">RGBA</button>
+            <button class="pill" data-mode="coverage">Coverage</button>
+            <button class="pill" data-mode="wire">Wireframe</button>
+          </div>
+        </div>
+        <canvas id="loupe-canvas" width="288" height="192"></canvas>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3 data-zh="三角剖分与布尔" data-en="Tessellation & Bool">三角剖分与布尔</h3>
+        <p data-zh="NonZero/EvenOdd 填充、圆角描边、Sutherland-Hodgman 裁剪与约束 Delaunay 剖分（moongfx/mesh）。" data-en="NonZero/EvenOdd fill, stroke expansion, polygon clipping, and constrained Delaunay triangulation.">NonZero/EvenOdd 填充、圆角描边、Sutherland-Hodgman 裁剪与约束 Delaunay 剖分（moongfx/mesh）。</p>
+      </article>
+      <article class="card">
+        <h3 data-zh="字形图集与排版" data-en="Atlas & Text">字形图集与排版</h3>
+        <p data-zh="Shelf 货架图集缓存与 moonfont 字形接入，支持对齐与自动断行（moongfx/text）。" data-en="Shelf glyph atlas cache with moonfont integration and text wrapping (moongfx/text).">Shelf 货架图集缓存与 moonfont 字形接入，支持对齐与自动断行（moongfx/text）。</p>
+      </article>
+      <article class="card">
+        <h3 data-zh="SoftSurfBackend" data-en="SoftSurfBackend">SoftSurfBackend</h3>
+        <p data-zh="直接实现 moonsurf/spec.Backend，将 Semantic/Draw2D 帧光栅化为 RGBA 像素缓冲。" data-en="Implements moonsurf/spec.Backend, rasterizing frames directly into RGBA buffers.">直接实现 moonsurf/spec.Backend，将 Semantic/Draw2D 帧光栅化为 RGBA 像素缓冲。</p>
+      </article>
+    </section>
+
+    <section class="workshop">
+      <h2 data-zh="API 索引" data-en="API Reference">API 索引</h2>
+      <div class="api-controls">
+        <input id="api-search" class="api-search" type="search" placeholder="Filter symbols..." />
+      </div>
+      <div id="api-list" class="api-list"></div>
+    </section>
+  </div>
+  <script>
+    window.initWorkshop = () => {
+      const cv = document.getElementById("loupe-canvas");
+      if (!cv) return;
+      const ctx = cv.getContext("2d");
+      let mode = "rgba";
+      const draw = () => {
+        ctx.fillStyle = "#0b111b";
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        const cell = 16;
+        const cx = 9, cy = 6, rad = 4.2;
+        for (let y = 0; y < 12; y++) {
+          for (let x = 0; x < 18; x++) {
+            const d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy);
+            const cov = Math.max(0, Math.min(1, rad + 0.5 - d));
+            if (mode === "rgba") {
+              ctx.fillStyle = `rgba(56, 189, 248, ${cov.toFixed(2)})`;
+              ctx.fillRect(x * cell + 1, y * cell + 1, cell - 2, cell - 2);
+            } else if (mode === "coverage") {
+              const g = Math.round(cov * 255);
+              ctx.fillStyle = `rgb(${g},${g},${g})`;
+              ctx.fillRect(x * cell + 1, y * cell + 1, cell - 2, cell - 2);
+            }
+            ctx.strokeStyle = "rgba(148,163,184,0.22)";
+            ctx.strokeRect(x * cell, y * cell, cell, cell);
+          }
+        }
+        if (mode === "wire" || mode === "rgba") {
+          ctx.strokeStyle = "#f8fafc";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(cx * cell, cy * cell, rad * cell, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      };
+      document.querySelectorAll("[data-mode]").forEach((b) => {
+        b.addEventListener("click", () => {
+          mode = b.dataset.mode;
+          document.querySelectorAll("[data-mode]").forEach((x) => x.classList.toggle("active", x === b));
+          draw();
+        });
+      });
+      draw();
+    };
+  </script>
+  <script src="./scripts/site.js"></script>
+</body>
+</html>
