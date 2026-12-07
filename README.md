@@ -1,17 +1,19 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" alt="moongfx" width="84" height="84" />
+  <img src="docs/assets/logo.svg" alt="moongfx: a continuous Bézier stroke dissolving into pixel cells" width="96" height="96" />
   <h1>moongfx</h1>
-  <p><b>Two-dimensional drawing for MoonBit: paths, fill and stroke tessellation, a glyph atlas, and a software rasteriser that reads back the pixels it drew.</b></p>
+  <p><b>Continuous curves, exact pixel coverage.</b><br />
+  Two-dimensional drawing for MoonBit: Bézier paths, fill and stroke tessellation,<br />
+  a shelf glyph atlas, GPU batches, and a software rasteriser that reads back the pixels it drew.</p>
   <p>
-    <a href="https://moonbitstack.github.io/moongfx/">Foundry</a> ·
+    <a href="https://moonbitstack.github.io/moongfx/">Plate</a> ·
     <a href="https://moonbitstack.github.io/moongfx/guide.html">Guide</a> ·
     <a href="https://moonbitstack.github.io/moongfx/api.html">API</a> ·
     <a href="https://mooncakes.io/docs/moonbitstack/moongfx">mooncakes</a>
   </p>
+  <p><code>moon add moonbitstack/moongfx</code></p>
 </div>
 
 <p align="center">
-  <a href="#install">Install</a> ·
   <a href="#a-first-drawing">First drawing</a> ·
   <a href="#paths">Paths</a> ·
   <a href="#filling">Filling</a> ·
