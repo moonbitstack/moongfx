@@ -3,316 +3,142 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>API Reference — moongfx</title>
-  <meta name="description" content="Complete API reference for moongfx generated from pkg.generated.mbti and source doc comments." />
+  <title>API reference — moongfx</title>
+  <meta name="description" content="Every public declaration of moongfx, generated from pkg.generated.mbti and the source doc comments." />
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles/foundry.css" />
-  <script src="./scripts/foundry.js"></script>
+  <link rel="stylesheet" href="./styles/plate.css" />
+  <script src="./scripts/plate.js"></script>
 </head>
 <body>
-  <div class="ruler-top" aria-hidden="true">
-    <div class="ruler-ticks">
-      <span>0px</span><span>128px</span><span>256px</span><span>384px</span><span>512px</span><span>640px</span><span>768px</span><span>896px</span>
-    </div>
-    <span class="coord-readout" id="cursor-coords">(0, 0) px</span>
+  <div class="rail" aria-hidden="true">
+    <div class="rail-fill"></div>
+    <span class="rail-lab">reference</span>
   </div>
 
-  <header class="foundry-bar">
-    <div class="foundry-bar-inner">
-      <a class="foundry-brand" href="./" aria-label="moongfx home">
-        <img src="./assets/logo.svg" alt="" width="28" height="28" />
-        <span class="foundry-brand-word">moongfx</span>
+  <header class="masthead">
+    <div class="masthead-in">
+      <a class="brand" href="./" aria-label="moongfx home">
+        <img src="./assets/logo.svg" alt="" width="34" height="34" />
+        <span class="brand-name">moongfx</span>
       </a>
-      <nav class="foundry-nav" aria-label="Primary">
-        <a href="./" data-en="Foundry" data-zh="光栅工坊">Foundry</a>
-        <a href="./guide.html" data-en="Guide" data-zh="进阶指南">Guide</a>
-        <a href="./api.html" aria-current="page" data-en="API" data-zh="接口参考">API</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./"><i>01</i><span data-en="Plate" data-zh="光栅版">Plate</span></a>
+        <a href="./guide.html"><i>02</i><span data-en="Guide" data-zh="指南">Guide</span></a>
+        <a href="./api.html" aria-current="page"><i>03</i><span data-en="API" data-zh="接口">API</span></a>
       </nav>
-      <div class="foundry-ctls">
-        <button class="px-btn" id="px-theme-trigger" type="button" aria-label="Theme mode">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" fill="currentColor"/><rect x="9" y="2" width="5" height="5" fill="currentColor" opacity="0.45"/><rect x="2" y="9" width="5" height="5" fill="currentColor" opacity="0.45"/><rect x="9" y="9" width="5" height="5" fill="currentColor"/></svg>
-          <span id="px-theme-label">Auto</span>
+      <div class="ctls">
+        <button class="ctl" id="theme-trigger" type="button" aria-label="Theme mode" aria-expanded="false" aria-controls="theme-pop">
+          <svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="5" height="5" fill="currentColor"/><rect x="8" y="1" width="5" height="5" fill="currentColor" opacity=".5"/><rect x="1" y="8" width="5" height="5" fill="currentColor" opacity=".5"/><rect x="8" y="8" width="5" height="5" fill="currentColor"/></svg>
+          <span id="theme-label">Auto</span>
         </button>
-        <div class="px-popover" id="px-popover" role="dialog" aria-label="Theme and timezone">
-          <div class="px-pop-lbl" data-en="Surface Mode" data-zh="底稿四态">Surface Mode</div>
-          <div class="px-pop-grid">
-            <button class="px-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
-            <button class="px-opt" type="button" data-theme-opt="light" data-en="Proof" data-zh="光学底稿">Proof</button>
-            <button class="px-opt" type="button" data-theme-opt="dark" data-en="CRT" data-zh="荧光栅格">CRT</button>
-            <button class="px-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="定时">Timed</button>
-          </div>
-          <div class="px-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
-          <select class="px-tz" id="px-tz" aria-label="Timezone"></select>
-        </div>
-        <button class="px-btn" id="lang-toggle" type="button">中文</button>
-        <a class="px-btn" href="https://github.com/moonbitstack/moongfx" aria-label="GitHub repository" title="GitHub">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <button class="ctl" id="lang-toggle" type="button" aria-label="Language">中</button>
+        <a class="ctl" href="https://github.com/moonbitstack/moongfx" aria-label="moongfx on GitHub" title="GitHub">
+          <svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         </a>
+      </div>
+      <div class="pop" id="theme-pop" role="dialog" aria-label="Theme and time zone">
+        <div class="pop-lbl" data-en="Surface" data-zh="表面">Surface</div>
+        <div class="pop-grid">
+          <button class="pop-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+          <button class="pop-opt" type="button" data-theme-opt="light" data-en="Proof" data-zh="底稿">Proof</button>
+          <button class="pop-opt" type="button" data-theme-opt="dark" data-en="Cathode" data-zh="阴极">Cathode</button>
+          <button class="pop-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="定时">Timed</button>
+        </div>
+        <div class="pop-lbl" data-en="Time zone" data-zh="时区">Time zone</div>
+        <select id="tz" aria-label="Time zone"></select>
       </div>
     </div>
   </header>
 
-  <main class="foundry-wrap">
-    <section class="sub-banner">
-      <span class="coord-tag">v0.1.0 · 8 PACKAGES · 216 DECLARATIONS</span>
-      <h1 data-en="Public API Specification" data-zh="公开接口完整索引">Public API Specification</h1>
-      <p style="margin:0;color:var(--ink-soft)" data-en="Generated directly from pkg.generated.mbti and source doc comments." data-zh="由各子包 pkg.generated.mbti 与源码文档注释自动生成。">Generated directly from <code>pkg.generated.mbti</code> and source doc comments.</p>
-    </section>
+  <main class="shell">
+    <header class="page-head">
+      <div class="kicker"><span data-en="API 03 · every public declaration" data-zh="接口 03 · 全部公开声明">API 03 · every public declaration</span></div>
+      <h1 data-en="Public reference" data-zh="公开接口参考">Public reference</h1>
+      <p><span data-en="Generated from each package's pkg.generated.mbti and the doc comments in the source. Version " data-zh="由各子包的 pkg.generated.mbti 与源码文档注释生成。版本 ">Generated from each package's <code>pkg.generated.mbti</code> and the doc comments in the source. Version </span><span data-fill="version">0.1.0</span> · <span data-fill="packages">8</span> <span data-en="packages" data-zh="个子包">packages</span> · <span data-fill="declarations">208</span> <span data-en="declarations." data-zh="条声明。">declarations.</span></p>
+    </header>
 
-    <div class="doc-grid">
-      <aside class="doc-toc">
-        <h4 data-en="Packages" data-zh="子包">Packages</h4>
-        <a href="#pkg-bool">moongfx/bool <small>(7)</small></a>
-        <a href="#pkg-fx">moongfx/fx <small>(3)</small></a>
-        <a href="#pkg-gpu">moongfx/gpu <small>(22)</small></a>
-        <a href="#pkg-mesh">moongfx/mesh <small>(2)</small></a>
-        <a href="#pkg-root">moongfx <small>(158)</small></a>
-        <a href="#pkg-soft">moongfx/soft <small>(7)</small></a>
-        <a href="#pkg-surf">moongfx/surf <small>(7)</small></a>
-        <a href="#pkg-text">moongfx/text <small>(10)</small></a>
+    <div class="api-bar">
+      <input class="api-filter" id="api-filter" type="search" aria-label="Filter declarations" placeholder="Filter by name, type or method…" data-ph-en="Filter by name, type or method…" data-ph-zh="按名称、类型或方法筛选…" />
+      <span class="api-count" id="api-count">208 declarations</span>
+    </div>
+
+    <div class="doc">
+      <aside class="spine scroll">
+        <div class="spine-lab" data-en="Packages" data-zh="子包">Packages</div>
+        <a href="#pkg-core" data-spy="pkg-core"><i>01</i><span>core</span></a>
+        <a href="#pkg-bool" data-spy="pkg-bool"><i>02</i><span>bool</span></a>
+        <a href="#pkg-fx" data-spy="pkg-fx"><i>03</i><span>fx</span></a>
+        <a href="#pkg-gpu" data-spy="pkg-gpu"><i>04</i><span>gpu</span></a>
+        <a href="#pkg-mesh" data-spy="pkg-mesh"><i>05</i><span>mesh</span></a>
+        <a href="#pkg-soft" data-spy="pkg-soft"><i>06</i><span>soft</span></a>
+        <a href="#pkg-surf" data-spy="pkg-surf"><i>07</i><span>surf</span></a>
+        <a href="#pkg-text" data-spy="pkg-text"><i>08</i><span>text</span></a>
       </aside>
-      <div>
-        <input class="px-filter" id="px-filter" type="search" placeholder="Filter types, strokes, paints, and methods..." data-placeholder-en="Filter types, strokes, paints, and methods..." data-placeholder-zh="筛选路径、描边、图集与光栅方法…" aria-label="Filter declarations" />
-                <section class="doc-section" data-pkg="moonbitstack/moongfx/bool" id="pkg-bool">
-          <div class="vp-caption"><h2 style="margin:0;font-size:1.1rem;color:var(--ink)">moonbitstack/moongfx/bool</h2><span>7 items</span></div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn clip_poly(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -&gt; Array[@moonmath.Vec2]</pre>
-            <p class="decl-doc">Clip a subject polygon against a convex CCW clip polygon (Sutherland-Hodgman).</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn clip_rect(Array[@moonmath.Vec2], @moongfx.Bounds) -&gt; Array[@moonmath.Vec2]</pre>
-            <p class="decl-doc">Clip a polygon against an axis-aligned `Bounds` rectangle.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn diff(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -&gt; Array[@moongfx.Contour]</pre>
-            <p class="decl-doc">Difference `a \ b` (outer contour `a` with reversed hole `b` when overlapping).</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn intersect(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -&gt; Array[@moongfx.Contour]</pre>
-            <p class="decl-doc">Intersection of two convex polygons, returned as an array of contours.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn signed_area(Array[@moonmath.Vec2]) -&gt; Float</pre>
-            <p class="decl-doc">Signed area of a closed polygon (positive for counter-clockwise).</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn union(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -&gt; Array[@moongfx.Contour]</pre>
-            <p class="decl-doc">Union of two polygons (returns single merged boundary if convexly overlapping, or both contours).</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn xor(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -&gt; Array[@moongfx.Contour]</pre>
-            <p class="decl-doc">Symmetric difference `a xor b` as even-odd contours.</p>
-          </div>
-        </section>
-        <section class="doc-section" data-pkg="moonbitstack/moongfx/fx" id="pkg-fx">
-          <div class="vp-caption"><h2 style="margin:0;font-size:1.1rem;color:var(--ink)">moonbitstack/moongfx/fx</h2><span>3 items</span></div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn box_blur(@moongfx.Mask, Int32) -&gt; @moongfx.Mask</pre>
-            <p class="decl-doc">Separable box blur of radius `r` on a `@moongfx.Mask`.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn drop_shadow(@moongfx.Mask, Int32, Int32, Double) -&gt; @moongfx.Mask</pre>
-            <p class="decl-doc">Offset and Gaussian-blur `mask` to produce a drop shadow mask.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn gauss_blur(@moongfx.Mask, Double) -&gt; @moongfx.Mask</pre>
-            <p class="decl-doc">Separable Gaussian blur with standard deviation `sigma`.</p>
-          </div>
-        </section>
-        <section class="doc-section" data-pkg="moonbitstack/moongfx/gpu" id="pkg-gpu">
-          <div class="vp-caption"><h2 style="margin:0;font-size:1.1rem;color:var(--ink)">moonbitstack/moongfx/gpu</h2><span>22 items</span></div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub(all) struct Batch {
-  vertices : Array[Vertex]
-  indices : Array[Int32]
-  draws : Array[DrawCall]
-}</pre>
-            <p class="decl-doc">Everything one frame needs: vertices, indices and the calls that use them. The index buffer is a triangle list in device space, wound clockwise, which is the winding a backend culls back faces by. Clips are indices into the clip masks the backend holds, not geometry: a clip in this library is coverage, and a backend multiplies it in, exactly as the software one does per pixel.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn Batch::draw_count(Self) -&gt; Int32</pre>
-            <p class="decl-doc">How many draw calls the batch holds.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn Batch::is_empty(Self) -&gt; Bool</pre>
-            <p class="decl-doc">Whether there is nothing to draw.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn Batch::new() -&gt; Self</pre>
-            <p class="decl-doc">An empty batch.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn Batch::triangle_count(Self) -&gt; Int32</pre>
-            <p class="decl-doc">How many triangles the batch holds.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub struct BatchBuilder {
-  vertices : Array[Vertex]
-  indices : Array[Int32]
-  draws : Array[DrawCall]
-  mut clip : Int32
-}</pre>
-            <p class="decl-doc">A batch under construction.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn BatchBuilder::build(Self) -&gt; Batch</pre>
-            <p class="decl-doc">The batch so far.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn BatchBuilder::fill(Self, Array[@moongfx.Triangle], @moongfx.Paint) -&gt; Unit</pre>
-            <p class="decl-doc">Add triangles painted with one paint, as a single draw call.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn BatchBuilder::image_quad(Self, @moongfx.Quad, Int32, Int32, Int32) -&gt; Unit</pre>
-            <p class="decl-doc">Add a quad that samples an entire image in `layer`.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn BatchBuilder::mask_quad(Self, @moongfx.Bounds, @moongfx.Quad, @moongfx.Paint, Int32) -&gt; Unit</pre>
-            <p class="decl-doc">Add a quad that samples `source` of a coverage texture, painted with `paint`. This is how a glyph reaches the screen: one quad, one draw call, the atlas bound as the coverage texture.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn BatchBuilder::new() -&gt; Self</pre>
-            <p class="decl-doc">A builder with no clip.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn BatchBuilder::set_clip(Self, Int32) -&gt; Unit</pre>
-            <p class="decl-doc">Record the clip every following draw call uses.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub(all) struct ColorVertex {
-  x : Float
-  y : Float
-  u : Float
-  v : Float
-  r : Float
-  g : Float
-  b : Float
-  a : Float
-}</pre>
-            <p class="decl-doc">2D colored/textured vertex `(x, y, u, v, r, g, b, a)` for GPU upload.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub(all) struct DrawCall {
-  first : Int32
-  count : Int32
-  paint : @moongfx.Paint
-  texture : Texture
-  clip : Int32
-}</pre>
-            <p class="decl-doc">One draw call: a range of the index buffer, the paint behind it, the texture it samples, and the clip in force when it was recorded.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub(all) struct DrawCmd {
-  first_index : Int32
-  index_count : Int32
-  clip : @moongfx.Bounds?
-  pipeline : PipelineDesc
-}</pre>
-            <p class="decl-doc">Indexed draw command referencing `[first_index, first_index + index_count)`.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub struct Encode {
-  vertices : Array[ColorVertex]
-  indices : Array[Int32]
-  cmds : Array[DrawCmd]
-}</pre>
-            <p class="decl-doc">Encoded GPU vertex/index/command buffer ready for `moonwgpu`.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn Encode::new() -&gt; Self</pre>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn Encode::push_triangles(Self, Array[@moongfx.Triangle], @moonrgba.Color, clip? : @moongfx.Bounds?) -&gt; Unit</pre>
-            <p class="decl-doc">Append `tris` with solid `color` and optional `clip` into a `DrawCmd`.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub(all) struct PipelineDesc {
-  textured : Bool
-  blend_alpha : Bool
-}</pre>
-            <p class="decl-doc">Pipeline blend/topology descriptor for a draw command.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub(all) enum Texture {
-  None
-  Coverage(Int32)
-  Colour(Int32)
-}</pre>
-            <p class="decl-doc">The texture a draw call samples, if any. A layer names a texture the backend has uploaded: an atlas of glyph coverage, a clip mask, or a photograph. Coverage multiplies the paint's alpha; colour replaces it. Keeping the two apart is what lets one atlas serve both a monochrome clip and a glyph.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub(all) struct Vertex {
-  position : @moonmath.Vec2
-  texcoord : @moonmath.Vec2
-}</pre>
-            <p class="decl-doc">One vertex of a batch: where it lands on the target, and where it samples. `texcoord` is in the pixel space of the texture the draw call names, so an atlas cell is `(x, y)` to `(x + width, y + height)`. A plain fill leaves it at zero and the backend ignores it.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub using @moonmath {type Vec2}</pre>
-          </div>
-        </section>
-        <section class="doc-section" data-pkg="moonbitstack/moongfx/mesh" id="pkg-mesh">
-          <div class="vp-caption"><h2 style="margin:0;font-size:1.1rem;color:var(--ink)">moonbitstack/moongfx/mesh</h2><span>2 items</span></div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn area(Array[@moongfx.Triangle]) -&gt; Float</pre>
-            <p class="decl-doc">Total signed/unsigned area of a triangle mesh.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub fn cdt(Array[@moonmath.Vec2], edges? : Array[(Int32, Int32)]) -&gt; Array[@moongfx.Triangle]</pre>
-            <p class="decl-doc">Triangulate `points` into `@moongfx.Triangle` using `moonmath/geom.delaunay`, enforcing optional constraint segments `edges`.</p>
-          </div>
-        </section>
-        <section class="doc-section" data-pkg="moonbitstack/moongfx" id="pkg-root">
-          <div class="vp-caption"><h2 style="margin:0;font-size:1.1rem;color:var(--ink)">moonbitstack/moongfx</h2><span>158 items</span></div>
-          <div class="decl-item">
+      <div class="prose api-body">
+                <section class="pkg-sec" data-pkg="moonbitstack/moongfx" id="pkg-core">
+          <div class="pkg-head"><span class="n">01</span><h2>moonbitstack/moongfx</h2><span class="ct">154 items</span></div>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub let coarse : Flatten</pre>
             <p class="decl-doc">Half a pixel: for previews and thumbnails.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn fill(Path, rule? : FillRule, flatten? : Flatten) -&gt; Array[Triangle]</pre>
             <p class="decl-doc">The path filled under `rule`, as triangles that cover exactly the inside. The flattening is the one filling needs: every subpath counts as closed. The output never overlaps itself — the plane is cut into horizontal slabs at every vertex, and each slab is filled by walking its crossings in order — so a backend can draw the triangles one by one without blending twice.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn fill_contours(Array[Contour], FillRule) -&gt; Array[Triangle]</pre>
             <p class="decl-doc">The polygons filled under `rule`. Filling closes every contour, whatever its own flag says.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub let fine : Flatten</pre>
             <p class="decl-doc">A twentieth of a pixel: for large output, where a quarter would show.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn linear(@moonmath.Vec2, @moonmath.Vec2, Gradient) -&gt; Paint</pre>
             <p class="decl-doc">A linear gradient between two points.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn measure_text(GlyphCache, StringView, Float) -&gt; Float</pre>
             <p class="decl-doc">The width `text` will take at `size`, without drawing it.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn mix(@moonrgba.Color, @moonrgba.Color, Float) -&gt; @moonrgba.Color</pre>
             <p class="decl-doc">A colour `t` of the way from `a` to `b`, in sRGB with straight alpha.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn radial(@moonmath.Vec2, Float, Gradient, focus? : @moonmath.Vec2, space? : @moonmath.Affine2) -&gt; Paint</pre>
             <p class="decl-doc">A radial gradient with the focus at the centre, which is the common case: the colour runs outwards evenly.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn rasterize(Array[Triangle], Int32, Int32) -&gt; Mask</pre>
             <p class="decl-doc">The coverage of `triangles` over a `width` by `height` target. Triangles that meet along an edge add up to full coverage rather than overshooting, and triangles that overlap saturate, so a tessellation that touches itself — a stroke's joins, say — inks its area once.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn solid(@moonrgba.Color) -&gt; Paint</pre>
             <p class="decl-doc">A paint of one colour.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub let standard : Flatten</pre>
             <p class="decl-doc">A quarter of a pixel: the default, and smooth at normal scale.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn stroke(Path, Stroke, flatten? : Flatten) -&gt; Array[Triangle]</pre>
             <p class="decl-doc">The stroke drawn along `path`, as triangles covering exactly the inked area. The outline is built first — both sides of the line, with its joins and caps — and then filled with the non-zero rule, which is what makes a tight corner or a self-crossing path come out right instead of being inked twice.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct Arc {
   centre : @moonmath.Vec2
   radius : Float
@@ -320,20 +146,24 @@
   sweep : Float
 }</pre>
             <p class="decl-doc">A circle arc kept as an arc rather than as a chain of curves, so that flattening can place points exactly where the tolerance asks for them and bounds come out exact. `start` is the radian angle of the first point, measured from +x towards +y; `sweep` is how far the arc turns, negative running the other way. A sweep of a whole turn or more is legal and closes the arc on itself.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Arc::end_point(Self) -&gt; @moonmath.Vec2</pre>
             <p class="decl-doc">The last point the arc passes through.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Arc::point_at(Self, Float) -&gt; @moonmath.Vec2</pre>
             <p class="decl-doc">The point on the arc at `angle` radians.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Arc::start_point(Self) -&gt; @moonmath.Vec2</pre>
             <p class="decl-doc">The first point the arc passes through.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub struct Atlas {
   width : Int32
   mut height : Int32
@@ -343,44 +173,54 @@
   mut occupied : Int32
 }</pre>
             <p class="decl-doc">A coverage atlas packed in shelves. Shelves are the cheapest packing that wastes little on glyphs, which are all about the same height in a run of text: a glyph goes on the first shelf tall enough with room left, and a new shelf is started below the last when none has room. Each cell keeps one pixel of padding so that a bilinear sample cannot read a neighbour. The atlas grows by doubling its height while it may, and the caller evicts by clearing it and adding back the glyphs worth keeping — a glyph cache knows which those are, an atlas does not.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Atlas::alloc(Self, Int32, Int32) -&gt; Region?</pre>
             <p class="decl-doc">A cell `width` by `height` with room for the glyph and its padding, or nothing when the atlas has no room left. The cell grows the atlas first when it may, so a caller only sees a failure once the atlas is at its largest.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Atlas::clear(Self) -&gt; Unit</pre>
             <p class="decl-doc">Throw everything away, ready for a fresh pack.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Atlas::coverage(Self, Int32, Int32) -&gt; Float</pre>
             <p class="decl-doc">The coverage at a point of the atlas.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Atlas::fullness(Self) -&gt; Float</pre>
             <p class="decl-doc">The share of the atlas in use, from zero to one.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Atlas::height(Self) -&gt; Int32</pre>
             <p class="decl-doc">The atlas height in pixels.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Atlas::new(Int32, Int32, max_height? : Int32) -&gt; Self</pre>
             <p class="decl-doc">An empty atlas.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Atlas::occupied(Self) -&gt; Int32</pre>
             <p class="decl-doc">The area spoken for, in pixels.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Atlas::width(Self) -&gt; Int32</pre>
             <p class="decl-doc">The atlas width in pixels.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Atlas::write(Self, Region, Mask) -&gt; Unit</pre>
             <p class="decl-doc">Copy a mask into the cell, and its origin into the shelf, so the atlas is ready to be sampled.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct Bounds {
   min_x : Float
   min_y : Float
@@ -388,46 +228,57 @@
   max_y : Float
 }</pre>
             <p class="decl-doc">An axis-aligned rectangle in drawing space, kept as its two corners so that a box accumulates points without needing a normalised form. An empty box has `min_x &gt; max_x`; `Bounds::nothing` builds one. Points are only added while flattening, so the empty box never reaches a rasteriser.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Bounds::add_point(Self, @moonmath.Vec2) -&gt; Self</pre>
             <p class="decl-doc">The box grown to hold `p`.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Bounds::centre(Self) -&gt; @moonmath.Vec2</pre>
             <p class="decl-doc">The point in the middle; the zero vector for an empty box.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Bounds::contains(Self, @moonmath.Vec2) -&gt; Bool</pre>
             <p class="decl-doc">Whether `p` lies in the box, borders included.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Bounds::expand(Self, Float) -&gt; Self</pre>
             <p class="decl-doc">The box grown by `amount` on every side; a negative amount shrinks it.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Bounds::height(Self) -&gt; Float</pre>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Bounds::intersect(Self, Self) -&gt; Self</pre>
             <p class="decl-doc">The overlap of two boxes, empty when they miss each other.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Bounds::is_empty(Self) -&gt; Bool</pre>
             <p class="decl-doc">Whether the box still holds nothing.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Bounds::nothing() -&gt; Self</pre>
             <p class="decl-doc">The box that holds nothing.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Bounds::union(Self, Self) -&gt; Self</pre>
             <p class="decl-doc">The smallest box holding both.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Bounds::width(Self) -&gt; Float</pre>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub struct Canvas {
   backend : &amp;Backend
   mut transform : @moonmath.Affine2
@@ -436,127 +287,156 @@
   saved_depths : Array[Int32]
 }</pre>
             <p class="decl-doc">A drawing surface you hand paths, strokes and paints to, in whatever coordinates suit you. The canvas holds the transform and the clip stack and does the geometry — moving a path into device space, tessellating it, rasterising a clip — so a backend receives only triangles and masks. That split is why the same program draws into the software rasteriser and, once one exists, into a GPU pipeline without changing a line.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::apply(Self, @moonmath.Affine2) -&gt; Unit</pre>
             <p class="decl-doc">Draw in a space moved by `affine`.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::clear(Self, @moonrgba.Color) -&gt; Unit</pre>
             <p class="decl-doc">Fill everything with one colour, replacing what was there.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::clip(Self, Path, rule? : FillRule, flatten? : Flatten) -&gt; Unit</pre>
             <p class="decl-doc">Narrow everything drawn from now on to the inside of `path`.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::device_transform(Self) -&gt; @moonmath.Affine2</pre>
             <p class="decl-doc">The transform from the coordinates the caller draws in to device pixels.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::draw_image(Self, @raster.Image, Quad, opacity? : Float) -&gt; Unit</pre>
             <p class="decl-doc">Draw an image through a quad given in the coordinates the caller draws in.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::draw_image_in(Self, @raster.Image, Bounds, opacity? : Float) -&gt; Unit</pre>
             <p class="decl-doc">Draw an image into a box, stretched to fit it.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::fill(Self, Path, Paint, rule? : FillRule, flatten? : Flatten) -&gt; Unit</pre>
             <p class="decl-doc">Fill `path` under `rule`.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::fill_circle(Self, @moonmath.Vec2, Float, Paint) -&gt; Unit</pre>
             <p class="decl-doc">Fill a circle.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::fill_rect(Self, Bounds, Paint) -&gt; Unit</pre>
             <p class="decl-doc">Fill a rectangle.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::fill_rounded_rect(Self, Bounds, Corners, Paint) -&gt; Unit</pre>
             <p class="decl-doc">Fill a rectangle with round corners.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::fill_text(Self, @moonmath.Vec2, StringView, Float, Paint, GlyphCache) -&gt; Float</pre>
             <p class="decl-doc">Draw `text` with its baseline starting at `at`, and return how far the pen moved. The size is in pixels per em of the source, the paint is applied through the glyph's coverage, and the whole run goes through the current transform, so text follows the same space as the paths around it.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::flush(Self) -&gt; Unit</pre>
             <p class="decl-doc">Let the backend do whatever it defers.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::height(Self) -&gt; Int32</pre>
             <p class="decl-doc">The height of the target in pixels.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::new(&amp;Backend) -&gt; Self</pre>
             <p class="decl-doc">A canvas drawing into `backend`, with an identity transform and no clip.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::restore(Self) -&gt; Unit</pre>
             <p class="decl-doc">Go back to the transform and clip of the matching `save`, undoing any clip pushed since.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::rotate(Self, Float) -&gt; Unit</pre>
             <p class="decl-doc">Turn the axes anticlockwise by `radians` in a space whose y points up; on a screen whose y points down the shape turns the other way, which is what the arithmetic of the space says.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::save(Self) -&gt; Unit</pre>
             <p class="decl-doc">Remember the transform and the depth of the clip stack.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::scale(Self, Float, Float) -&gt; Unit</pre>
             <p class="decl-doc">Scale both axes.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::stroke_circle(Self, @moonmath.Vec2, Float, Stroke, Paint) -&gt; Unit</pre>
             <p class="decl-doc">Stroke a circle.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::stroke_path(Self, Path, Stroke, Paint, flatten? : Flatten) -&gt; Unit</pre>
             <p class="decl-doc">Stroke `path` with `style`.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::stroke_rounded_rect(Self, Bounds, Corners, Stroke, Paint) -&gt; Unit</pre>
             <p class="decl-doc">Stroke a rectangle with round corners.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::translate(Self, Float, Float) -&gt; Unit</pre>
             <p class="decl-doc">Move the origin.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Canvas::width(Self) -&gt; Int32</pre>
             <p class="decl-doc">The width of the target in pixels.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) enum Cap {
   Butt
   Round
   Square
 }</pre>
             <p class="decl-doc">How an open end of a stroke finishes.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct Contour {
   points : Array[@moonmath.Vec2]
   closed : Bool
 }</pre>
             <p class="decl-doc">One subpath, flattened into the straight segments a tessellator or a rasteriser works on. `closed` is what the writer said, not what filling does: filling closes every contour, stroking leaves an open one open so it gets caps.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Contour::is_closed(Self) -&gt; Bool</pre>
             <p class="decl-doc">Whether the subpath was closed.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Contour::length(Self) -&gt; Int32</pre>
             <p class="decl-doc">The number of points.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Contour::points(Self) -&gt; Array[@moonmath.Vec2]</pre>
             <p class="decl-doc">The points, in drawing order.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct Corners {
   top_left : Float
   top_right : Float
@@ -564,63 +444,76 @@
   bottom_left : Float
 }</pre>
             <p class="decl-doc">How round each corner of a rounded rectangle is, in the order the corners are named rather than the order they are drawn.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Corners::none() -&gt; Self</pre>
             <p class="decl-doc">Square corners.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Corners::same(Float) -&gt; Self</pre>
             <p class="decl-doc">Every corner with the same radius.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub struct DemoFace {
   rows : Array[(Char, Array[Int32])]
 }</pre>
             <p class="decl-doc">A face whose letters are drawn on a five by seven grid, one cell a pixel at size eight. It exists so that text can be drawn, and compared against a reference, with no font file and no I/O: the outlines are rectangles, so every stage between the grid and the frame buffer is the same one a real face goes through. Capitals only — a lowercase letter is drawn as its capital.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn DemoFace::ascent(Self, Float) -&gt; Float</pre>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn DemoFace::descent(Self, Float) -&gt; Float</pre>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn DemoFace::glyph(Self, Char, Float) -&gt; Glyph?</pre>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn DemoFace::new() -&gt; Self</pre>
             <p class="decl-doc">The face.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="impl">
+            <span class="decl-kind" data-kind="impl">impl</span>
             <pre class="decl-sig" data-nocheck>pub impl GlyphSource for DemoFace</pre>
-            <p class="decl-doc">Where glyph outlines come from. The contract is deliberately at the mask: a font library parses the file, applies its hinting or its variable-font instance and hands back coverage at a size, and the atlas only has to pack it. That is also the shape a GPU backend wants, since the atlas ends up as one texture.</p>
-          </div>
-          <div class="decl-item">
+            <p class="decl-doc">The glyph drawn from the grid.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) enum FillRule {
   NonZero
   EvenOdd
 }</pre>
             <p class="decl-doc">Which points count as inside a path that crosses itself.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) enum Filter {
   Nearest
   Bilinear
 }</pre>
             <p class="decl-doc">How an image is resampled when it is drawn larger or smaller than its pixels, or through a transform.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct Flatten {
   tolerance : Float
 }</pre>
             <p class="decl-doc">How far a flattened curve may sit from the curve it replaces, in the units of the coordinates the path holds. The presets below are the ones to reach for: a quarter of a pixel looks smooth at normal scale, half a pixel is enough for a preview, and five hundredths is for output that is looked at closely.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Flatten::new(Float) -&gt; Self</pre>
             <p class="decl-doc">A tolerance of your own, in the same units as the coordinates.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct Glyph {
   mask : Mask
   left : Int32
@@ -628,8 +521,9 @@
   advance : Float
 }</pre>
             <p class="decl-doc">One glyph, already rasterised: its coverage and where that coverage sits relative to the pen. The mask is in drawing space — y down, the origin at the pen position on the baseline — which is the orientation a rasteriser produces and a backend samples, so nothing has to be flipped later.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub struct GlyphCache {
   source : &amp;GlyphSource
   atlas : Atlas
@@ -640,36 +534,44 @@
   mut resets : Int32
 }</pre>
             <p class="decl-doc">The glyphs a text run needs, rasterised once each and packed into one atlas. The cache owns the atlas, so a backend sees a single mask for every glyph in a run and a text pass costs one texture upload rather than one per letter. A glyph's rasterisation is asked of the source when it is missing, and never again while it stays in the atlas.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn GlyphCache::atlas(Self) -&gt; Atlas</pre>
             <p class="decl-doc">The atlas the glyphs live in.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn GlyphCache::entry(Self, Char, Float) -&gt; GlyphEntry?</pre>
             <p class="decl-doc">The glyph for `code` at `size` pixels per em, rasterising and packing it the first time.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn GlyphCache::hits(Self) -&gt; Int32</pre>
             <p class="decl-doc">How many glyph lookups found their glyph already packed.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn GlyphCache::mask(Self) -&gt; Mask</pre>
             <p class="decl-doc">The atlas as a mask, which is what a backend samples.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn GlyphCache::misses(Self) -&gt; Int32</pre>
             <p class="decl-doc">How many had to rasterise.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn GlyphCache::new(&amp;GlyphSource, width? : Int32, height? : Int32, max_height? : Int32) -&gt; Self</pre>
             <p class="decl-doc">A cache whose atlas starts at `width` by `height` and may grow downwards to `max_height`.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn GlyphCache::resets(Self) -&gt; Int32</pre>
             <p class="decl-doc">How many times the atlas was thrown away and rebuilt because it had no room.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct GlyphEntry {
   region : Region
   left : Int32
@@ -678,97 +580,111 @@
   mut used : Int32
 }</pre>
             <p class="decl-doc">A glyph once it is in the atlas: where its coverage sits, where it draws, and when it was last asked for.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct GlyphKey {
   code : Int32
   size : Int32
 }</pre>
             <p class="decl-doc">What a glyph is cached under: the code point and the size in quarter pixels, which is finer than any rasteriser distinguishes and coarse enough that one text run shares its glyphs.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct Gradient {
   stops : Array[Stop]
   spread : Spread
 }</pre>
             <p class="decl-doc">The colours of a gradient, shared by the linear and radial kinds.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Gradient::at(Self, Float) -&gt; @moonrgba.Color</pre>
             <p class="decl-doc">The colour of this gradient at `t`, with the spread applied.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Gradient::new(Array[Stop], spread? : Spread) -&gt; Self</pre>
             <p class="decl-doc">A gradient from a list of stops, sorted by offset so that a caller may pass them in any order.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Gradient::two(@moonrgba.Color, @moonrgba.Color) -&gt; Self</pre>
             <p class="decl-doc">A gradient between two colours, padded at both ends.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct ImagePattern {
   image : @raster.Image
   transform : @moonmath.Affine2
   filter : Filter
 }</pre>
             <p class="decl-doc">An image mapped through a transform, drawn as a fill.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub impl @debug.Debug for ImagePattern</pre>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) enum Join {
   Miter
   Bevel
   Round
 }</pre>
             <p class="decl-doc">How the outer side of a corner is filled in.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct LinearGradient {
   from : @moonmath.Vec2
   to : @moonmath.Vec2
   ramp : Gradient
 }</pre>
             <p class="decl-doc">A gradient running from one point to another.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct Mask {
   width : Int32
   height : Int32
   data : Array[Byte]
 }</pre>
             <p class="decl-doc">An eight-bit coverage map: how much of each pixel a shape covers, from zero to 255. The same type serves as a clip region and as a glyph's rasterised outline, so a backend has one thing to learn.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Mask::at(Self, Int32, Int32) -&gt; Int32</pre>
             <p class="decl-doc">The coverage at a pixel, 0 to 255.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Mask::coverage(Self, Int32, Int32) -&gt; Float</pre>
             <p class="decl-doc">The coverage at a pixel, from zero to one.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Mask::height(Self) -&gt; Int32</pre>
             <p class="decl-doc">The mask's height in pixels.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Mask::intersect(Self, Self) -&gt; Self</pre>
             <p class="decl-doc">The mask that covers only where both masks do, which is how a clip stack narrows.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Mask::new(Int32, Int32) -&gt; Self</pre>
             <p class="decl-doc">An empty mask.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Mask::set(Self, Int32, Int32, Int32) -&gt; Unit</pre>
             <p class="decl-doc">Set one pixel's coverage, clamped to the byte range.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Mask::width(Self) -&gt; Int32</pre>
             <p class="decl-doc">The mask's width in pixels.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) enum Paint {
   Solid(@moonrgba.Color)
   Linear(LinearGradient)
@@ -776,49 +692,56 @@
   Texture(ImagePattern)
 }</pre>
             <p class="decl-doc">What colour a fill or a stroke puts down. A paint carries no geometry of its own except the gradients' own points, which are already in the space being drawn in: the canvas moves them with the path.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Paint::sample(Self, @moonmath.Vec2) -&gt; (Float, Float, Float, Float)</pre>
             <p class="decl-doc">The paint's colour at `p`, as straight sRGB channels and alpha, each from zero to one. This is the reference the backends implement; a GPU backend evaluates the same expressions in a fragment shader.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub impl @debug.Debug for Paint</pre>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct Path {
   els : Array[PathEl]
 }</pre>
             <p class="decl-doc">A sequence of straight and curved steps, the unit every operation here takes. Immutable: the builder produces one, and `transform` and the shape helpers return new ones. Filling closes every subpath; stroking honours `Close`.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Path::bounds(Self) -&gt; Bounds</pre>
             <p class="decl-doc">The smallest box holding every point the path draws to. Curves contribute their extrema, not just their end points, and arcs their axis-aligned extremes, so the box is tight enough to size a clip or an atlas cell against.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Path::builder() -&gt; PathBuilder</pre>
             <p class="decl-doc">A builder for a new path.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Path::elements(Self) -&gt; Array[PathEl]</pre>
             <p class="decl-doc">The steps, in drawing order.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Path::flatten(Self, flatten? : Flatten) -&gt; Array[Contour]</pre>
             <p class="decl-doc">The path as polygons, one per subpath, each within `flatten.tolerance` of the curve it replaces. Straight steps and arcs are exact — an arc is stepped by the angle its radius allows — and quadratics and cubics are split until their control points sit within the tolerance of the chord.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Path::is_empty(Self) -&gt; Bool</pre>
             <p class="decl-doc">Whether the path draws nothing.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Path::new() -&gt; Self</pre>
             <p class="decl-doc">The path with no steps in it.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Path::transform(Self, @moonmath.Affine2) -&gt; Self</pre>
             <p class="decl-doc">The path with every point run through `affine`. Circular arcs stay arcs under a transform that only rotates, scales evenly and moves; anything else — a skew, unequal scales — turns them into cubics first, because an arc under such a transform is elliptical.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub struct PathBuilder {
   els : Array[PathEl]
   mut current : @moonmath.Vec2
@@ -826,64 +749,79 @@
   mut open : Bool
 }</pre>
             <p class="decl-doc">A path under construction. Every step returns the builder, so a path reads as one chain. A step that draws needs somewhere to draw from: when the previous subpath was closed, or nothing has been drawn yet, a `line_to` starts a new subpath at that point instead of failing.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn PathBuilder::append(Self, Path) -&gt; Self</pre>
             <p class="decl-doc">Add every step of `path`, so one path can be built from several.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn PathBuilder::arc(Self, @moonmath.Vec2, Float, Float, Float) -&gt; Self</pre>
             <p class="decl-doc">A circular arc from `start_angle` sweeping `sweep_angle` radians. The arc starts where its own geometry says it does; when that is not the current point the builder adds a line first, so a chain of arcs and lines stays connected.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn PathBuilder::arc_to(Self, Float, Float, Float, Bool, Bool, @moonmath.Vec2) -&gt; Self</pre>
             <p class="decl-doc">An elliptical arc in the endpoint form SVG's `A` command uses. `rx` and `ry` are the radii before rotation, `rotation` turns the ellipse in radians, and `large_arc` and `sweep_flag` pick which of the four arcs through the two end points is meant. A zero radius draws a straight line, as the specification says. The arc reaches the end point already given, so the builder does not add one.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn PathBuilder::build(Self) -&gt; Path</pre>
             <p class="decl-doc">The finished path. The builder must not be used afterwards.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn PathBuilder::circle(Self, @moonmath.Vec2, Float) -&gt; Self</pre>
             <p class="decl-doc">A full circle, drawn anticlockwise from its rightmost point.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn PathBuilder::close(Self) -&gt; Self</pre>
             <p class="decl-doc">Close the current subpath with a straight line back to where it started.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn PathBuilder::cubic_to(Self, @moonmath.Vec2, @moonmath.Vec2, @moonmath.Vec2) -&gt; Self</pre>
             <p class="decl-doc">Draw a cubic curve to `p` with two control points.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn PathBuilder::ellipse(Self, @moonmath.Vec2, Float, Float) -&gt; Self</pre>
             <p class="decl-doc">An ellipse, as four cubic steps of three quarters of a turn each.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn PathBuilder::line_to(Self, @moonmath.Vec2) -&gt; Self</pre>
             <p class="decl-doc">Draw a straight line to `p`.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn PathBuilder::move_to(Self, @moonmath.Vec2) -&gt; Self</pre>
             <p class="decl-doc">Start a new subpath at `p`.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn PathBuilder::polyline(Self, Array[@moonmath.Vec2], closed? : Bool) -&gt; Self</pre>
             <p class="decl-doc">A chain of straight lines through `points`.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn PathBuilder::quad_to(Self, @moonmath.Vec2, @moonmath.Vec2) -&gt; Self</pre>
             <p class="decl-doc">Draw a quadratic curve to `p`, bending towards `control`.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn PathBuilder::rect(Self, Bounds) -&gt; Self</pre>
             <p class="decl-doc">A rectangle, drawn clockwise in the order the two corners are given.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn PathBuilder::rounded_rect(Self, Bounds, Corners) -&gt; Self</pre>
             <p class="decl-doc">A rectangle with round corners, as CSS and SVG both define it: a radius is clamped to half the shorter side, so an oversized radius gives a capsule rather than an overlap.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) enum PathEl {
   MoveTo(@moonmath.Vec2)
   LineTo(@moonmath.Vec2)
@@ -893,8 +831,9 @@
   Close
 }</pre>
             <p class="decl-doc">One step of a path, in the order it was drawn.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct Quad {
   top_left : @moonmath.Vec2
   top_right : @moonmath.Vec2
@@ -902,20 +841,24 @@
   bottom_left : @moonmath.Vec2
 }</pre>
             <p class="decl-doc">Where a mask or an image lands on the target: four corners in device space, clockwise from the top left, each the corner the name says. The quad is what lets a glyph, a rasterised clip or a photograph be drawn through any affine transform without the backend knowing about transforms.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Quad::bounds(Self) -&gt; Bounds</pre>
             <p class="decl-doc">The box the four corners span.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Quad::map(Self, @moonmath.Affine2) -&gt; Self</pre>
             <p class="decl-doc">The quad through an affine transform.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Quad::of_bounds(Bounds) -&gt; Self</pre>
             <p class="decl-doc">The quad covering a box, corners in its own order.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct RadialGradient {
   centre : @moonmath.Vec2
   radius : Float
@@ -924,8 +867,9 @@
   space : @moonmath.Affine2
 }</pre>
             <p class="decl-doc">A gradient running outwards from a circle: the colour at `t` is the one at that fraction of the way from `focus` to the circle of `radius` about `centre`, measured along the ray through the point.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct Region {
   x : Int32
   y : Int32
@@ -933,39 +877,45 @@
   height : Int32
 }</pre>
             <p class="decl-doc">A rectangle inside a mask or an atlas, in pixels.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Region::bounds(Self) -&gt; Bounds</pre>
             <p class="decl-doc">The region as a box, for the backend calls that take one.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Region::is_empty(Self) -&gt; Bool</pre>
             <p class="decl-doc">Whether the region holds any pixels.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub struct Shelf {
   y : Int32
   height : Int32
   mut cursor : Int32
 }</pre>
             <p class="decl-doc">One horizontal band of an atlas, with the height of its tallest cell and how far along it the next cell goes.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) enum Spread {
   Pad
   Repeat
   Reflect
 }</pre>
             <p class="decl-doc">What happens to a gradient parameter that falls outside the stop range.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct Stop {
   offset : Float
   color : @moonrgba.Color
 }</pre>
             <p class="decl-doc">A colour and where it sits along a gradient.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct Stroke {
   width : Float
   join : Join
@@ -976,54 +926,58 @@
   tolerance : Float
 }</pre>
             <p class="decl-doc">Everything about how a path is stroked: the width, what happens at corners and ends, the miter limit that stops a sharp corner running away, and an optional dash pattern. `Stroke::new(width)` gives the common case — miter joins up to the usual limit of four, butt caps, no dashes — and the `with_` methods change one thing at a time.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Stroke::new(Float) -&gt; Self</pre>
             <p class="decl-doc">A solid stroke of `width`, miter joins limited to four, butt caps.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Stroke::with_cap(Self, Cap) -&gt; Self</pre>
             <p class="decl-doc">The same stroke with a different end.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Stroke::with_dashes(Self, Array[Float], offset? : Float) -&gt; Self</pre>
             <p class="decl-doc">The same stroke, dashed. The pattern alternates on and off lengths starting with on; an odd-length pattern repeats with the first length carried over.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Stroke::with_join(Self, Join) -&gt; Self</pre>
             <p class="decl-doc">The same stroke with a different corner.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Stroke::with_miter_limit(Self, Float) -&gt; Self</pre>
             <p class="decl-doc">The same stroke with a different miter limit: the ratio of miter length to width above which a corner is bevelled instead.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Stroke::with_tolerance(Self, Flatten) -&gt; Self</pre>
             <p class="decl-doc">The same stroke, flattening its curves to `flatten`'s tolerance.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct Triangle {
   a : @moonmath.Vec2
   b : @moonmath.Vec2
   c : @moonmath.Vec2
 }</pre>
             <p class="decl-doc">Three corners, the shape every backend takes. Winding is not part of the contract: a backend fills the triangle either way, so a tessellator may emit both orientations in one path.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Triangle::area(Self) -&gt; Float</pre>
             <p class="decl-doc">The signed area, positive when the corners run anticlockwise in a space whose y axis points up.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Triangle::bounds(Self) -&gt; Bounds</pre>
             <p class="decl-doc">The box the three corners span.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub using @moonmath {type Affine2}</pre>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub using @moonmath {type Vec2}</pre>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="trait">
+            <span class="decl-kind" data-kind="trait">trait</span>
             <pre class="decl-sig" data-nocheck>pub(open) trait Backend {
   fn width(Self) -&gt; Int32
   fn height(Self) -&gt; Int32
@@ -1036,19 +990,240 @@
   fn flush(Self) -&gt; Unit
 }</pre>
             <p class="decl-doc">The thing a canvas draws into. A backend only ever sees geometry in device space — triangles already tessellated, masks already rasterised, paints already moved — so the work a backend has to do is shading and compositing, and swapping one backend for another cannot change what a caller wrote. Coverage arrives as a mask because that is the one representation both a software rasteriser and a GPU can produce and consume: the software one computes it, the GPU one samples it from a texture of the clip or the glyph.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="trait">
+            <span class="decl-kind" data-kind="trait">trait</span>
             <pre class="decl-sig" data-nocheck>pub(open) trait GlyphSource {
   fn glyph(Self, Char, Float) -&gt; Glyph?
   fn ascent(Self, Float) -&gt; Float
   fn descent(Self, Float) -&gt; Float
 }</pre>
-            <p class="decl-doc">Where glyph outlines come from. The contract is deliberately at the mask: a font library parses the file, applies its hinting or its variable-font instance and hands back coverage at a size, and the atlas only has to pack it. That is also the shape a GPU backend wants, since the atlas ends up as one texture.</p>
-          </div>
+            <p class="decl-doc">The glyph drawn from the grid.</p>
+          </article>
         </section>
-        <section class="doc-section" data-pkg="moonbitstack/moongfx/soft" id="pkg-soft">
-          <div class="vp-caption"><h2 style="margin:0;font-size:1.1rem;color:var(--ink)">moonbitstack/moongfx/soft</h2><span>7 items</span></div>
-          <div class="decl-item">
+        <section class="pkg-sec" data-pkg="moonbitstack/moongfx/bool" id="pkg-bool">
+          <div class="pkg-head"><span class="n">02</span><h2>moonbitstack/moongfx/bool</h2><span class="ct">7 items</span></div>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn clip_poly(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -&gt; Array[@moonmath.Vec2]</pre>
+            <p class="decl-doc">Clip a subject polygon against a convex CCW clip polygon (Sutherland-Hodgman).</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn clip_rect(Array[@moonmath.Vec2], @moongfx.Bounds) -&gt; Array[@moonmath.Vec2]</pre>
+            <p class="decl-doc">Clip a polygon against an axis-aligned `Bounds` rectangle.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn diff(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -&gt; Array[@moongfx.Contour]</pre>
+            <p class="decl-doc">Difference `a \ b` (outer contour `a` with reversed hole `b` when overlapping).</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn intersect(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -&gt; Array[@moongfx.Contour]</pre>
+            <p class="decl-doc">Intersection of two convex polygons, returned as an array of contours.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn signed_area(Array[@moonmath.Vec2]) -&gt; Float</pre>
+            <p class="decl-doc">Signed area of a closed polygon (positive for counter-clockwise).</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn union(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -&gt; Array[@moongfx.Contour]</pre>
+            <p class="decl-doc">Union of two polygons (returns single merged boundary if convexly overlapping, or both contours).</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn xor(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -&gt; Array[@moongfx.Contour]</pre>
+            <p class="decl-doc">Symmetric difference `a xor b` as even-odd contours.</p>
+          </article>
+        </section>
+        <section class="pkg-sec" data-pkg="moonbitstack/moongfx/fx" id="pkg-fx">
+          <div class="pkg-head"><span class="n">03</span><h2>moonbitstack/moongfx/fx</h2><span class="ct">3 items</span></div>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn box_blur(@moongfx.Mask, Int32) -&gt; @moongfx.Mask</pre>
+            <p class="decl-doc">Separable box blur of radius `r` on a `@moongfx.Mask`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn drop_shadow(@moongfx.Mask, Int32, Int32, Double) -&gt; @moongfx.Mask</pre>
+            <p class="decl-doc">Offset and Gaussian-blur `mask` to produce a drop shadow mask.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn gauss_blur(@moongfx.Mask, Double) -&gt; @moongfx.Mask</pre>
+            <p class="decl-doc">Separable Gaussian blur with standard deviation `sigma`.</p>
+          </article>
+        </section>
+        <section class="pkg-sec" data-pkg="moonbitstack/moongfx/gpu" id="pkg-gpu">
+          <div class="pkg-head"><span class="n">04</span><h2>moonbitstack/moongfx/gpu</h2><span class="ct">21 items</span></div>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct Batch {
+  vertices : Array[Vertex]
+  indices : Array[Int32]
+  draws : Array[DrawCall]
+}</pre>
+            <p class="decl-doc">Everything one frame needs: vertices, indices and the calls that use them. The index buffer is a triangle list in device space, wound clockwise, which is the winding a backend culls back faces by. Clips are indices into the clip masks the backend holds, not geometry: a clip in this library is coverage, and a backend multiplies it in, exactly as the software one does per pixel.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Batch::draw_count(Self) -&gt; Int32</pre>
+            <p class="decl-doc">How many draw calls the batch holds.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Batch::is_empty(Self) -&gt; Bool</pre>
+            <p class="decl-doc">Whether there is nothing to draw.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Batch::new() -&gt; Self</pre>
+            <p class="decl-doc">An empty batch.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Batch::triangle_count(Self) -&gt; Int32</pre>
+            <p class="decl-doc">How many triangles the batch holds.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub struct BatchBuilder {
+  vertices : Array[Vertex]
+  indices : Array[Int32]
+  draws : Array[DrawCall]
+  mut clip : Int32
+}</pre>
+            <p class="decl-doc">A batch under construction.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn BatchBuilder::build(Self) -&gt; Batch</pre>
+            <p class="decl-doc">The batch so far.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn BatchBuilder::fill(Self, Array[@moongfx.Triangle], @moongfx.Paint) -&gt; Unit</pre>
+            <p class="decl-doc">Add triangles painted with one paint, as a single draw call.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn BatchBuilder::image_quad(Self, @moongfx.Quad, Int32, Int32, Int32) -&gt; Unit</pre>
+            <p class="decl-doc">Add a quad that samples an entire image in `layer`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn BatchBuilder::mask_quad(Self, @moongfx.Bounds, @moongfx.Quad, @moongfx.Paint, Int32) -&gt; Unit</pre>
+            <p class="decl-doc">Add a quad that samples `source` of a coverage texture, painted with `paint`. This is how a glyph reaches the screen: one quad, one draw call, the atlas bound as the coverage texture.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn BatchBuilder::new() -&gt; Self</pre>
+            <p class="decl-doc">A builder with no clip.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn BatchBuilder::set_clip(Self, Int32) -&gt; Unit</pre>
+            <p class="decl-doc">Record the clip every following draw call uses.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct ColorVertex {
+  x : Float
+  y : Float
+  u : Float
+  v : Float
+  r : Float
+  g : Float
+  b : Float
+  a : Float
+}</pre>
+            <p class="decl-doc">2D colored/textured vertex `(x, y, u, v, r, g, b, a)` for GPU upload.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct DrawCall {
+  first : Int32
+  count : Int32
+  paint : @moongfx.Paint
+  texture : Texture
+  clip : Int32
+}</pre>
+            <p class="decl-doc">One draw call: a range of the index buffer, the paint behind it, the texture it samples, and the clip in force when it was recorded.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct DrawCmd {
+  first_index : Int32
+  index_count : Int32
+  clip : @moongfx.Bounds?
+  pipeline : PipelineDesc
+}</pre>
+            <p class="decl-doc">Indexed draw command referencing `[first_index, first_index + index_count)`.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub struct Encode {
+  vertices : Array[ColorVertex]
+  indices : Array[Int32]
+  cmds : Array[DrawCmd]
+}</pre>
+            <p class="decl-doc">Encoded GPU vertex/index/command buffer ready for `moonwgpu`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Encode::new() -&gt; Self</pre>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Encode::push_triangles(Self, Array[@moongfx.Triangle], @moonrgba.Color, clip? : @moongfx.Bounds?) -&gt; Unit</pre>
+            <p class="decl-doc">Append `tris` with solid `color` and optional `clip` into a `DrawCmd`.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct PipelineDesc {
+  textured : Bool
+  blend_alpha : Bool
+}</pre>
+            <p class="decl-doc">Pipeline blend/topology descriptor for a draw command.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) enum Texture {
+  None
+  Coverage(Int32)
+  Colour(Int32)
+}</pre>
+            <p class="decl-doc">The texture a draw call samples, if any. A layer names a texture the backend has uploaded: an atlas of glyph coverage, a clip mask, or a photograph. Coverage multiplies the paint's alpha; colour replaces it. Keeping the two apart is what lets one atlas serve both a monochrome clip and a glyph.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct Vertex {
+  position : @moonmath.Vec2
+  texcoord : @moonmath.Vec2
+}</pre>
+            <p class="decl-doc">One vertex of a batch: where it lands on the target, and where it samples. `texcoord` is in the pixel space of the texture the draw call names, so an atlas cell is `(x, y)` to `(x + width, y + height)`. A plain fill leaves it at zero and the backend ignores it.</p>
+          </article>
+        </section>
+        <section class="pkg-sec" data-pkg="moonbitstack/moongfx/mesh" id="pkg-mesh">
+          <div class="pkg-head"><span class="n">05</span><h2>moonbitstack/moongfx/mesh</h2><span class="ct">2 items</span></div>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn area(Array[@moongfx.Triangle]) -&gt; Float</pre>
+            <p class="decl-doc">Total signed/unsigned area of a triangle mesh.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn cdt(Array[@moonmath.Vec2], edges? : Array[(Int32, Int32)]) -&gt; Array[@moongfx.Triangle]</pre>
+            <p class="decl-doc">Triangulate `points` into `@moongfx.Triangle` using `moonmath/geom.delaunay`, enforcing optional constraint segments `edges`.</p>
+          </article>
+        </section>
+        <section class="pkg-sec" data-pkg="moonbitstack/moongfx/soft" id="pkg-soft">
+          <div class="pkg-head"><span class="n">06</span><h2>moonbitstack/moongfx/soft</h2><span class="ct">6 items</span></div>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub struct Surface {
   width : Int32
   height : Int32
@@ -1056,34 +1231,37 @@
   clips : Array[@moongfx.Mask]
 }</pre>
             <p class="decl-doc">A frame buffer that a canvas draws into. Pixels are held premultiplied, which makes compositing one multiply and one add per pixel and keeps a half-covered edge from brightening what is under it. `to_image` unpremultiplies on the way out, because that is the straight-alpha form every file format wants.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Surface::height(Self) -&gt; Int32</pre>
             <p class="decl-doc">The height in pixels.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Surface::new(Int32, Int32) -&gt; Self</pre>
             <p class="decl-doc">A transparent surface of the given size.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Surface::pixel(Self, Int32, Int32) -&gt; (Float, Float, Float, Float)</pre>
             <p class="decl-doc">One pixel as straight sRGB channels and alpha, each from zero to one.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Surface::to_image(Self) -&gt; @raster.Image</pre>
             <p class="decl-doc">The frame buffer as an image with straight alpha, ready to encode.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Surface::width(Self) -&gt; Int32</pre>
             <p class="decl-doc">The width in pixels.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub impl @moongfx.Backend for Surface</pre>
-          </div>
+          </article>
         </section>
-        <section class="doc-section" data-pkg="moonbitstack/moongfx/surf" id="pkg-surf">
-          <div class="vp-caption"><h2 style="margin:0;font-size:1.1rem;color:var(--ink)">moonbitstack/moongfx/surf</h2><span>7 items</span></div>
-          <div class="decl-item">
+        <section class="pkg-sec" data-pkg="moonbitstack/moongfx/surf" id="pkg-surf">
+          <div class="pkg-head"><span class="n">07</span><h2>moonbitstack/moongfx/surf</h2><span class="ct">6 items</span></div>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub struct SoftSurfBackend {
   vp : @spec.Viewport
   surface : @soft.Surface
@@ -1092,62 +1270,67 @@
   images : Map[String, @raster.Image]
 }</pre>
             <p class="decl-doc">Software rasterizing `moonsurf` backend powered by `moongfx/soft`.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn SoftSurfBackend::new(@spec.Viewport, glyphs? : @moongfx.GlyphCache) -&gt; Self</pre>
             <p class="decl-doc">Create a `SoftSurfBackend` sized to a `moonsurf` `Viewport`.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn SoftSurfBackend::pixels(Self) -&gt; Array[Byte]</pre>
             <p class="decl-doc">Return the raw RGBA byte buffer of the surface.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn SoftSurfBackend::register_image(Self, String, @raster.Image) -&gt; Unit</pre>
             <p class="decl-doc">Register a raster image by id for `@spec.DrawCmd::Image` commands.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn SoftSurfBackend::surface(Self) -&gt; @soft.Surface</pre>
             <p class="decl-doc">Return the underlying software surface.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn SoftSurfBackend::to_image(Self) -&gt; @raster.Image</pre>
             <p class="decl-doc">Snapshot the rendered RGBA pixels as a `moonimage` `Image`.</p>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub impl @spec.Backend for SoftSurfBackend</pre>
-          </div>
+          </article>
         </section>
-        <section class="doc-section" data-pkg="moonbitstack/moongfx/text" id="pkg-text">
-          <div class="vp-caption"><h2 style="margin:0;font-size:1.1rem;color:var(--ink)">moonbitstack/moongfx/text</h2><span>10 items</span></div>
-          <div class="decl-item">
+        <section class="pkg-sec" data-pkg="moonbitstack/moongfx/text" id="pkg-text">
+          <div class="pkg-head"><span class="n">08</span><h2>moonbitstack/moongfx/text</h2><span class="ct">9 items</span></div>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn layout_text(&amp;@moongfx.GlyphSource, String, Float, TextBox) -&gt; Array[Line]</pre>
             <p class="decl-doc">Lay out `text` inside `box` using `src`, returning positioned `Line` records.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn wrap_lines(&amp;@moongfx.GlyphSource, String, Float, Float, wrap? : Wrap) -&gt; Array[String]</pre>
             <p class="decl-doc">Wrap `text` into lines fitting `max_width` under `wrap` policy.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) enum Align {
   Left
   Center
   Right
 }</pre>
             <p class="decl-doc">Horizontal text alignment inside a layout box.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub struct FontFace {
   face : @moonfont.Face
 }</pre>
             <p class="decl-doc">Adapter implementing `@moongfx.GlyphSource` over `@moonfont.Face`.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn FontFace::new(@moonfont.Face) -&gt; Self</pre>
-          </div>
-          <div class="decl-item">
-            <pre class="decl-sig" data-nocheck>pub impl @moongfx.GlyphSource for FontFace</pre>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct Line {
   text : String
   x : Float
@@ -1155,8 +1338,9 @@
   width : Float
 }</pre>
             <p class="decl-doc">A laid-out line of text with its x-offset, baseline y, and measured width.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct TextBox {
   width : Float
   line_height : Float
@@ -1164,26 +1348,39 @@
   wrap : Wrap
 }</pre>
             <p class="decl-doc">Text layout box configuration.</p>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn TextBox::new(Float, line_height? : Float, align? : Align, wrap? : Wrap) -&gt; Self</pre>
-          </div>
-          <div class="decl-item">
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) enum Wrap {
   NoWrap
   Word
   Char
 }</pre>
             <p class="decl-doc">Line-wrapping policy.</p>
-          </div>
+          </article>
         </section>
       </div>
     </div>
 
-    <footer class="foundry-footer">
-      <span>moongfx · v0.1.0 · Apache-2.0</span>
-      <div class="foundry-footer-links">
-        <a href="./" data-en="Foundry" data-zh="光栅工坊">Foundry</a>
+    <div class="step" data-step="api" aria-hidden="true"></div>
+
+    <footer class="foot">
+      <div class="foot-top">
+        <div class="foot-mark">
+          <img src="./assets/logo.svg" alt="" width="40" height="40" />
+          <span class="foot-word">moongfx</span>
+        </div>
+        <div class="foot-colophon">
+          <span data-en="Set in Archivo and IBM Plex Mono" data-zh="字体：Archivo 与 IBM Plex Mono">Set in Archivo and IBM Plex Mono</span><br />
+          <span data-en="Reference 03 · generated" data-zh="参考 03 · 生成">Reference 03 · generated</span>
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="./" data-en="Plate" data-zh="光栅版">Plate</a>
         <a href="./guide.html" data-en="Guide" data-zh="指南">Guide</a>
         <a href="https://mooncakes.io/docs/moonbitstack/moongfx">mooncakes.io</a>
         <a href="https://github.com/moonbitstack/moongfx">GitHub</a>

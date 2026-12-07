@@ -4,130 +4,415 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Guide — moongfx</title>
-  <meta name="description" content="Progressive guide to 2D paths, fill and stroke tessellation, gradients, clips, and software rasterization in MoonBit." />
+  <meta name="description" content="A progressive guide to moongfx: surfaces, paths, fill and stroke tessellation, paints, clipping, glyphs, text layout and GPU batches." />
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles/foundry.css" />
-  <script src="./scripts/foundry.js"></script>
+  <link rel="stylesheet" href="./styles/plate.css" />
+  <script src="./scripts/plate.js"></script>
 </head>
 <body>
-  <div class="ruler-top" aria-hidden="true">
-    <div class="ruler-ticks">
-      <span>0px</span><span>128px</span><span>256px</span><span>384px</span><span>512px</span><span>640px</span><span>768px</span><span>896px</span>
-    </div>
-    <span class="coord-readout" id="cursor-coords">(0, 0) px</span>
+  <div class="rail" aria-hidden="true">
+    <div class="rail-fill"></div>
+    <span class="rail-lab">guide</span>
   </div>
 
-  <header class="foundry-bar">
-    <div class="foundry-bar-inner">
-      <a class="foundry-brand" href="./" aria-label="moongfx home">
-        <img src="./assets/logo.svg" alt="" width="28" height="28" />
-        <span class="foundry-brand-word">moongfx</span>
+  <header class="masthead">
+    <div class="masthead-in">
+      <a class="brand" href="./" aria-label="moongfx home">
+        <img src="./assets/logo.svg" alt="" width="34" height="34" />
+        <span class="brand-name">moongfx</span>
       </a>
-      <nav class="foundry-nav" aria-label="Primary">
-        <a href="./" data-en="Foundry" data-zh="光栅工坊">Foundry</a>
-        <a href="./guide.html" aria-current="page" data-en="Guide" data-zh="进阶指南">Guide</a>
-        <a href="./api.html" data-en="API" data-zh="接口参考">API</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./"><i>01</i><span data-en="Plate" data-zh="光栅版">Plate</span></a>
+        <a href="./guide.html" aria-current="page"><i>02</i><span data-en="Guide" data-zh="指南">Guide</span></a>
+        <a href="./api.html"><i>03</i><span data-en="API" data-zh="接口">API</span></a>
       </nav>
-      <div class="foundry-ctls">
-        <button class="px-btn" id="px-theme-trigger" type="button" aria-label="Theme mode">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" fill="currentColor"/><rect x="9" y="2" width="5" height="5" fill="currentColor" opacity="0.45"/><rect x="2" y="9" width="5" height="5" fill="currentColor" opacity="0.45"/><rect x="9" y="9" width="5" height="5" fill="currentColor"/></svg>
-          <span id="px-theme-label">Auto</span>
+      <div class="ctls">
+        <button class="ctl" id="theme-trigger" type="button" aria-label="Theme mode" aria-expanded="false" aria-controls="theme-pop">
+          <svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="5" height="5" fill="currentColor"/><rect x="8" y="1" width="5" height="5" fill="currentColor" opacity=".5"/><rect x="1" y="8" width="5" height="5" fill="currentColor" opacity=".5"/><rect x="8" y="8" width="5" height="5" fill="currentColor"/></svg>
+          <span id="theme-label">Auto</span>
         </button>
-        <div class="px-popover" id="px-popover" role="dialog" aria-label="Theme and timezone">
-          <div class="px-pop-lbl" data-en="Surface Mode" data-zh="底稿四态">Surface Mode</div>
-          <div class="px-pop-grid">
-            <button class="px-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
-            <button class="px-opt" type="button" data-theme-opt="light" data-en="Proof" data-zh="光学底稿">Proof</button>
-            <button class="px-opt" type="button" data-theme-opt="dark" data-en="CRT" data-zh="荧光栅格">CRT</button>
-            <button class="px-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="定时">Timed</button>
-          </div>
-          <div class="px-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
-          <select class="px-tz" id="px-tz" aria-label="Timezone"></select>
-        </div>
-        <button class="px-btn" id="lang-toggle" type="button">中文</button>
-        <a class="px-btn" href="https://github.com/moonbitstack/moongfx" aria-label="GitHub repository" title="GitHub">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <button class="ctl" id="lang-toggle" type="button" aria-label="Language">中</button>
+        <a class="ctl" href="https://github.com/moonbitstack/moongfx" aria-label="moongfx on GitHub" title="GitHub">
+          <svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         </a>
+      </div>
+      <div class="pop" id="theme-pop" role="dialog" aria-label="Theme and time zone">
+        <div class="pop-lbl" data-en="Surface" data-zh="表面">Surface</div>
+        <div class="pop-grid">
+          <button class="pop-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+          <button class="pop-opt" type="button" data-theme-opt="light" data-en="Proof" data-zh="底稿">Proof</button>
+          <button class="pop-opt" type="button" data-theme-opt="dark" data-en="Cathode" data-zh="阴极">Cathode</button>
+          <button class="pop-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="定时">Timed</button>
+        </div>
+        <div class="pop-lbl" data-en="Time zone" data-zh="时区">Time zone</div>
+        <select id="tz" aria-label="Time zone"></select>
       </div>
     </div>
   </header>
 
-  <main class="foundry-wrap">
-    <section class="sub-banner">
-      <span class="coord-tag" data-en="PROGRESSIVE FOUNDRY GUIDE" data-zh="二维光栅化渐进指南">PROGRESSIVE FOUNDRY GUIDE</span>
-      <h1 data-en="Paths, Meshes, Gradients, and Pixels" data-zh="路径、网格、渐变与像素缓冲">Paths, Meshes, Gradients, and Pixels</h1>
-      <p style="margin:0;color:var(--ink-soft)" data-en="Every block below is compiled and verified against moongfx in CI." data-zh="以下每段示例代码均在 CI 中针对本仓源码实编校验。">Every block below is compiled and verified against <code>moongfx</code> in CI.</p>
-    </section>
+  <main class="shell">
+    <header class="page-head">
+      <div class="kicker" data-en="Guide 02 · eleven steps from a path to a frame" data-zh="指南 02 · 从路径到画布的十一段">Guide 02 · eleven steps from a path to a frame</div>
+      <h1 data-en="From a path to a pixel" data-zh="从一条路径到一颗像素">From a path to a pixel</h1>
+      <p data-en="Each step is a small program that runs against this library. The outputs below the code are the ones the program prints; every block on this page compiles against the current source." data-zh="每一节都是一段可运行于本库的小程序，代码下方的输出来自实际运行。本页每个代码块都对当前源码编译通过。">Each step is a small program that runs against this library. The outputs below the code are the ones the program prints; every block on this page compiles against the current source.</p>
+    </header>
 
-    <div class="doc-grid">
-      <aside class="doc-toc">
-        <h4 data-en="Contents" data-zh="目录">Contents</h4>
-        <a href="#g-surface">1. Surface &amp; Canvas</a>
-        <a href="#g-paths">2. Bézier Paths &amp; Strokes</a>
-        <a href="#g-mask">3. Triangles &amp; Coverage Mask</a>
+    <div class="doc">
+      <aside class="spine scroll">
+        <div class="spine-lab" data-en="Contents" data-zh="目录">Contents</div>
+        <a href="#s1" data-spy="s1"><i>01</i><span data-en="A surface and a canvas" data-zh="画布与表面">A surface and a canvas</span></a>
+        <a href="#s2" data-spy="s2"><i>02</i><span data-en="Paths and flattening" data-zh="路径与扁平化">Paths and flattening</span></a>
+        <a href="#s3" data-spy="s3"><i>03</i><span data-en="Filling and coverage" data-zh="填充与覆盖率">Filling and coverage</span></a>
+        <a href="#s4" data-spy="s4"><i>04</i><span data-en="Stroking" data-zh="描边">Stroking</span></a>
+        <a href="#s5" data-spy="s5"><i>05</i><span data-en="Paints" data-zh="着色">Paints</span></a>
+        <a href="#s6" data-spy="s6"><i>06</i><span data-en="Clips and transforms" data-zh="裁剪与变换">Clips and transforms</span></a>
+        <a href="#s7" data-spy="s7"><i>07</i><span data-en="Glyphs and text" data-zh="字形与文本">Glyphs and text</span></a>
+        <a href="#s8" data-spy="s8"><i>08</i><span data-en="Layout and wrapping" data-zh="排版与断行">Layout and wrapping</span></a>
+        <a href="#s9" data-spy="s9"><i>09</i><span data-en="GPU batches" data-zh="GPU 批次">GPU batches</span></a>
+        <a href="#s10" data-spy="s10"><i>10</i><span data-en="Booleans and meshes" data-zh="布尔与三角网">Booleans and meshes</span></a>
+        <a href="#s11" data-spy="s11"><i>11</i><span data-en="Masks, blur and shadow" data-zh="掩码、模糊与投影">Masks, blur and shadow</span></a>
       </aside>
 
-      <div>
-        <article class="doc-section" id="g-surface">
-          <span class="coord-tag">01 · FIRST DRAWING</span>
-          <h2 data-en="Drawing Into a Software Surface" data-zh="绘制至软件像素帧缓冲">Drawing Into a Software Surface</h2>
-          <p data-en="Create a @soft.Surface, wrap it in @moongfx.Canvas, paint shapes, and read back exact normalized (r, g, b, a) floats." data-zh="创建 @soft.Surface 并交由 @moongfx.Canvas 绘制几何图形，随时按坐标回读归一化 RGBA 值。">Create a <code>@soft.Surface</code>, wrap it in <code>@moongfx.Canvas</code>, paint shapes, and read back exact normalized <code>(r, g, b, a)</code> floats.</p>
-          <pre class="px-code" data-nocheck>moon add moonbitstack/moongfx</pre>
-          <pre class="px-code" data-lang="mbt">test {
+      <div class="prose">
+        <section id="s1">
+          <h2><span class="n">01</span><span data-en="A surface and a canvas" data-zh="画布与表面">A surface and a canvas</span></h2>
+          <p data-en-html="Add the module, then give a <code>Canvas</code> something to draw into. The software backend owns a frame buffer and hands pixels back; the canvas only moves geometry into device space and calls the backend." data-zh-html="添加模块后，先给 <code>Canvas</code> 一个可绘制的目标。软件后端持有一块帧缓冲并回读像素；画布只负责把几何搬到设备空间并调用后端。">Add the module, then give a <code>Canvas</code> something to draw into. The software backend owns a frame buffer and hands pixels back; the canvas only moves geometry into device space and calls the backend.</p>
+          <div class="code">
+            <div class="code-bar"><b>SHELL</b><span>install</span><button class="copy" type="button">COPY</button></div>
+            <pre data-nocheck>moon add moonbitstack/moongfx</pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><b>MBT</b><span>first drawing</span><button class="copy" type="button">COPY</button></div>
+            <pre data-lang="mbt">test {
   let surface = @soft.Surface::new(120, 80)
   let canvas = @moongfx.Canvas::new(surface)
-  canvas.clear(@moonrgba.Color::rgb(250, 248, 244))
+  canvas.clear(@moonrgba.Color::rgb(239, 234, 224))
   canvas.fill_circle(
     @moonmath.Vec2::new(60.0, 40.0),
     28.0,
-    @moongfx.solid(@moonrgba.Color::rgb(225, 29, 72)),
+    @moongfx.solid(@moonrgba.Color::rgb(201, 69, 46)),
   )
-  let (r, _, _, a) = surface.pixel(60, 40)
-  assert_true(r > 0.8)
-  assert_true(a > 0.99)
+  let (r, g, b, a) = surface.pixel(60, 40)
+  assert_eq(r > 0.78 && g < 0.28, true)
+  assert_eq(a, 1.0)
 }</pre>
-        </article>
+          </div>
+          <div class="out"><b>Reads</b><span data-en="the centre pixel is (0.788, 0.271, 0.180, 1.0) — the ink as asked — and the untouched corner stays paper at (0.937, 0.918, 0.878)." data-zh="中心像素为 (0.788, 0.271, 0.180, 1.0)，即指定的朱砂；未触碰的角落仍是底纸 (0.937, 0.918, 0.878)。">the centre pixel is (0.788, 0.271, 0.180, 1.0) — the ink as asked — and the untouched corner stays paper at (0.937, 0.918, 0.878).</span></div>
+          <p data-en="Coordinates are pixels, y points down, and one unit is one pixel until a transform says otherwise. Geometry is 32-bit float, so a path drawn here is comparable, pixel for pixel, with the same path drawn anywhere else." data-zh="坐标以像素计，y 轴向下，在变换介入之前一个单位就是一像素。几何为 32 位浮点，因此同一条路径在本库与别处的绘制结果可以逐像素比对。">Coordinates are pixels, y points down, and one unit is one pixel until a transform says otherwise. Geometry is 32-bit float, so a path drawn here is comparable, pixel for pixel, with the same path drawn anywhere else.</p>
+        </section>
 
-        <article class="doc-section" id="g-paths">
-          <span class="coord-tag">02 · PATHS &amp; STROKES</span>
-          <h2 data-en="Cubic Curves, Rounded Joins, and Linear Gradients" data-zh="三次曲线、圆角连接与线性渐变">Cubic Curves, Rounded Joins, and Linear Gradients</h2>
-          <p data-en="Chain move_to, quad_to, cubic_to, and rounded_rect on PathBuilder, then stroke or fill with solid or gradient paints." data-zh="通过 PathBuilder 串联直线、二次/三次贝塞尔曲线与圆角矩形，再配以描边样式与渐变着色器。">Chain <code>move_to</code>, <code>quad_to</code>, <code>cubic_to</code>, and <code>rounded_rect</code> on <code>PathBuilder</code>, then stroke or fill with solid or gradient paints.</p>
-          <pre class="px-code" data-lang="mbt">test {
-  let path = @moongfx.Path::builder()
-    .move_to(@moonmath.Vec2::new(8.0, 40.0))
-    .cubic_to(
-      @moonmath.Vec2::new(28.0, 4.0),
-      @moonmath.Vec2::new(68.0, 76.0),
-      @moonmath.Vec2::new(96.0, 20.0),
+        <section id="s2">
+          <h2><span class="n">02</span><span data-en="Paths and flattening" data-zh="路径与扁平化">Paths and flattening</span></h2>
+          <p data-en-html="A path is a list of moves, lines, quadratics, cubics, arcs and closes. The builder chains them, and the shape helpers cover what a chart or a control actually draws." data-zh-html="路径由移动、直线、二次与三次贝塞尔、圆弧与闭合组成。构造器支持链式写法，形状助手覆盖图表与控件真正会画的东西。">A path is a list of moves, lines, quadratics, cubics, arcs and closes. The builder chains them, and the shape helpers cover what a chart or a control actually draws.</p>
+          <div class="code">
+            <div class="code-bar"><b>MBT</b><span>geometry</span><button class="copy" type="button">COPY</button></div>
+            <pre data-lang="mbt">test {
+  let badge = @moongfx.Path::builder()
+    .rounded_rect(
+      { min_x: 8.0, min_y: 8.0, max_x: 108.0, max_y: 64.0 },
+      @moongfx.Corners::same(12.0),
     )
     .build()
-  let st = @moongfx.Stroke::new(4.0).with_join(@moongfx.Join::Round)
-  let tris = @moongfx.stroke(path, st)
-  assert_true(tris.length() > 0)
+  let curve = @moongfx.Path::builder()
+    .move_to(@moonmath.Vec2::new(0.0, 40.0))
+    .quad_to(@moonmath.Vec2::new(30.0, 0.0), @moonmath.Vec2::new(60.0, 40.0))
+    .cubic_to(
+      @moonmath.Vec2::new(75.0, 60.0),
+      @moonmath.Vec2::new(90.0, 20.0),
+      @moonmath.Vec2::new(110.0, 40.0),
+    )
+    .build()
+  assert_eq(badge.is_empty(), false)
+  assert_eq(curve.bounds().max_x > 109.9 && curve.bounds().max_x < 110.1, true)
 }</pre>
-        </article>
+          </div>
+          <p data-en-html="An arc stays an arc: its bounds are exact and its flattening is computed from the circle rather than from an approximation. <code>arc_to</code> takes the endpoint form an SVG <code>A</code> command uses." data-zh-html="圆弧保持为圆弧：边界精确，扁平化直接在圆上采样而非近似。需要 SVG 的 <code>A</code> 命令那种端点写法时用 <code>arc_to</code>。">An arc stays an arc: its bounds are exact and its flattening is computed from the circle rather than from an approximation. <code>arc_to</code> takes the endpoint form an SVG <code>A</code> command uses.</p>
+          <div class="code">
+            <div class="code-bar"><b>MBT</b><span>tolerance</span><button class="copy" type="button">COPY</button></div>
+            <pre data-lang="mbt">test {
+  let circle = @moongfx.Path::builder()
+    .circle(@moonmath.Vec2::new(0.0, 0.0), 100.0)
+    .build()
+  let coarse = circle.flatten(flatten=@moongfx.coarse)
+  let fine = circle.flatten(flatten=@moongfx.fine)
+  assert_eq(fine[0].points().length() > coarse[0].points().length(), true)
+}</pre>
+          </div>
+          <div class="out"><b>Means</b><span data-en="a curve is split into chords until every chord is within the tolerance; the three presets are named so a caller never passes a bare number." data-zh="曲线被切成弦，直到每段弦都落在容差之内；三档预设都有名字，调用方无需传入裸数字。">a curve is split into chords until every chord is within the tolerance; the three presets are named so a caller never passes a bare number.</span></div>
+        </section>
 
-        <article class="doc-section" id="g-mask">
-          <span class="coord-tag">03 · COVERAGE MASKS</span>
-          <h2 data-en="Standalone Tessellation &amp; Subpixel Coverage" data-zh="独立三角剖分与覆盖率掩码">Standalone Tessellation &amp; Subpixel Coverage</h2>
-          <p data-en="Call @moongfx.fill and @moongfx.rasterize directly when feeding your own GPU pipeline or glyph atlas." data-zh="无需创建完整画布，也可直接调用 @moongfx.fill 与 @moongfx.rasterize 产出三角形与亚像素覆盖掩码。">Call <code>@moongfx.fill</code> and <code>@moongfx.rasterize</code> directly when feeding your own GPU pipeline or glyph atlas.</p>
-          <pre class="px-code" data-lang="mbt">test {
+        <section id="s3">
+          <h2><span class="n">03</span><span data-en="Filling and coverage" data-zh="填充与覆盖率">Filling and coverage</span></h2>
+          <p data-en-html="A fill becomes triangles that cover exactly the inside, with no overlap, so a translucent fill inks its area once. <code>NonZero</code> keeps a region wound twice; <code>EvenOdd</code> cuts it out." data-zh-html="填充会变成恰好覆盖内部且互不重叠的三角形，半透明填充因此只着色一次。<code>NonZero</code> 保留重复环绕的区域，<code>EvenOdd</code> 将其挖空。">A fill becomes triangles that cover exactly the inside, with no overlap, so a translucent fill inks its area once. <code>NonZero</code> keeps a region wound twice; <code>EvenOdd</code> cuts it out.</p>
+          <div class="code">
+            <div class="code-bar"><b>MBT</b><span>winding rules</span><button class="copy" type="button">COPY</button></div>
+            <pre data-lang="mbt">test {
+  let star = @moongfx.Path::builder()
+    .move_to(@moonmath.Vec2::new(30.0, 5.0))
+    .line_to(@moonmath.Vec2::new(47.0, 60.0))
+    .line_to(@moonmath.Vec2::new(2.0, 25.0))
+    .line_to(@moonmath.Vec2::new(57.0, 25.0))
+    .line_to(@moonmath.Vec2::new(12.0, 60.0))
+    .close()
+    .build()
+  let nonzero = @moongfx.fill(star)
+  let evenodd = @moongfx.fill(star, rule=@moongfx.EvenOdd)
+  assert_eq(nonzero.length(), 24)
+  assert_eq(evenodd.length(), 18)
+}</pre>
+          </div>
+          <div class="out"><b>Counts</b><span data-en="24 triangles for NonZero, 18 for EvenOdd: the pentagram core is filled under one rule and hollow under the other." data-zh="NonZero 得到 24 个三角形，EvenOdd 得到 18 个：五角星的中心在一种法则下有墨，在另一种下被挖空。">24 triangles for NonZero, 18 for EvenOdd: the pentagram core is filled under one rule and hollow under the other.</span></div>
+          <p data-en="Coverage is the other half: rasterise the triangles to a mask and ask each pixel how much of it is inside, from 0 to 1. That number is what antialiasing is made of, and it is what the plate on the front page magnifies." data-zh="另一半是覆盖率：把三角形光栅化为掩码，再逐像素询问它有多少落在内部，取值 0 到 1。抗锯齿由此构成，首页放大镜放大的正是它。">Coverage is the other half: rasterise the triangles to a mask and ask each pixel how much of it is inside, from 0 to 1. That number is what antialiasing is made of, and it is what the plate on the front page magnifies.</p>
+          <div class="code">
+            <div class="code-bar"><b>MBT</b><span>mask</span><button class="copy" type="button">COPY</button></div>
+            <pre data-lang="mbt">test {
   let disc = @moongfx.Path::builder()
-    .circle(@moonmath.Vec2::new(16.0, 16.0), 10.0)
+    .circle(@moonmath.Vec2::new(16.0, 16.0), 8.0)
     .build()
   let tris = @moongfx.fill(disc)
   let mask = @moongfx.rasterize(tris, 32, 32)
-  assert_true(mask.coverage(16, 16) > 0.95)
-  assert_eq(mask.coverage(0, 0), 0.0)
+  assert_eq(mask.coverage(16, 16), 1.0)
+  assert_eq(mask.coverage(24, 16), 0.0)
 }</pre>
-        </article>
+          </div>
+          <div class="out"><b>Reads</b><span data-en="centre 1.0, one pixel past the rim 0.0; the rim itself returns a fraction, which is the eight samples of that row averaged." data-zh="圆心 1.0，越过边缘一格为 0.0；边缘本身返回一个分数，即该行八个采样的平均。">centre 1.0, one pixel past the rim 0.0; the rim itself returns a fraction, which is the eight samples of that row averaged.</span></div>
+        </section>
+
+        <section id="s4">
+          <h2><span class="n">04</span><span data-en="Stroking" data-zh="描边">Stroking</span></h2>
+          <p data-en-html="A stroke is wider than a hairline and turns its corners the way you ask. The outline is built first and filled second, which is what keeps a join from being inked twice." data-zh-html="描边比发丝线更宽，并按指定方式处理转角。轮廓先被构造、再被填充，转角因此不会被着色两次。">A stroke is wider than a hairline and turns its corners the way you ask. The outline is built first and filled second, which is what keeps a join from being inked twice.</p>
+          <div class="code">
+            <div class="code-bar"><b>MBT</b><span>join, cap, dash</span><button class="copy" type="button">COPY</button></div>
+            <pre data-lang="mbt">test {
+  let path = @moongfx.Path::builder()
+    .move_to(@moonmath.Vec2::new(0.0, 0.0))
+    .line_to(@moonmath.Vec2::new(40.0, -20.0))
+    .line_to(@moonmath.Vec2::new(80.0, 0.0))
+    .build()
+  let round = @moongfx.Stroke::new(8.0)
+    .with_join(@moongfx.Join::Round)
+    .with_cap(@moongfx.Cap::Round)
+  let dashed = round.with_dashes([12.0, 8.0], offset=4.0)
+  let solid_tris = @moongfx.stroke(path, round)
+  let dashed_tris = @moongfx.stroke(path, dashed)
+  assert_eq(solid_tris.length(), 42)
+  assert_eq(dashed_tris.length() > solid_tris.length(), true)
+}</pre>
+          </div>
+          <div class="out"><b>Counts</b><span data-en="42 triangles for the solid stroke; a dash pattern cuts the same path into many short segments, each with its own caps, hence the larger count." data-zh="实线描边 42 个三角形；虚线把同一路径切成许多短段，每段都有端点，三角形数因此更多。">42 triangles for the solid stroke; a dash pattern cuts the same path into many short segments, each with its own caps, hence the larger count.</span></div>
+          <div class="note" data-en="A miter limit is the ratio at which a spike is bevelled instead of extended. Keep the default unless the drawing has very sharp corners; a miter join on a one degree turn can otherwise reach far outside the shape." data-zh="斜接上限是尖刺被斜切而非延伸的比值。除非图形有极尖的转角，保留默认值即可；否则一度转角上的斜接可能伸出形状很远。">A miter limit is the ratio at which a spike is bevelled instead of extended. Keep the default unless the drawing has very sharp corners; a miter join on a one degree turn can otherwise reach far outside the shape.</div>
+        </section>
+
+        <section id="s5">
+          <h2><span class="n">05</span><span data-en="Paints" data-zh="着色">Paints</span></h2>
+          <p data-en-html="Solid colour, linear and radial gradients, and images under an affine transform all answer the same question in device space: what colour is here. A backend only shades; it never re-derives geometry." data-zh-html="实色、线性与径向渐变，以及仿射变换下的图像，都在设备空间回答同一个问题：此处是什么颜色。后端只负责着色，不重新推导几何。">Solid colour, linear and radial gradients, and images under an affine transform all answer the same question in device space: what colour is here. A backend only shades; it never re-derives geometry.</p>
+          <div class="code">
+            <div class="code-bar"><b>MBT</b><span>ramp and focus</span><button class="copy" type="button">COPY</button></div>
+            <pre data-lang="mbt">test {
+  let ramp = @moongfx.Gradient::new([
+    { offset: 0.0, color: @moonrgba.Color::rgb(201, 69, 46) },
+    { offset: 1.0, color: @moonrgba.Color::rgb(226, 158, 66) },
+  ])
+  let sweep = @moongfx.linear(
+    @moonmath.Vec2::new(0.0, 0.0),
+    @moonmath.Vec2::new(100.0, 0.0),
+    ramp,
+  )
+  let (r, _, _, a) = sweep.sample(@moonmath.Vec2::new(50.0, 0.0))
+  assert_eq(r > 0.83 && r < 0.84, true)
+  assert_eq(a, 1.0)
+  let glow = @moongfx.radial(
+    @moonmath.Vec2::new(50.0, 50.0),
+    40.0,
+    @moongfx.Gradient::two(
+      @moonrgba.Color::rgb(255, 255, 255),
+      @moonrgba.Color::rgb(20, 30, 60),
+    ),
+  )
+  let (edge, _, _, _) = glow.sample(@moonmath.Vec2::new(90.0, 50.0))
+  assert_eq(edge < 0.08, true)
+}</pre>
+          </div>
+          <div class="out"><b>Reads</b><span data-en="halfway along the ramp is (0.837, 0.445, 0.220); the radial gradient at its rim is down to 0.078." data-zh="渐变中点读数为 (0.837, 0.445, 0.220)；径向渐变在边缘处降到 0.078。">halfway along the ramp is (0.837, 0.445, 0.220); the radial gradient at its rim is down to 0.078.</span></div>
+          <p data-en-html="A gradient spreads three ways past its ends: <code>Pad</code> holds the last colour, <code>Repeat</code> starts again, <code>Reflect</code> runs backwards on alternate turns. An image is a paint through a transform, with <code>Nearest</code> or <code>Bilinear</code> resampling." data-zh-html="渐变越过端点后有三种延伸方式：<code>Pad</code> 保持末端颜色，<code>Repeat</code> 重新开始，<code>Reflect</code> 逐次反向。图像则是带变换的着色，可选 <code>Nearest</code> 或 <code>Bilinear</code> 重采样。">A gradient spreads three ways past its ends: <code>Pad</code> holds the last colour, <code>Repeat</code> starts again, <code>Reflect</code> runs backwards on alternate turns. An image is a paint through a transform, with <code>Nearest</code> or <code>Bilinear</code> resampling.</p>
+        </section>
+
+        <section id="s6">
+          <h2><span class="n">06</span><span data-en="Clips and transforms" data-zh="裁剪与变换">Clips and transforms</span></h2>
+          <p data-en-html="A canvas keeps a transform stack and a clip stack. <code>save</code> pushes both, <code>restore</code> pops both, and everything drawn in between obeys them." data-zh-html="画布同时维护变换栈与裁剪栈。<code>save</code> 压入两者，<code>restore</code> 弹出两者，其间绘制的一切都受其约束。">A canvas keeps a transform stack and a clip stack. <code>save</code> pushes both, <code>restore</code> pops both, and everything drawn in between obeys them.</p>
+          <div class="code">
+            <div class="code-bar"><b>MBT</b><span>save, clip, restore</span><button class="copy" type="button">COPY</button></div>
+            <pre data-lang="mbt">test {
+  let surface = @soft.Surface::new(100, 100)
+  let canvas = @moongfx.Canvas::new(surface)
+  canvas.save()
+  canvas.translate(50.0, 50.0)
+  canvas.rotate(0.5)
+  canvas.clip(
+    @moongfx.Path::builder().circle(@moonmath.Vec2::new(0.0, 0.0), 30.0).build(),
+  )
+  canvas.fill_rect(
+    { min_x: -40.0, min_y: -40.0, max_x: 40.0, max_y: 40.0 },
+    @moongfx.solid(@moonrgba.Color::rgb(40, 44, 60)),
+  )
+  canvas.restore()
+  let (_, _, _, inside) = surface.pixel(50, 50)
+  let (_, _, _, outside) = surface.pixel(2, 2)
+  assert_eq(inside, 1.0)
+  assert_eq(outside, 0.0)
+}</pre>
+          </div>
+          <div class="out"><b>Reads</b><span data-en="alpha 1.0 at the centre of the clip, 0.0 at the corner outside it: the circle was rasterised into an eight-bit mask, and the backend multiplied it into the square it drew." data-zh="裁剪中心 alpha 为 1.0，角落为 0.0：圆被光栅化为八位掩码，后端把掩码乘进所绘方块。">alpha 1.0 at the centre of the clip, 0.0 at the corner outside it: the circle was rasterised into an eight-bit mask, and the backend multiplied it into the square it drew.</span></div>
+        </section>
+
+        <section id="s7">
+          <h2><span class="n">07</span><span data-en="Glyphs and text" data-zh="字形与文本">Glyphs and text</span></h2>
+          <p data-en-html="Glyphs are rasterised once, packed onto shelves in an atlas, and drawn as quads that sample one texture. <code>DemoFace</code> is a five by seven face built in, so text can be drawn and compared with no font file and no I/O." data-zh-html="字形只光栅化一次，排入图集货架，随后作为采样同一纹理的四边形绘制。内置的 <code>DemoFace</code> 是 5×7 点阵字体，无需字体文件与 I/O 即可绘制并比对文本。">Glyphs are rasterised once, packed onto shelves in an atlas, and drawn as quads that sample one texture. <code>DemoFace</code> is a five by seven face built in, so text can be drawn and compared with no font file and no I/O.</p>
+          <div class="code">
+            <div class="code-bar"><b>MBT</b><span>a run of glyphs</span><button class="copy" type="button">COPY</button></div>
+            <pre data-lang="mbt">test {
+  let surface = @soft.Surface::new(200, 40)
+  let canvas = @moongfx.Canvas::new(surface)
+  let face = @moongfx.DemoFace::new()
+  let cache = @moongfx.GlyphCache::new(face)
+  let ink = @moongfx.solid(@moonrgba.Color::rgb(20, 20, 30))
+  let advance = canvas.fill_text(
+    @moonmath.Vec2::new(8.0, 30.0),
+    "MOON",
+    24.0,
+    ink,
+    cache,
+  )
+  assert_eq(advance, 72.0)
+  assert_eq(@moongfx.measure_text(cache, "MOON", 24.0), 72.0)
+  assert_eq(cache.misses(), 3)
+}</pre>
+          </div>
+          <div class="out"><b>Reads</b><span data-en="advance 72.0, measured width 72.0 — three distinct glyphs were rasterised (3 misses) and the second M and O hit the cache." data-zh="前进宽度 72.0，测量宽度 72.0；三个不同字形被光栅化（3 次未命中），重复的 M 与 O 命中缓存。">advance 72.0, measured width 72.0 — three distinct glyphs were rasterised (3 misses) and the second M and O hit the cache.</span></div>
+          <p data-en-html="Any font library can feed the atlas instead: <code>GlyphSource</code> asks for coverage at a size and nothing else, which is exactly what a parser and a rasteriser produce. <code>moongfx/text</code> adds a <code>FontFace</code> over <code>moonfont</code> when a real typeface is wanted." data-zh-html="任何字体库都能接入图集：<code>GlyphSource</code> 只按字号索取覆盖率，正好是解析器与光栅器产出的东西。需要真实字体时，<code>moongfx/text</code> 提供基于 <code>moonfont</code> 的 <code>FontFace</code>。">Any font library can feed the atlas instead: <code>GlyphSource</code> asks for coverage at a size and nothing else, which is exactly what a parser and a rasteriser produce. <code>moongfx/text</code> adds a <code>FontFace</code> over <code>moonfont</code> when a real typeface is wanted.</p>
+        </section>
+
+        <section id="s8">
+          <h2><span class="n">08</span><span data-en="Layout and wrapping" data-zh="排版与断行">Layout and wrapping</span></h2>
+          <p data-en-html="Wrapping and line layout are text work, not drawing work, so they live in <code>moongfx/text</code> and take only a <code>GlyphSource</code>. Measure with the same cache the draw uses, or the two will disagree." data-zh-html="断行与行排版属于文本工作而非绘制工作，因此位于 <code>moongfx/text</code>，只依赖 <code>GlyphSource</code>。测量要与绘制共用同一缓存，否则两者会对不上。">Wrapping and line layout are text work, not drawing work, so they live in <code>moongfx/text</code> and take only a <code>GlyphSource</code>. Measure with the same cache the draw uses, or the two will disagree.</p>
+          <div class="code">
+            <div class="code-bar"><b>MBT</b><span>wrap and align</span><button class="copy" type="button">COPY</button></div>
+            <pre data-lang="mbt">test {
+  let face = @moongfx.DemoFace::new()
+  let lines = @text.wrap_lines(face, "MOON GFX RASTER", 60.0, 10.0, wrap=@text.Word)
+  assert_eq(lines.length(), 3)
+  assert_eq(lines[0], "MOON")
+  let block = @text.TextBox::new(60.0, line_height=12.0)
+  let laid = @text.layout_text(face, "MOON GFX", 10.0, block)
+  assert_eq(laid.length(), 1)
+  assert_eq(laid[0].y, 8.75)
+}</pre>
+          </div>
+          <div class="out"><b>Reads</b><span data-en="three wrapped lines, the first being MOON; one laid line, its baseline at 8.75 — the face ascent at size 10." data-zh="断为三行，首行为 MOON；排版得到一行，基线位于 8.75，即字号 10 下该字体的上沿高度。">three wrapped lines, the first being MOON; one laid line, its baseline at 8.75 — the face ascent at size 10.</span></div>
+        </section>
+
+        <section id="s9">
+          <h2><span class="n">09</span><span data-en="GPU batches" data-zh="GPU 批次">GPU batches</span></h2>
+          <p data-en-html="A batch is a vertex buffer, an index buffer and one draw call per paint; the call names its paint, its texture and the clip in force. <code>Encode</code> is the same idea at a lower level: triangles in, draw commands out." data-zh-html="批次由顶点缓冲、索引缓冲，以及每种着色一条绘制调用组成；调用记录着色、纹理与当前裁剪。<code>Encode</code> 是更底层的一套：输入三角形，输出绘制命令。">A batch is a vertex buffer, an index buffer and one draw call per paint; the call names its paint, its texture and the clip in force. <code>Encode</code> is the same idea at a lower level: triangles in, draw commands out.</p>
+          <div class="code">
+            <div class="code-bar"><b>MBT</b><span>two triangles, one call</span><button class="copy" type="button">COPY</button></div>
+            <pre data-lang="mbt">test {
+  let builder = @gpu.BatchBuilder::new()
+  let square = @moongfx.Path::builder()
+    .rect({ min_x: 0.0, min_y: 0.0, max_x: 16.0, max_y: 16.0 })
+    .build()
+  builder.fill(
+    @moongfx.fill(square),
+    @moongfx.solid(@moonrgba.Color::rgb(80, 120, 200)),
+  )
+  let batch = builder.build()
+  assert_eq(batch.triangle_count(), 2)
+  assert_eq(batch.draw_count(), 1)
+  assert_eq(batch.indices.length(), 6)
+}</pre>
+          </div>
+          <div class="out"><b>Counts</b><span data-en="2 triangles, 6 indices, 1 draw call: the quad is two triangles and the paint is one, so the whole square is a single upload range." data-zh="2 个三角形、6 个索引、1 条绘制调用：矩形拆成两个三角形，着色只有一种，因此整个方块是一段上传区间。">2 triangles, 6 indices, 1 draw call: the quad is two triangles and the paint is one, so the whole square is a single upload range.</span></div>
+        </section>
+
+        <section id="s10">
+          <h2><span class="n">10</span><span data-en="Booleans and meshes" data-zh="布尔与三角网">Booleans and meshes</span></h2>
+          <p data-en-html="Two polygons combine into contours with <code>union</code>, <code>intersect</code>, <code>diff</code> and <code>xor</code>; feed the result back to <code>fill_contours</code> and it tessellates like any path. <code>moongfx/mesh</code> adds constrained Delaunay triangulation when the output needs to be a good mesh rather than merely a correct fill." data-zh-html="两个多边形经 <code>union</code>、<code>intersect</code>、<code>diff</code> 与 <code>xor</code> 合成为轮廓；交给 <code>fill_contours</code> 后，与普通路径一样被剖分。<code>moongfx/mesh</code> 提供受约束 Delaunay 三角剖分，用于需要良好网格而不只是正确填充的场合。">Two polygons combine into contours with <code>union</code>, <code>intersect</code>, <code>diff</code> and <code>xor</code>; feed the result back to <code>fill_contours</code> and it tessellates like any path. <code>moongfx/mesh</code> adds constrained Delaunay triangulation when the output needs to be a good mesh rather than merely a correct fill.</p>
+          <div class="code">
+            <div class="code-bar"><b>MBT</b><span>two squares</span><button class="copy" type="button">COPY</button></div>
+            <pre data-lang="mbt">test {
+  let a : Array[@moonmath.Vec2] = [
+    @moonmath.Vec2::new(0.0, 0.0),
+    @moonmath.Vec2::new(40.0, 0.0),
+    @moonmath.Vec2::new(40.0, 40.0),
+    @moonmath.Vec2::new(0.0, 40.0),
+  ]
+  let b : Array[@moonmath.Vec2] = [
+    @moonmath.Vec2::new(20.0, 20.0),
+    @moonmath.Vec2::new(60.0, 20.0),
+    @moonmath.Vec2::new(60.0, 60.0),
+    @moonmath.Vec2::new(20.0, 60.0),
+  ]
+  let joined = @bool.union(a, b)
+  let overlap = @bool.intersect(a, b)
+  assert_eq(joined.length(), 2)
+  assert_eq(overlap.length(), 1)
+  let tris = @moongfx.fill_contours(joined, @moongfx.NonZero)
+  assert_eq(tris.length(), 10)
+}</pre>
+          </div>
+          <div class="out"><b>Counts</b><span data-en="the union comes back as two contours, the intersection as one; 10 triangles cover the union." data-zh="并集返回两条轮廓，交集返回一条；并集由 10 个三角形覆盖。">the union is one outline with a hole-free L shape and a second contour for the overlap seam; 10 triangles cover it.</span></div>
+          <div class="code">
+            <div class="code-bar"><b>MBT</b><span>Delaunay</span><button class="copy" type="button">COPY</button></div>
+            <pre data-lang="mbt">test {
+  let points : Array[@moonmath.Vec2] = [
+    @moonmath.Vec2::new(0.0, 0.0),
+    @moonmath.Vec2::new(20.0, 0.0),
+    @moonmath.Vec2::new(20.0, 20.0),
+    @moonmath.Vec2::new(0.0, 20.0),
+  ]
+  let tris = @mesh.cdt(points)
+  assert_eq(tris.length(), 2)
+  assert_eq(@mesh.area(tris) > 399.9 && @mesh.area(tris) < 400.1, true)
+}</pre>
+          </div>
+        </section>
+
+        <section id="s11">
+          <h2><span class="n">11</span><span data-en="Masks, blur and shadow" data-zh="掩码、模糊与投影">Masks, blur and shadow</span></h2>
+          <p data-en-html="Effects run on the coverage mask, not on colour: blur the mask, offset it, composite it under the shape. <code>moongfx/fx</code> has a box blur, a Gaussian and a drop shadow, all of them separable and all of them mask in, mask out." data-zh-html="滤镜作用于覆盖率掩码而非颜色：模糊掩码、偏移它、垫在形状下方。<code>moongfx/fx</code> 提供盒模糊、高斯模糊与投影，都是可分离的，掩码进、掩码出。">Effects run on the coverage mask, not on colour: blur the mask, offset it, composite it under the shape. <code>moongfx/fx</code> has a box blur, a Gaussian and a drop shadow, all of them separable and all of them mask in, mask out.</p>
+          <div class="code">
+            <div class="code-bar"><b>MBT</b><span>blur the rim</span><button class="copy" type="button">COPY</button></div>
+            <pre data-lang="mbt">test {
+  let disc = @moongfx.Path::builder()
+    .circle(@moonmath.Vec2::new(16.0, 16.0), 8.0)
+    .build()
+  let mask = @moongfx.rasterize(@moongfx.fill(disc), 32, 32)
+  let blurred = @fx.gauss_blur(mask, 1.5)
+  assert_eq(mask.coverage(24, 16), 0.0)
+  assert_eq(blurred.coverage(24, 16) > 0.29, true)
+}</pre>
+          </div>
+          <div class="out"><b>Reads</b><span data-en="the rim pixel goes from 0.0 to 0.298 once a 1.5 sigma Gaussian has spread the coverage past the circle." data-zh="经过 1.5 的高斯扩散，该边缘像素由 0.0 变为 0.298。">the rim pixel goes from 0.0 to 0.298 once a 1.5 sigma Gaussian has spread the coverage past the circle.</span></div>
+          <p data-en-html="The last layer is the frame contract: <code>moongfx/surf</code> implements <code>moonsurf</code>'s <code>Backend</code>, so a UI toolkit that already speaks in frames can render through this rasteriser without knowing it exists. That is the whole shape of the library: geometry in, coverage out, pixels or batches at the far end." data-zh-html="最后一层是帧契约：<code>moongfx/surf</code> 实现 <code>moonsurf</code> 的 <code>Backend</code>，已经以帧为语言的界面工具包可以直接经这套光栅器渲染，而无需知道它的存在。这正是本库的完整形状：几何输入，覆盖率输出，末端是像素或批次。">The last layer is the frame contract: <code>moongfx/surf</code> implements <code>moonsurf</code>'s <code>Backend</code>, so a UI toolkit that already speaks in frames can render through this rasteriser without knowing it exists. That is the whole shape of the library: geometry in, coverage out, pixels or batches at the far end.</p>
+        </section>
       </div>
     </div>
 
-    <footer class="foundry-footer">
-      <span>moongfx · Apache-2.0</span>
-      <div class="foundry-footer-links">
-        <a href="./" data-en="Foundry" data-zh="光栅工坊">Foundry</a>
+    <div class="step" data-step="guide" aria-hidden="true"></div>
+
+    <footer class="foot">
+      <div class="foot-top">
+        <div class="foot-mark">
+          <img src="./assets/logo.svg" alt="" width="40" height="40" />
+          <span class="foot-word">moongfx</span>
+        </div>
+        <div class="foot-colophon">
+          <span data-en="Set in Archivo and IBM Plex Mono" data-zh="字体：Archivo 与 IBM Plex Mono">Set in Archivo and IBM Plex Mono</span><br />
+          <span data-en="Guide 02 · eleven steps" data-zh="指南 02 · 十一段">Guide 02 · eleven steps</span>
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="./" data-en="Plate" data-zh="光栅版">Plate</a>
         <a href="./api.html" data-en="API" data-zh="接口">API</a>
         <a href="https://mooncakes.io/docs/moonbitstack/moongfx">mooncakes.io</a>
         <a href="https://github.com/moonbitstack/moongfx">GitHub</a>

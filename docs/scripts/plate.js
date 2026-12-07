@@ -1,0 +1,650 @@
+/* The plate's instrument layer: theme, language, ruled edges, the curve motif,
+   and the rasterised wordmark. No build step; every page shares this file. */
+(() => {
+  const root = document.documentElement;
+  const THEME_KEY = "moongfx_theme";
+  const TZ_KEY = "moongfx_tz";
+  const LANG_KEY = "moongfx_lang";
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- theme ---- */
+
+  const detectLang = () => {
+    const saved = sessionStorage.getItem(LANG_KEY);
+    if (saved === "zh" || saved === "en") return saved;
+    const primary = String(
+      (navigator.languages && navigator.languages[0]) || navigator.language || ""
+    ).toLowerCase();
+    if (primary.startsWith("zh")) return "zh";
+    return "en";
+  };
+
+  const defaultTz = () => {
+    try {
+      return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+    } catch (_) {
+      return "UTC";
+    }
+  };
+
+  const hourIn = (tz) => {
+    try {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        hour: "numeric",
+        hour12: false,
+        timeZone: tz,
+      }).formatToParts(new Date());
+      const h = parts.find((p) => p.type === "hour");
+      return h ? Number(h.value) % 24 : new Date().getHours();
+    } catch (_) {
+      return new Date().getHours();
+    }
+  };
+
+  const resolveTheme = (mode, tz) => {
+    if (mode === "light" || mode === "dark") return mode;
+    if (mode === "scheduled") {
+      const h = hourIn(tz);
+      return h >= 7 && h < 19 ? "light" : "dark";
+    }
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  };
+
+  const params = new URLSearchParams(location.search);
+  const mode0 = params.get("theme") || sessionStorage.getItem(THEME_KEY) || "system";
+  const lang0 = params.get("lang") || detectLang();
+  root.dataset.themeMode = mode0;
+  root.dataset.resolvedTheme = resolveTheme(mode0, sessionStorage.getItem(TZ_KEY) || defaultTz());
+  root.dataset.lang = lang0;
+  root.lang = lang0 === "zh" ? "zh-CN" : "en";
+
+  const applyTheme = (mode, persist) => {
+    if (persist) sessionStorage.setItem(THEME_KEY, mode);
+    const tz = sessionStorage.getItem(TZ_KEY) || defaultTz();
+    const resolved = resolveTheme(mode, tz);
+    root.dataset.themeMode = mode;
+    root.dataset.resolvedTheme = resolved;
+    document.querySelectorAll("[data-theme-opt]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.themeOpt === mode));
+    });
+    const names = {
+      en: { system: "Auto", light: "Proof", dark: "Cathode", scheduled: "Timed" },
+      zh: { system: "随系统", light: "光学底稿", dark: "阴极栅格", scheduled: "定时" },
+    };
+    const lbl = document.getElementById("theme-label");
+    if (lbl) lbl.textContent = (names[root.dataset.lang] || names.en)[mode] || "Auto";
+    if (typeof window.onPlateTheme === "function") window.onPlateTheme(resolved);
+  };
+
+  const applyLang = (lang, persist) => {
+    if (persist) sessionStorage.setItem(LANG_KEY, lang);
+    root.dataset.lang = lang;
+    root.lang = lang === "zh" ? "zh-CN" : "en";
+    document.querySelectorAll("[data-en][data-zh]").forEach((el) => {
+      el.textContent = lang === "zh" ? el.dataset.zh : el.dataset.en;
+    });
+    document.querySelectorAll("[data-en-html][data-zh-html]").forEach((el) => {
+      el.innerHTML = lang === "zh" ? el.dataset.zhHtml : el.dataset.enHtml;
+    });
+    document.querySelectorAll("[data-ph-en][data-ph-zh]").forEach((el) => {
+      el.setAttribute("placeholder", lang === "zh" ? el.dataset.phZh : el.dataset.phEn);
+    });
+    document.querySelectorAll("[data-word-en][data-word-zh]").forEach((el) => {
+      el.dataset.word = lang === "zh" ? el.dataset.wordZh : el.dataset.wordEn;
+    });
+    const btn = document.getElementById("lang-toggle");
+    if (btn) btn.textContent = lang === "zh" ? "EN" : "中";
+    applyTheme(root.dataset.themeMode || "system", false);
+    if (typeof window.onPlateLang === "function") window.onPlateLang(lang);
+  };
+
+  /* ---- ruled edges: a scanline silhouette in place of a straight rule ---- */
+
+  const makeRng = (seed) => {
+    let s = 2166136261;
+    for (let i = 0; i < seed.length; i++) {
+      s ^= seed.charCodeAt(i);
+      s = Math.imul(s, 16777619);
+    }
+    return () => {
+      s ^= s << 13;
+      s ^= s >>> 17;
+      s ^= s << 5;
+      return ((s >>> 0) % 1000) / 1000;
+    };
+  };
+
+  const stepEdge = (host) => {
+    const rnd = makeRng(host.dataset.step || "raster");
+    const w = 600;
+    const h = 7;
+    let x = 0;
+    let level = 3;
+    let d = `M0 ${h}`;
+    while (x < w) {
+      const run = 7 + Math.floor(rnd() * 13);
+      x = Math.min(w, x + run);
+      const next = 2 + Math.floor(rnd() * 4);
+      level = next === level ? Math.min(6, level + 1) : next;
+      d += `H${x}V${level}`;
+    }
+    d += `H${w}V${h}Z`;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", d);
+    path.setAttribute("fill", "currentColor");
+    svg.appendChild(path);
+    host.appendChild(svg);
+  };
+
+  /* ---- the motif: one cubic that gives up its smoothness for cells ---- */
+
+  const css = (name) => getComputedStyle(root).getPropertyValue(name).trim();
+
+  const mix = (a, b, t) => {
+    const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+    const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+    const c = pa.map((v, i) => Math.round(v + (pb[i] - v) * t));
+    return `rgb(${c[0]} ${c[1]} ${c[2]})`;
+  };
+
+  const cubic = (p, t) => {
+    const m = 1 - t;
+    return [
+      m * m * m * p[0][0] + 3 * m * m * t * p[1][0] + 3 * m * t * t * p[2][0] + t * t * t * p[3][0],
+      m * m * m * p[0][1] + 3 * m * m * t * p[1][1] + 3 * m * t * t * p[2][1] + t * t * t * p[3][1],
+    ];
+  };
+
+  const drawMotif = () => {
+    const svg = document.getElementById("motif");
+    if (!svg) return;
+    svg.replaceChildren();
+    const NS = "http://www.w3.org/2000/svg";
+    const add = (tag, attrs) => {
+      const el = document.createElementNS(NS, tag);
+      for (const k in attrs) el.setAttribute(k, attrs[k]);
+      svg.appendChild(el);
+      return el;
+    };
+    const W = 1200;
+    const H = 360;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const ink = css("--ink-3");
+    const rule = css("--rule");
+    const vector = css("--vector");
+    const raster = css("--raster");
+    const amber = css("--handle");
+
+    // the ruled field
+    [72, 180, 288].forEach((y, i) => {
+      add("line", {
+        x1: 0,
+        y1: y + 0.5,
+        x2: W,
+        y2: y + 0.5,
+        stroke: rule,
+        "stroke-width": 0.6,
+        "stroke-dasharray": i === 1 ? "1 5" : "0",
+        opacity: i === 1 ? 1 : 0.8,
+      });
+    });
+    for (let x = 0; x <= W; x += 40) {
+      const major = x % 200 === 0;
+      add("line", {
+        x1: x + 0.5,
+        y1: H - (major ? 14 : 6),
+        x2: x + 0.5,
+        y2: H,
+        stroke: rule,
+        "stroke-width": major ? 0.8 : 0.5,
+        opacity: major ? 0.9 : 0.55,
+      });
+      if (major && x % 400 === 0) {
+        add("text", {
+          x: x + 6,
+          y: H - 18,
+          fill: ink,
+          "font-family": "IBM Plex Mono, monospace",
+          "font-size": 9,
+          "letter-spacing": "0.12em",
+        }).textContent = String(x).padStart(4, "0");
+      }
+    }
+
+    const P = [
+      [54, 302],
+      [280, 352],
+      [640, 26],
+      [1150, 96],
+    ];
+    const tb = 0.42;
+
+    // the exact curve: solid while it is still a curve, ghost after the handover
+    const smooth = [];
+    for (let i = 0; i <= 160; i++) smooth.push(cubic(P, (tb * i) / 160));
+    add("polyline", {
+      points: smooth.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" "),
+      fill: "none",
+      stroke: vector,
+      "stroke-width": 1.8,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round",
+    });
+    const tail = [];
+    for (let i = 0; i <= 160; i++) tail.push(cubic(P, tb + ((1 - tb) * i) / 160));
+    add("polyline", {
+      points: tail.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" "),
+      fill: "none",
+      stroke: vector,
+      "stroke-width": 0.8,
+      "stroke-dasharray": "2 4",
+      opacity: 0.55,
+    });
+
+    // handles
+    add("line", {
+      x1: P[0][0],
+      y1: P[0][1],
+      x2: P[1][0],
+      y2: P[1][1],
+      stroke: amber,
+      "stroke-width": 0.8,
+      "stroke-dasharray": "3 3",
+      opacity: 0.6,
+    });
+    add("line", {
+      x1: P[2][0],
+      y1: P[2][1],
+      x2: P[3][0],
+      y2: P[3][1],
+      stroke: amber,
+      "stroke-width": 0.8,
+      "stroke-dasharray": "3 3",
+      opacity: 0.4,
+    });
+    [
+      { p: P[0], solid: true },
+      { p: P[1], solid: false },
+      { p: P[2], solid: false },
+      { p: P[3], solid: true },
+    ].forEach(({ p, solid }) => {
+      add("rect", {
+        x: p[0] - 3,
+        y: p[1] - 3,
+        width: 6,
+        height: 6,
+        fill: solid ? vector : "none",
+        stroke: solid ? "none" : amber,
+        "stroke-width": 1,
+      });
+    });
+
+    // the handover
+    const [bx, by] = cubic(P, tb);
+    add("line", {
+      x1: bx,
+      y1: by - 34,
+      x2: bx,
+      y2: by + 20,
+      stroke: ink,
+      "stroke-width": 0.7,
+      "stroke-dasharray": "2 4",
+    });
+    add("text", {
+      x: bx + 9,
+      y: by - 40,
+      fill: vector,
+      "font-family": "IBM Plex Mono, monospace",
+      "font-size": 9,
+      "letter-spacing": "0.18em",
+    }).textContent = "QUANTISE";
+
+    // cells on a 10 px grid
+    const cells = [];
+    let last = "";
+    for (let i = 0; i <= 420; i++) {
+      const t = tb + ((1 - tb) * i) / 420;
+      const [x, y] = cubic(P, t);
+      const gx = Math.round(x / 12) * 12;
+      const gy = Math.round(y / 12) * 12;
+      const key = `${gx},${gy}`;
+      if (key === last) continue;
+      last = key;
+      const s = (t - tb) / (1 - tb);
+      cells.push({ gx, gy, s, t });
+    }
+
+    cells.forEach(({ gx, gy, s }) => {
+      const size = Math.max(4, Math.round(12 - 8 * s));
+      const el = document.createElementNS(NS, "rect");
+      el.setAttribute("x", gx - size / 2);
+      el.setAttribute("y", gy - size / 2);
+      el.setAttribute("width", size);
+      el.setAttribute("height", size);
+      el.setAttribute("fill", mix(vector, raster, Math.min(1, s * 1.35)));
+      el.setAttribute("opacity", String(Math.max(0.3, 1 - 0.68 * s)));
+      svg.appendChild(el);
+    });
+
+    add("text", {
+      x: 56,
+      y: 338,
+      fill: ink,
+      "font-family": "IBM Plex Mono, monospace",
+      "font-size": 9,
+      "letter-spacing": "0.18em",
+    }).textContent = "P0 · CONTINUOUS";
+    add("text", {
+      x: W - 236,
+      y: 42,
+      fill: ink,
+      "font-family": "IBM Plex Mono, monospace",
+      "font-size": 9,
+      "letter-spacing": "0.18em",
+    }).textContent = "P3 · COVERAGE CELLS";
+
+    // legend
+    const ly = 42;
+    add("line", { x1: 56, y1: ly, x2: 96, y2: ly, stroke: vector, "stroke-width": 1.8 });
+    add("text", {
+      x: 104,
+      y: ly + 3,
+      fill: ink,
+      "font-family": "IBM Plex Mono, monospace",
+      "font-size": 9,
+      "letter-spacing": "0.12em",
+    }).textContent = "EXACT";
+    add("rect", { x: 196, y: ly - 5, width: 10, height: 10, fill: raster, opacity: 0.8 });
+    add("text", {
+      x: 214,
+      y: ly + 3,
+      fill: ink,
+      "font-family": "IBM Plex Mono, monospace",
+      "font-size": 9,
+      "letter-spacing": "0.12em",
+    }).textContent = "12 PX CELL";
+
+    if (reduce) return;
+    const line = svg.querySelector("polyline");
+    const len = 1300;
+    line.style.strokeDasharray = String(len);
+    line.style.strokeDashoffset = String(len);
+    line.style.transition = "stroke-dashoffset 1.1s cubic-bezier(.22,.7,.2,1)";
+    requestAnimationFrame(() => {
+      line.style.strokeDashoffset = "0";
+    });
+  };
+
+  /* ---- the wordmark: the browser's own rasteriser at 16 px per cell ---- */
+
+  let wordBlock = 0;
+
+  const drawWord = (animate) => {
+    const c = document.getElementById("word-ras");
+    if (!c) return;
+    const box = c.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    c.width = Math.round(box.width * dpr);
+    c.height = Math.round(box.height * dpr);
+    const ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, c.width, c.height);
+    const word = c.dataset.word || "PIXELS";
+    const base = Math.max(7, Math.round(box.width / 64));
+    wordBlock = wordBlock || base;
+
+    const paint = (blockCss) => {
+      const cols = Math.max(18, Math.floor(box.width / blockCss));
+      const rows = Math.max(6, Math.floor(box.height / blockCss));
+      const off = document.createElement("canvas");
+      off.width = cols;
+      off.height = rows;
+      const o = off.getContext("2d", { willReadFrequently: true });
+      o.clearRect(0, 0, cols, rows);
+      let size = rows * 1.5;
+      o.font = `800 ${size}px Archivo, "Noto Sans SC", sans-serif`;
+      const m = o.measureText(word);
+      const want = cols * 0.99;
+      if (m.width > want) {
+        size *= want / m.width;
+        o.font = `800 ${size}px Archivo, "Noto Sans SC", sans-serif`;
+      }
+      o.fillStyle = "#000";
+      o.textBaseline = "alphabetic";
+      o.fillText(word, (cols - o.measureText(word).width) / 2, rows * 0.93 - (size * 0.06));
+      const data = o.getImageData(0, 0, cols, rows).data;
+      ctx.clearRect(0, 0, c.width, c.height);
+      const ink = css("--ink");
+      ctx.fillStyle = ink;
+      const px = (box.width * dpr) / cols;
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const a = data[(y * cols + x) * 4 + 3] / 255;
+          if (a < 0.04) continue;
+          ctx.globalAlpha = a;
+          ctx.fillRect(Math.round(x * px), Math.round(y * px), Math.ceil(px), Math.ceil(px));
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    if (animate && !reduce) {
+      const from = Math.round(base * 1.9);
+      const t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / 820);
+        const e = 1 - Math.pow(1 - k, 3);
+        paint(Math.round(from + (base - from) * e));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    } else {
+      paint(base);
+    }
+  };
+
+  /* ---- boot ---- */
+
+  const markTop = () => root.classList.toggle("at-top", window.scrollY === 0);
+
+  const paintRail = () => {
+    const fill = document.querySelector(".rail-fill");
+    if (!fill) return;
+    const span = document.documentElement.scrollHeight - window.innerHeight;
+    const k = span > 0 ? Math.min(1, window.scrollY / span) : 0;
+    fill.style.transform = `scaleY(${Math.max(0.002, k)})`;
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      markTop();
+      paintRail();
+    },
+    { passive: true }
+  );
+
+  window.addEventListener("resize", () => {
+    drawWord(false);
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    markTop();
+    paintRail();
+    document.querySelectorAll("[data-step]").forEach(stepEdge);
+    drawMotif();
+    drawWord(true);
+    applyLang(lang0, false);
+
+    const trig = document.getElementById("theme-trigger");
+    const pop = document.getElementById("theme-pop");
+    if (trig && pop) {
+      trig.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = !pop.classList.contains("open");
+        pop.classList.toggle("open", open);
+        trig.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("click", (e) => {
+        if (!pop.contains(e.target) && !trig.contains(e.target)) {
+          pop.classList.remove("open");
+          trig.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          pop.classList.remove("open");
+          trig.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    const tz = document.getElementById("tz");
+    if (tz) {
+      const cur = sessionStorage.getItem(TZ_KEY) || defaultTz();
+      const zones = [
+        cur,
+        "UTC",
+        "Asia/Shanghai",
+        "Asia/Tokyo",
+        "Europe/London",
+        "America/Los_Angeles",
+        "America/New_York",
+      ].filter((v, i, a) => v && a.indexOf(v) === i);
+      tz.innerHTML = zones.map((z) => `<option value="${z}">${z}</option>`).join("");
+      tz.value = cur;
+      tz.addEventListener("change", () => {
+        sessionStorage.setItem(TZ_KEY, tz.value);
+        applyTheme(root.dataset.themeMode || "system", false);
+      });
+    }
+
+    document.querySelectorAll("[data-theme-opt]").forEach((b) => {
+      b.addEventListener("click", () => applyTheme(b.dataset.themeOpt, true));
+    });
+
+    const langBtn = document.getElementById("lang-toggle");
+    if (langBtn) {
+      langBtn.addEventListener("click", () => {
+        applyLang(root.dataset.lang === "zh" ? "en" : "zh", true);
+        drawWord(false);
+      });
+    }
+
+    if (window.matchMedia) {
+      window
+        .matchMedia("(prefers-color-scheme: dark)")
+        .addEventListener("change", () => {
+          if ((root.dataset.themeMode || "system") === "system") applyTheme("system", false);
+        });
+    }
+
+    document.querySelectorAll("[data-copy]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        const el = document.querySelector(b.dataset.copy);
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent.trim());
+          const old = b.textContent;
+          b.textContent = root.dataset.lang === "zh" ? "已复制" : "Copied";
+          setTimeout(() => {
+            b.textContent = old;
+          }, 1200);
+        } catch (_) {}
+      });
+    });
+
+    document.querySelectorAll(".code .copy").forEach((b) => {
+      b.addEventListener("click", async () => {
+        const pre = b.closest(".code").querySelector("pre");
+        if (!pre) return;
+        try {
+          await navigator.clipboard.writeText(pre.textContent.replace(/\u00a0/g, " ").trim());
+          const old = b.textContent;
+          b.textContent = "COPIED";
+          setTimeout(() => {
+            b.textContent = old;
+          }, 1200);
+        } catch (_) {}
+      });
+    });
+
+    const spy = document.querySelectorAll("[data-spy]");
+    if (spy.length) {
+      const seen = new Map();
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
+          let best = "";
+          seen.forEach((on, id) => {
+            if (on && !best) best = id;
+          });
+          if (!best) return;
+          spy.forEach((a) => a.classList.toggle("on", a.dataset.spy === best));
+        },
+        { rootMargin: "-88px 0px -62% 0px", threshold: 0 }
+      );
+      document.querySelectorAll(".prose section[id], .pkg-sec[id]").forEach((s) => obs.observe(s));
+    }
+
+    const filter = document.getElementById("api-filter");
+    if (filter) {
+      const counter = document.getElementById("api-count");
+      const all = () => document.querySelectorAll(".pkg-sec .decl").length;
+      const total = all();
+      if (counter) counter.textContent = `${total} declarations`;
+      filter.addEventListener("input", () => {
+        const q = filter.value.trim().toLowerCase();
+        let shown = 0;
+        document.querySelectorAll(".pkg-sec").forEach((sec) => {
+          let n = 0;
+          sec.querySelectorAll(".decl").forEach((d) => {
+            const hit = !q || d.textContent.toLowerCase().includes(q);
+            d.classList.toggle("hidden", !hit);
+            if (hit) n += 1;
+          });
+          sec.classList.toggle("hidden", n === 0);
+          shown += n;
+        });
+        if (counter) counter.textContent = `${shown} / ${total} declarations`;
+      });
+    }
+  });
+
+  document.addEventListener("dragstart", (e) => {
+    if (!(e.target.closest && e.target.closest("[draggable='true']"))) e.preventDefault();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && String(e.key).toLowerCase() === "a") {
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      const sel = window.getSelection && window.getSelection();
+      const anchor = sel && sel.anchorNode
+        ? sel.anchorNode.nodeType === 1
+          ? sel.anchorNode
+          : sel.anchorNode.parentElement
+        : null;
+      const pre = anchor && anchor.closest ? anchor.closest("pre") : null;
+      if (pre && sel && !sel.isCollapsed) {
+        e.preventDefault();
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        sel.removeAllRanges();
+        sel.addRange(range);
+        return;
+      }
+      e.preventDefault();
+    }
+  });
+
+  if (document.fonts) {
+    document.fonts.ready.then(() => drawWord(false));
+  }
+})();

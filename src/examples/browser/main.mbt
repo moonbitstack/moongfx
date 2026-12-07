@@ -49,31 +49,43 @@ pub fn raster_proof(
   ly : Int32,
   dark : Bool,
 ) -> String {
-  let w = 64
-  let h = 40
+  let w = 72
+  let h = 45
   let surface = @soft.Surface::new(w, h)
   let canvas = @moongfx.Canvas::new(surface)
   let bg = if dark {
-    @moonrgba.Color::rgb(11, 16, 26)
+    @moonrgba.Color::rgb(10, 11, 13)
   } else {
-    @moonrgba.Color::rgb(244, 247, 251)
+    @moonrgba.Color::rgb(239, 234, 224)
   }
   canvas.clear(bg)
 
-  let (path, as_stroke) = build_scene_path(preset)
+  // The scenes are authored on a 64x40 grid; the plate renders 72x45 so that a
+  // 12x cell is an exact integer, hence the 1.125 scale on the path itself.
+  let (authored, as_stroke) = build_scene_path(preset)
+  let path = authored.transform(
+    @moonmath.Affine2::from_scale(@moonmath.Vec2::new(1.125, 1.125)),
+  )
   let rule = if even_odd {
     @moongfx.FillRule::EvenOdd
   } else {
     @moongfx.FillRule::NonZero
   }
-  let ramp = @moongfx.Gradient::two(
-    @moonrgba.Color::rgb(244, 63, 94),
-    @moonrgba.Color::rgb(14, 165, 233),
-  )
-  let paint = @moongfx.linear(v2(8.0, 6.0), v2(56.0, 34.0), ramp)
+  let ramp = if dark {
+    @moongfx.Gradient::two(
+      @moonrgba.Color::rgb(255, 106, 74),
+      @moonrgba.Color::rgb(232, 174, 74),
+    )
+  } else {
+    @moongfx.Gradient::two(
+      @moonrgba.Color::rgb(201, 69, 46),
+      @moonrgba.Color::rgb(226, 158, 66),
+    )
+  }
+  let paint = @moongfx.linear(v2(9.0, 6.75), v2(63.0, 38.25), ramp)
 
   let tris = if as_stroke {
-    let st = @moongfx.Stroke::new(5.5).with_join(@moongfx.Join::Round)
+    let st = @moongfx.Stroke::new(6.2).with_join(@moongfx.Join::Round)
     canvas.stroke_path(path, st, paint)
     @moongfx.stroke(path, st)
   } else {
@@ -82,7 +94,7 @@ pub fn raster_proof(
   }
   let mask = @moongfx.rasterize(tris, w, h)
 
-  // Pack RGBA bytes (4 ints per pixel) as flat JSON numbers for 64x40 canvas
+  // Pack RGB bytes as flat JSON numbers for the 72x45 plate
   let rgba_arr : Array[Json] = []
   let mut y = 0
   while y < h {
@@ -141,6 +153,26 @@ pub fn raster_proof(
     ti = ti + 1
   }
 
+  // Coverage along the probe row, for the scanline profile under the plate.
+  let all_cov : Array[Json] = []
+  let row_cov : Array[Json] = []
+  let ry = if ly < 0 { 0 } else if ly >= h { h - 1 } else { ly }
+  let mut cx = 0
+  let mut cy = 0
+  while cy < h {
+    cx = 0
+    while cx < w {
+      all_cov.push(Json::number(mask.coverage(cx, cy).to_double()))
+      cx = cx + 1
+    }
+    cy = cy + 1
+  }
+  let mut rx = 0
+  while rx < w {
+    row_cov.push(Json::number(mask.coverage(rx, ry).to_double()))
+    rx = rx + 1
+  }
+
   let center_cov = mask.coverage(
     if lx < 0 {
       0
@@ -164,6 +196,8 @@ pub fn raster_proof(
     "loupe": Json::array(loupe),
     "tris": Json::array(tri_json),
     "triCount": Json::number(tris.length().to_double()),
+    "row": Json::array(row_cov),
+    "cov": Json::array(all_cov),
     "centerCov": Json::number((center_cov.to_double() * 100.0).round() / 100.0),
   }
   out.stringify()

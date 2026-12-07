@@ -3,77 +3,90 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>API Reference — moongfx</title>
-  <meta name="description" content="Complete API reference for moongfx generated from pkg.generated.mbti and source doc comments." />
+  <title>API reference — moongfx</title>
+  <meta name="description" content="Every public declaration of moongfx, generated from pkg.generated.mbti and the source doc comments." />
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles/foundry.css" />
-  <script src="./scripts/foundry.js"></script>
+  <link rel="stylesheet" href="./styles/plate.css" />
+  <script src="./scripts/plate.js"></script>
 </head>
 <body>
-  <div class="ruler-top" aria-hidden="true">
-    <div class="ruler-ticks">
-      <span>0px</span><span>128px</span><span>256px</span><span>384px</span><span>512px</span><span>640px</span><span>768px</span><span>896px</span>
-    </div>
-    <span class="coord-readout" id="cursor-coords">(0, 0) px</span>
+  <div class="rail" aria-hidden="true">
+    <div class="rail-fill"></div>
+    <span class="rail-lab">reference</span>
   </div>
 
-  <header class="foundry-bar">
-    <div class="foundry-bar-inner">
-      <a class="foundry-brand" href="./" aria-label="moongfx home">
-        <img src="./assets/logo.svg" alt="" width="28" height="28" />
-        <span class="foundry-brand-word">moongfx</span>
+  <header class="masthead">
+    <div class="masthead-in">
+      <a class="brand" href="./" aria-label="moongfx home">
+        <img src="./assets/logo.svg" alt="" width="34" height="34" />
+        <span class="brand-name">moongfx</span>
       </a>
-      <nav class="foundry-nav" aria-label="Primary">
-        <a href="./" data-en="Foundry" data-zh="光栅工坊">Foundry</a>
-        <a href="./guide.html" data-en="Guide" data-zh="进阶指南">Guide</a>
-        <a href="./api.html" aria-current="page" data-en="API" data-zh="接口参考">API</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./"><i>01</i><span data-en="Plate" data-zh="光栅版">Plate</span></a>
+        <a href="./guide.html"><i>02</i><span data-en="Guide" data-zh="指南">Guide</span></a>
+        <a href="./api.html" aria-current="page"><i>03</i><span data-en="API" data-zh="接口">API</span></a>
       </nav>
-      <div class="foundry-ctls">
-        <button class="px-btn" id="px-theme-trigger" type="button" aria-label="Theme mode">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" fill="currentColor"/><rect x="9" y="2" width="5" height="5" fill="currentColor" opacity="0.45"/><rect x="2" y="9" width="5" height="5" fill="currentColor" opacity="0.45"/><rect x="9" y="9" width="5" height="5" fill="currentColor"/></svg>
-          <span id="px-theme-label">Auto</span>
+      <div class="ctls">
+        <button class="ctl" id="theme-trigger" type="button" aria-label="Theme mode" aria-expanded="false" aria-controls="theme-pop">
+          <svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="5" height="5" fill="currentColor"/><rect x="8" y="1" width="5" height="5" fill="currentColor" opacity=".5"/><rect x="1" y="8" width="5" height="5" fill="currentColor" opacity=".5"/><rect x="8" y="8" width="5" height="5" fill="currentColor"/></svg>
+          <span id="theme-label">Auto</span>
         </button>
-        <div class="px-popover" id="px-popover" role="dialog" aria-label="Theme and timezone">
-          <div class="px-pop-lbl" data-en="Surface Mode" data-zh="底稿四态">Surface Mode</div>
-          <div class="px-pop-grid">
-            <button class="px-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
-            <button class="px-opt" type="button" data-theme-opt="light" data-en="Proof" data-zh="光学底稿">Proof</button>
-            <button class="px-opt" type="button" data-theme-opt="dark" data-en="CRT" data-zh="荧光栅格">CRT</button>
-            <button class="px-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="定时">Timed</button>
-          </div>
-          <div class="px-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
-          <select class="px-tz" id="px-tz" aria-label="Timezone"></select>
-        </div>
-        <button class="px-btn" id="lang-toggle" type="button">中文</button>
-        <a class="px-btn" href="https://github.com/moonbitstack/moongfx" aria-label="GitHub repository" title="GitHub">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <button class="ctl" id="lang-toggle" type="button" aria-label="Language">中</button>
+        <a class="ctl" href="https://github.com/moonbitstack/moongfx" aria-label="moongfx on GitHub" title="GitHub">
+          <svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         </a>
+      </div>
+      <div class="pop" id="theme-pop" role="dialog" aria-label="Theme and time zone">
+        <div class="pop-lbl" data-en="Surface" data-zh="表面">Surface</div>
+        <div class="pop-grid">
+          <button class="pop-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+          <button class="pop-opt" type="button" data-theme-opt="light" data-en="Proof" data-zh="底稿">Proof</button>
+          <button class="pop-opt" type="button" data-theme-opt="dark" data-en="Cathode" data-zh="阴极">Cathode</button>
+          <button class="pop-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="定时">Timed</button>
+        </div>
+        <div class="pop-lbl" data-en="Time zone" data-zh="时区">Time zone</div>
+        <select id="tz" aria-label="Time zone"></select>
       </div>
     </div>
   </header>
 
-  <main class="foundry-wrap">
-    <section class="sub-banner">
-      <span class="coord-tag">v<!-- VERSION --> · <!-- PKG_COUNT --> PACKAGES · <!-- ITEM_COUNT --> DECLARATIONS</span>
-      <h1 data-en="Public API Specification" data-zh="公开接口完整索引">Public API Specification</h1>
-      <p style="margin:0;color:var(--ink-soft)" data-en="Generated directly from pkg.generated.mbti and source doc comments." data-zh="由各子包 pkg.generated.mbti 与源码文档注释自动生成。">Generated directly from <code>pkg.generated.mbti</code> and source doc comments.</p>
-    </section>
+  <main class="shell">
+    <header class="page-head">
+      <div class="kicker"><span data-en="API 03 · every public declaration" data-zh="接口 03 · 全部公开声明">API 03 · every public declaration</span></div>
+      <h1 data-en="Public reference" data-zh="公开接口参考">Public reference</h1>
+      <p><span data-en="Generated from each package's pkg.generated.mbti and the doc comments in the source. Version " data-zh="由各子包的 pkg.generated.mbti 与源码文档注释生成。版本 ">Generated from each package's <code>pkg.generated.mbti</code> and the doc comments in the source. Version </span><span data-fill="version">0.1.0</span> · <span data-fill="packages">0</span> <span data-en="packages" data-zh="个子包">packages</span> · <span data-fill="declarations">0</span> <span data-en="declarations." data-zh="条声明。">declarations.</span></p>
+    </header>
 
-    <div class="doc-grid">
-      <aside class="doc-toc">
-        <h4 data-en="Packages" data-zh="子包">Packages</h4>
+    <div class="api-bar">
+      <input class="api-filter" id="api-filter" type="search" aria-label="Filter declarations" placeholder="Filter by name, type or method…" data-ph-en="Filter by name, type or method…" data-ph-zh="按名称、类型或方法筛选…" />
+      <span class="api-count" id="api-count"><!-- ITEM_COUNT --> declarations</span>
+    </div>
+
+    <div class="doc">
+      <aside class="spine scroll">
+        <div class="spine-lab" data-en="Packages" data-zh="子包">Packages</div>
         <!-- PKG_NAV -->
       </aside>
-      <div>
-        <input class="px-filter" id="px-filter" type="search" placeholder="Filter types, strokes, paints, and methods..." data-placeholder-en="Filter types, strokes, paints, and methods..." data-placeholder-zh="筛选路径、描边、图集与光栅方法…" aria-label="Filter declarations" />
+      <div class="prose api-body">
         <!-- GENERATED_API -->
       </div>
     </div>
 
-    <footer class="foundry-footer">
-      <span>moongfx · v<!-- VERSION --> · Apache-2.0</span>
-      <div class="foundry-footer-links">
-        <a href="./" data-en="Foundry" data-zh="光栅工坊">Foundry</a>
+    <div class="step" data-step="api" aria-hidden="true"></div>
+
+    <footer class="foot">
+      <div class="foot-top">
+        <div class="foot-mark">
+          <img src="./assets/logo.svg" alt="" width="40" height="40" />
+          <span class="foot-word">moongfx</span>
+        </div>
+        <div class="foot-colophon">
+          <span data-en="Set in Archivo and IBM Plex Mono" data-zh="字体：Archivo 与 IBM Plex Mono">Set in Archivo and IBM Plex Mono</span><br />
+          <span data-en="Reference 03 · generated" data-zh="参考 03 · 生成">Reference 03 · generated</span>
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="./" data-en="Plate" data-zh="光栅版">Plate</a>
         <a href="./guide.html" data-en="Guide" data-zh="指南">Guide</a>
         <a href="https://mooncakes.io/docs/moonbitstack/moongfx">mooncakes.io</a>
         <a href="https://github.com/moonbitstack/moongfx">GitHub</a>
