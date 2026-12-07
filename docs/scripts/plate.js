@@ -2,6 +2,29 @@
    and the rasterised wordmark. No build step; every page shares this file. */
 (() => {
   const root = document.documentElement;
+
+  /* ---- scope: one load in twenty ------------------------------------------
+     Decided here, at parse time, because the workbench is an inline module that
+     draws as soon as it runs and asks this class which tube it is on. The roll
+     happens per load until it lands, stays for the session once it has, and an
+     explicit exit keeps it away until the tab is closed. `?scope=1` and
+     `?scope=0` exist so the mode can be shown and a capture is not a coin toss. */
+  const SCOPE_KEY = "plate-scope";
+
+  const rollScope = () => {
+    const forced = new URLSearchParams(location.search).get("scope");
+    if (forced === "1") return true;
+    if (forced === "0") return false;
+    const kept = sessionStorage.getItem(SCOPE_KEY);
+    if (kept === "off") return false;
+    if (kept === "on") return true;
+    const hit = Math.random() < 0.05;
+    if (hit) sessionStorage.setItem(SCOPE_KEY, "on");
+    return hit;
+  };
+
+  const scoped = rollScope();
+  if (scoped) root.classList.add("scope");
   const THEME_KEY = "moongfx_theme";
   const TZ_KEY = "moongfx_tz";
   const LANG_KEY = "moongfx_lang";
@@ -458,9 +481,12 @@
   const rowsFor = (c) => {
     const box = c.getBoundingClientRect();
     if (!box.height) return 0;
+    const scope = root.classList.contains("scope");
     // Ten and a half pixels a cell: coarse enough to read as a bitmap, fine
-    // enough to keep the counters of S and X open.
-    return Math.min(17, Math.max(9, Math.round(box.height / 10.5)));
+    // enough to keep the counters of S and X open. On the tube the lattice is
+    // eight pixels, so the word steps down to match it.
+    const cell = scope ? 15 : 10.5;
+    return Math.min(scope ? 13 : 17, Math.max(9, Math.round(box.height / cell)));
   };
 
   let wordBusy = false;
@@ -502,6 +528,48 @@
     else paintWord(c, rowsFor(c));
   };
 
+  /* The roll itself is decided at parse time; this side adds the tube and the
+     way out. */
+  let scopeLayer = null;
+  let scopeTag = null;
+
+  const paintScope = () => {
+    root.classList.add("scope");
+    if (!scopeLayer) {
+      scopeLayer = document.createElement("div");
+      scopeLayer.className = "scope-layer";
+      scopeLayer.setAttribute("aria-hidden", "true");
+      document.body.appendChild(scopeLayer);
+    }
+    if (!scopeTag) {
+      scopeTag = document.createElement("button");
+      scopeTag.type = "button";
+      scopeTag.className = "scope-tag";
+      scopeTag.title = "Back to the plate";
+      scopeTag.innerHTML = "<i></i><b>scope · 1 in 20</b><span>cell 8 px</span>";
+      scopeTag.addEventListener("click", exitScope);
+      document.body.appendChild(scopeTag);
+    }
+    motifCell = 16;
+  };
+
+  const exitScope = () => {
+    root.classList.remove("scope");
+    sessionStorage.setItem(SCOPE_KEY, "off");
+    if (scopeLayer) scopeLayer.remove();
+    if (scopeTag) scopeTag.remove();
+    scopeLayer = null;
+    scopeTag = null;
+    motifCell = 12;
+    if (document.getElementById("motif")) drawMotif(false);
+    if (document.getElementById("word-ras")) drawWord(false);
+    const spec = document.getElementById("motif-spec");
+    if (spec) spec.textContent = `1200 × 360 · cell ${motifCell} px`;
+  };
+
+
+
+
   /* ---- boot ---- */
 
   const markTop = () => root.classList.toggle("at-top", window.scrollY === 0);
@@ -531,6 +599,7 @@
     markTop();
     paintRail();
     document.querySelectorAll("[data-step]").forEach(stepEdge);
+    if (scoped) paintScope();
     drawMotif();
     drawWord(true);
 
@@ -547,6 +616,10 @@
         if (spec) spec.textContent = `1200 × 360 · cell ${motifCell} px`;
       });
     }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && root.classList.contains("scope")) exitScope();
+    });
+
     applyLang(lang0, false);
 
     const trig = document.getElementById("theme-trigger");

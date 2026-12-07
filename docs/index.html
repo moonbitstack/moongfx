@@ -334,6 +334,12 @@
     const btnRule = document.getElementById("btn-rule");
     const btnWire = document.getElementById("btn-wire");
 
+    // The scope roll paints the plate on a dark tube whatever theme is chosen,
+    // so the workbench has to ask the page the same question, not the theme.
+    const isDark = () =>
+      document.documentElement.dataset.resolvedTheme === "dark" ||
+      document.documentElement.classList.contains("scope");
+
     const CELL = 12;
     const W = 72;
     const H = 45;
@@ -392,7 +398,7 @@
 
     const draw = (data) => {
       if (!context) return;
-      const dark = document.documentElement.dataset.resolvedTheme === "dark";
+      const dark = isDark();
       context.clearRect(0, 0, canvas.width, canvas.height);
       for (let y = 0; y < H; y++) {
         for (let x = 0; x < W; x++) {
@@ -491,7 +497,7 @@
 
     const render = () => {
       if (!engine) return;
-      const dark = document.documentElement.dataset.resolvedTheme === "dark";
+      const dark = isDark();
       try {
         let data = JSON.parse(engine.raster_proof(shape, evenOdd, probe.x, probe.y, dark));
         if (settlePending) {

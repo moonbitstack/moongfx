@@ -1949,3 +1949,126 @@ html[data-resolved-theme="dark"] .loupe-cell::after {
     padding: 9px 6px;
   }
 }
+
+
+/* ---- scope: the five per cent roll ---------------------------------------
+   One load in twenty lands here instead of on the plate. The sheet becomes the
+   tube of an instrument: the paper turns to phosphor, the 48 px rule shrinks to
+   an 8 px cell so the lattice the drawings were always on becomes visible, and
+   a scanline passes over it. The type and the figures keep their own
+   construction — they only get coarser, because the grid did. */
+html.scope {
+  --paper: #050a07;
+  --paper-2: #07100b;
+  --paper-3: #0a1610;
+  --ink: #8bf3ae;
+  --ink-2: #57c982;
+  --ink-3: #2f7d54;
+  --rule: #123b26;
+  --rule-2: #1c5c3a;
+  --grid: rgba(139, 243, 174, 0.11);
+  --wash: rgba(139, 243, 174, 0.07);
+  --wash-2: rgba(139, 243, 174, 0.14);
+  --vector: #9dffbb;
+  --raster: #33e0b0;
+  --handle: #cbff7a;
+  --code-bg: #020704;
+  --code-ink: #b9ffd2;
+  --code-rule: #15462c;
+  --shadow: rgba(0, 0, 0, 0.6);
+}
+
+html.scope body {
+  /* Minor cells every eight pixels, a heavier line every eighty: the graticule
+     of an instrument rather than graph paper. */
+  background-image:
+    linear-gradient(to right, rgba(139, 243, 174, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 243, 174, 0.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(139, 243, 174, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 243, 174, 0.13) 1px, transparent 1px);
+  background-size:
+    8px 8px,
+    8px 8px,
+    80px 80px,
+    80px 80px;
+}
+
+html.scope body::after {
+  opacity: 0.02;
+}
+
+html.scope .display .vec {
+  -webkit-text-stroke: 1.3px var(--ink);
+}
+
+.scope-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 91;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.3) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+    radial-gradient(120% 92% at 50% 46%, rgba(0, 0, 0, 0) 48%, rgba(0, 0, 0, 0.55) 100%),
+    radial-gradient(58% 38% at 50% 0%, rgba(139, 243, 174, 0.06), rgba(0, 0, 0, 0) 72%);
+  animation: scope-flicker 7s steps(1) infinite;
+}
+
+@keyframes scope-flicker {
+  0%, 96% { opacity: 1; }
+  97% { opacity: 0.93; }
+  98% { opacity: 1; }
+  99% { opacity: 0.96; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scope-layer { animation: none; }
+}
+
+/* The surface is drawn by the engine in its own two inks; on the tube they are
+   turned to the one phosphor rather than left as a warm rectangle in a dark page. */
+html.scope #raster-canvas,
+html.scope #loupe,
+html.scope .brand img,
+html.scope .foot-mark img {
+  /* Two inks and a raster are turned to the one phosphor; the darks stay dark. */
+  filter: hue-rotate(122deg) saturate(0.72) brightness(1.04);
+}
+
+.scope-tag {
+  position: fixed;
+  right: 18px;
+  bottom: 16px;
+  z-index: 92;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  padding: 6px 11px;
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  border: 1px solid var(--rule-2);
+  cursor: pointer;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+
+.scope-tag:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+
+.scope-tag b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.scope-tag i {
+  width: 5px;
+  height: 5px;
+  background: var(--raster);
+  display: block;
+}
