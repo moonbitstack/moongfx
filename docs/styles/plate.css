@@ -584,6 +584,7 @@ main {
 }
 
 .display {
+  text-wrap: balance;
   margin: 0 0 6px;
   font-weight: 700;
   line-height: 0.84;
@@ -629,6 +630,7 @@ html[data-resolved-theme="dark"] .display .vec {
 }
 
 .lede {
+  text-wrap: pretty;
   max-width: 54ch;
   margin: 22px 0 0;
   font-size: clamp(0.96rem, 1.15vw, 1.06rem);
@@ -719,6 +721,13 @@ html[data-resolved-theme="dark"] .display .vec {
   color: var(--ink);
 }
 
+.spec .num,
+.ledger dd,
+.telem b,
+.decl-sig {
+  font-variant-numeric: tabular-nums;
+}
+
 .spec .num {
   font-size: 1.5rem;
   font-weight: 500;
@@ -750,6 +759,7 @@ html[data-resolved-theme="dark"] .display .vec {
   display: block;
   width: 100%;
   height: auto;
+  cursor: crosshair;
 }
 
 /* ---------- bench ---------- */
@@ -892,6 +902,7 @@ html[data-resolved-theme="dark"] .display .vec {
 
 .canvas-wrap {
   position: relative;
+  overflow: hidden;
   background: var(--paper-2);
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
@@ -963,6 +974,20 @@ html[data-resolved-theme="dark"] .display .vec {
   display: block;
   width: 100%;
   height: 62px;
+  cursor: crosshair;
+}
+
+.sweep {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 10px;
+  height: 2px;
+  background: var(--vector);
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 0 18px 2px color-mix(in srgb, var(--vector) 32%, transparent);
+  transition: opacity 0.18s;
 }
 
 .profile-lab {

@@ -161,7 +161,9 @@
     ];
   };
 
-  const drawMotif = () => {
+  let motifCell = 12;
+
+  const drawMotif = (animate = true) => {
     const svg = document.getElementById("motif");
     if (!svg) return;
     svg.replaceChildren();
@@ -311,8 +313,8 @@
     for (let i = 0; i <= 420; i++) {
       const t = tb + ((1 - tb) * i) / 420;
       const [x, y] = cubic(P, t);
-      const gx = Math.round(x / 12) * 12;
-      const gy = Math.round(y / 12) * 12;
+      const gx = Math.round(x / motifCell) * motifCell;
+      const gy = Math.round(y / motifCell) * motifCell;
       const key = `${gx},${gy}`;
       if (key === last) continue;
       last = key;
@@ -321,7 +323,7 @@
     }
 
     cells.forEach(({ gx, gy, s }) => {
-      const size = Math.max(4, Math.round(12 - 8 * s));
+      const size = Math.max(3, Math.round(motifCell * (1 - 0.68 * s)));
       const el = document.createElementNS(NS, "rect");
       el.setAttribute("x", gx - size / 2);
       el.setAttribute("y", gy - size / 2);
@@ -368,9 +370,9 @@
       "font-family": "IBM Plex Mono, monospace",
       "font-size": 9,
       "letter-spacing": "0.12em",
-    }).textContent = "12 PX CELL";
+    }).textContent = `${motifCell} PX CELL`;
 
-    if (reduce) return;
+    if (reduce || !animate) return;
     const line = svg.querySelector("polyline");
     const len = 1300;
     line.style.strokeDasharray = String(len);
@@ -379,74 +381,109 @@
     requestAnimationFrame(() => {
       line.style.strokeDashoffset = "0";
     });
+    setTimeout(() => {
+      line.style.transition = "none";
+      line.style.strokeDashoffset = "0";
+    }, 1300);
   };
 
   /* ---- the wordmark: the browser's own rasteriser at 16 px per cell ---- */
 
-  let wordBlock = 0;
+  let wordBusy = false;
+
+  const paintWord = (c, blockCss) => {
+    const box = c.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const cols = Math.max(18, Math.floor(box.width / blockCss));
+    const rows = Math.max(6, Math.floor(box.height / blockCss));
+    const off = document.createElement("canvas");
+    off.width = cols;
+    off.height = rows;
+    const o = off.getContext("2d", { willReadFrequently: true });
+    const word = c.dataset.word || "PIXELS";
+    o.clearRect(0, 0, cols, rows);
+    let size = rows * 1.5;
+    o.font = `500 ${size}px Archivo, "Noto Sans SC", sans-serif`;
+    const m = o.measureText(word);
+    if (m.width > cols * 0.99) {
+      size *= (cols * 0.99) / m.width;
+      o.font = `500 ${size}px Archivo, "Noto Sans SC", sans-serif`;
+    }
+    o.fillStyle = "#000";
+    o.textBaseline = "alphabetic";
+    o.fillText(word, (cols - o.measureText(word).width) / 2, rows * 0.93 - size * 0.06);
+    const data = o.getImageData(0, 0, cols, rows).data;
+
+    c.width = Math.round(box.width * dpr);
+    c.height = Math.round(box.height * dpr);
+    const ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.fillStyle = css("--ink");
+    const px = (box.width * dpr) / cols;
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const a = data[(y * cols + x) * 4 + 3] / 255;
+        // Three coverage levels, not a continuous alpha: the word is printed,
+        // not airbrushed. A half-covered cell only survives next to a solid one,
+        // so no speck floats away from a stem.
+        if (a < 0.26) continue;
+        let step = a >= 0.7 ? 1 : 0.52;
+        if (step < 1) {
+          let grip = false;
+          for (let dy = -1; dy <= 1 && !grip; dy++) {
+            for (let dx = -1; dx <= 1 && !grip; dx++) {
+              const yy = y + dy;
+              const xx = x + dx;
+              if (yy < 0 || yy >= rows || xx < 0 || xx >= cols) continue;
+              if (data[(yy * cols + xx) * 4 + 3] / 255 >= 0.7) grip = true;
+            }
+          }
+          if (!grip) continue;
+        }
+        ctx.globalAlpha = step;
+        ctx.fillRect(Math.round(x * px), Math.round(y * px), Math.ceil(px), Math.ceil(px));
+      }
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  const resolveWord = (factor, duration) => {
+    const c = document.getElementById("word-ras");
+    if (!c || wordBusy) return;
+    const box = c.getBoundingClientRect();
+    if (!box.width) return;
+    const base = Math.max(5, Math.round(box.width / 92));
+    if (reduce) {
+      paintWord(c, base);
+      return;
+    }
+    wordBusy = true;
+    const from = Math.round(base * factor);
+    const t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / duration);
+      const e = 1 - Math.pow(1 - k, 3);
+      paintWord(c, Math.round(from + (base - from) * e));
+      if (k < 1) requestAnimationFrame(step);
+      else wordBusy = false;
+    };
+    requestAnimationFrame(step);
+    // A throttled tab or a headless capture can stall the frames; the word must
+    // still arrive at its final resolution.
+    setTimeout(() => {
+      paintWord(c, base);
+      wordBusy = false;
+    }, duration + 220);
+  };
 
   const drawWord = (animate) => {
     const c = document.getElementById("word-ras");
     if (!c) return;
     const box = c.getBoundingClientRect();
     if (!box.width || !box.height) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    c.width = Math.round(box.width * dpr);
-    c.height = Math.round(box.height * dpr);
-    const ctx = c.getContext("2d");
-    ctx.clearRect(0, 0, c.width, c.height);
-    const word = c.dataset.word || "PIXELS";
-    const base = Math.max(7, Math.round(box.width / 64));
-    wordBlock = wordBlock || base;
-
-    const paint = (blockCss) => {
-      const cols = Math.max(18, Math.floor(box.width / blockCss));
-      const rows = Math.max(6, Math.floor(box.height / blockCss));
-      const off = document.createElement("canvas");
-      off.width = cols;
-      off.height = rows;
-      const o = off.getContext("2d", { willReadFrequently: true });
-      o.clearRect(0, 0, cols, rows);
-      let size = rows * 1.5;
-      o.font = `800 ${size}px Archivo, "Noto Sans SC", sans-serif`;
-      const m = o.measureText(word);
-      const want = cols * 0.99;
-      if (m.width > want) {
-        size *= want / m.width;
-        o.font = `800 ${size}px Archivo, "Noto Sans SC", sans-serif`;
-      }
-      o.fillStyle = "#000";
-      o.textBaseline = "alphabetic";
-      o.fillText(word, (cols - o.measureText(word).width) / 2, rows * 0.93 - (size * 0.06));
-      const data = o.getImageData(0, 0, cols, rows).data;
-      ctx.clearRect(0, 0, c.width, c.height);
-      const ink = css("--ink");
-      ctx.fillStyle = ink;
-      const px = (box.width * dpr) / cols;
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const a = data[(y * cols + x) * 4 + 3] / 255;
-          if (a < 0.04) continue;
-          ctx.globalAlpha = a;
-          ctx.fillRect(Math.round(x * px), Math.round(y * px), Math.ceil(px), Math.ceil(px));
-        }
-      }
-      ctx.globalAlpha = 1;
-    };
-
-    if (animate && !reduce) {
-      const from = Math.round(base * 1.9);
-      const t0 = performance.now();
-      const step = (now) => {
-        const k = Math.min(1, (now - t0) / 820);
-        const e = 1 - Math.pow(1 - k, 3);
-        paint(Math.round(from + (base - from) * e));
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    } else {
-      paint(base);
-    }
+    if (animate) resolveWord(1.9, 820);
+    else paintWord(c, Math.max(5, Math.round(box.width / 92)));
   };
 
   /* ---- boot ---- */
@@ -480,6 +517,20 @@
     document.querySelectorAll("[data-step]").forEach(stepEdge);
     drawMotif();
     drawWord(true);
+
+    const word = document.getElementById("word-ras");
+    if (word) {
+      word.addEventListener("pointerenter", () => resolveWord(2.6, 640));
+    }
+    const motif = document.getElementById("motif");
+    if (motif) {
+      motif.addEventListener("click", () => {
+        motifCell = motifCell === 12 ? 8 : motifCell === 8 ? 6 : 12;
+        drawMotif(false);
+        const spec = document.getElementById("motif-spec");
+        if (spec) spec.textContent = `1200 × 360 · cell ${motifCell} px`;
+      });
+    }
     applyLang(lang0, false);
 
     const trig = document.getElementById("theme-trigger");

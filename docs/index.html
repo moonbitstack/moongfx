@@ -58,7 +58,7 @@
           <div class="kicker" data-en="Rasterisation plate · 2-D drawing for MoonBit" data-zh="光栅化版样 · MoonBit 二维绘制">Rasterisation plate · 2-D drawing for MoonBit</div>
           <h1 class="display">
             <span class="vec" data-en="Continuous" data-zh="Continuous">Continuous</span>
-            <span class="ras"><canvas id="word-ras" data-word-en="pixels" data-word-zh="pixels" aria-label="pixels"></canvas><span class="fallback">pixels</span></span>
+            <span class="ras"><canvas id="word-ras" data-word-en="PIXELS" data-word-zh="PIXELS" aria-label="pixels"></canvas><span class="fallback">pixels</span></span>
           </h1>
           <p class="lede" data-en-html="Bézier paths, strokes, gradients and glyphs become indexed triangles and 8-bit coverage, then land in an RGBA surface or a GPU batch. <b>The curve stays exact. The pixel is measured.</b>" data-zh-html="贝塞尔路径、描边、渐变与字形被剖分为索引三角形与八位覆盖率，再落入 RGBA 画布或 GPU 批次。<b>曲线保持精确，像素被逐格丈量。</b>">Bézier paths, strokes, gradients and glyphs become indexed triangles and 8-bit coverage, then land in an RGBA surface or a GPU batch. <b>The curve stays exact. The pixel is measured.</b></p>
           <div class="install">
@@ -80,9 +80,9 @@
       <div class="motif-wrap">
         <div class="motif-head">
           <span data-en="Fig. 1 — one cubic, two representations" data-zh="图 1 —— 同一条三次曲线，两种表示">Fig. 1 — one cubic, two representations</span>
-          <span>1200 × 360 · cell 12 px</span>
+          <span id="motif-spec">1200 × 360 · cell 12 px</span>
         </div>
-        <svg class="motif" id="motif" aria-label="A cubic Bézier curve that dissolves into quantised coverage cells"></svg>
+        <svg class="motif" id="motif" role="img" aria-label="A cubic Bézier curve that dissolves into quantised coverage cells. Click to resample it."><title>One cubic, resampled</title></svg>
       </div>
     </section>
 
@@ -118,6 +118,7 @@
 
           <div class="canvas-wrap">
             <canvas id="raster-canvas" width="864" height="540" tabindex="0" role="img" aria-label="A 72 by 45 coverage surface drawn by moongfx. Move the pointer to probe a cell."></canvas>
+            <div class="sweep" id="scan-sweep" aria-hidden="true"></div>
           </div>
           <div class="stage-foot">
             <span data-en="Hover or drag the plate; arrow keys move the probe." data-zh="在版面上悬停或拖动，方向键微调取样点。">Hover or drag the plate; arrow keys move the probe.</span>
@@ -515,6 +516,9 @@
       });
     };
 
+    const sweepEl = document.getElementById("scan-sweep");
+    let sweeping = false;
+
     const pick = (event) => {
       if (!canvas) return;
       const box = canvas.getBoundingClientRect();
@@ -532,6 +536,26 @@
       });
       canvas.addEventListener("pointermove", (e) => {
         if (e.pointerType === "mouse" || e.buttons) pick(e);
+      });
+      canvas.addEventListener("dblclick", () => {
+        if (!sweepEl || sweeping) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const box = canvas.getBoundingClientRect();
+        const span = box.height - 20;
+        const t0 = performance.now();
+        sweeping = true;
+        sweepEl.style.opacity = "1";
+        const step = (now) => {
+          const k = Math.min(1, (now - t0) / 900);
+          const e = k * k * (3 - 2 * k);
+          sweepEl.style.transform = `translateY(${e * span}px)`;
+          if (k < 1) requestAnimationFrame(step);
+          else {
+            sweeping = false;
+            sweepEl.style.opacity = "0";
+          }
+        };
+        requestAnimationFrame(step);
       });
       canvas.addEventListener(
         "keydown",
@@ -575,6 +599,20 @@
         wire = !wire;
         btnWire.setAttribute("aria-checked", String(wire));
         schedule();
+      });
+    }
+
+    if (profile) {
+      const seek = (event) => {
+        const box = profile.getBoundingClientRect();
+        const x = Math.max(0, Math.min(W - 1, Math.floor(((event.clientX - box.left) / box.width) * W)));
+        if (x === probe.x) return;
+        probe = { x, y: probe.y };
+        render();
+      };
+      profile.addEventListener("pointerdown", seek);
+      profile.addEventListener("pointermove", (e) => {
+        if (e.buttons) seek(e);
       });
     }
 

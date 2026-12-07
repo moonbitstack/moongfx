@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" alt="moongfx: a continuous Bézier stroke dissolving into pixel cells" width="96" height="96" />
+  <img src="docs/assets/logo.svg" alt="moongfx: a rasterised moon sitting inside its exact Bézier contour" width="96" height="96" />
   <h1>moongfx</h1>
   <p><b>Continuous curves, exact pixel coverage.</b><br />
   Two-dimensional drawing for MoonBit: Bézier paths, fill and stroke tessellation,<br />

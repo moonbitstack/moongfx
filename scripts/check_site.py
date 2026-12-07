@@ -157,8 +157,9 @@ def logo_checks():
         len(re.findall(r"<rect[^>]*width=\"96\"", body)) == 0,
         "logo: a rectangle covers the whole canvas",
     )
-    check(body.count("<rect") >= 6, "logo: the pixel trail is missing")
-    check("<path" in body and "C" in body, "logo: no continuous curve")
+    check(body.count("<path") >= 6, "logo: the coverage cells are missing")
+    check('stroke="' in body, "logo: the exact contour is missing")
+    check('fill-rule="nonzero"' in body, "logo: the cells are not a single fill")
 
 
 def figure_checks():
