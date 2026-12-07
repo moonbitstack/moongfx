@@ -389,6 +389,7 @@ The worst pixel is one on an edge, where the two sides sample differently: this 
 | `moongfx/mesh` | Constrained Delaunay triangulation (`cdt`) over `moonmath/geom` |
 | `moongfx/fx` | Separable `box_blur`, `gauss_blur`, and `drop_shadow` on masks |
 | `moongfx/text` | Text alignment, word/char wrapping (`layout_text`), and `FontFace` over `moonfont` |
+| `moongfx/surf` | `SoftSurfBackend` implementing `moonsurf/spec.Backend` |
 
 ## What it is not
 

@@ -40,4 +40,5 @@ import {
   "moonbitstack/moonimage@0.2.2",
   "moonbitstack/moonmath@0.3.0",
   "moonbitstack/moonrgba@0.2.2",
+  "moonbitstack/moonsurf@0.0.2",
 }

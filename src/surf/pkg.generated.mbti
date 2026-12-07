@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moongfx/surf"
+
+import {
+  "moonbitstack/moongfx",
+  "moonbitstack/moongfx/soft",
+  "moonbitstack/moonimage/raster",
+  "moonbitstack/moonsurf/spec",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SoftSurfBackend {
+  vp : @spec.Viewport
+  surface : @soft.Surface
+  canvas : @moongfx.Canvas
+  glyphs : @moongfx.GlyphCache
+  images : Map[String, @raster.Image]
+}
+pub fn SoftSurfBackend::new(@spec.Viewport, glyphs? : @moongfx.GlyphCache) -> Self
+pub fn SoftSurfBackend::pixels(Self) -> Array[Byte]
+pub fn SoftSurfBackend::register_image(Self, String, @raster.Image) -> Unit
+pub fn SoftSurfBackend::surface(Self) -> @soft.Surface
+pub fn SoftSurfBackend::to_image(Self) -> @raster.Image
+pub impl @spec.Backend for SoftSurfBackend
+
+// Type aliases
+
+// Traits

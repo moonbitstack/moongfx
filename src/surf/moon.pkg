@@ -1,0 +1,12 @@
+import {
+  "moonbitstack/moongfx",
+  "moonbitstack/moongfx/soft",
+  "moonbitstack/moonimage/raster",
+  "moonbitstack/moonmath",
+  "moonbitstack/moonsurf/lower",
+  "moonbitstack/moonsurf/spec",
+}
+
+import {
+  "moonbitstack/moonrgba",
+} for "test"
