@@ -86,3 +86,9 @@ jobs:
       - name: the code in the docs compiles
         if: runner.os == 'Linux'
         run: python3 scripts/check_snippets.py
+
+      # The site is a design contract as much as a set of pages: one chrome,
+      # custom scrollbars, no selectable chrome, and every declaration listed.
+      - name: the site keeps its contract
+        if: runner.os == 'Linux'
+        run: python3 scripts/check_site.py

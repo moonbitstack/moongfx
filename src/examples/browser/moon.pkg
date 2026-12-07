@@ -5,6 +5,10 @@ import {
   "moonbitstack/moonrgba",
 }
 
+import {
+  "moonbitlang/core/json",
+} for "test"
+
 options(
   link: { "js": { "format": "esm" } },
 )
