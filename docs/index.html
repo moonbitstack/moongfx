@@ -37,6 +37,7 @@
       <div class="loupe-panel">
         <div class="loupe-row">
           <strong data-zh="16x 亚像素覆盖放大镜" data-en="16x Subpixel Coverage Loupe">16x 亚像素覆盖放大镜</strong>
+          <span id="loupe-coord" style="font-size:12px;color:var(--muted);">(x=9, y=6) α=1.00</span>
           <div>
             <button class="pill active" data-mode="rgba">RGBA</button>
             <button class="pill" data-mode="coverage">Coverage</button>
@@ -111,6 +112,14 @@
           document.querySelectorAll("[data-mode]").forEach((x) => x.classList.toggle("active", x === b));
           draw();
         });
+      });
+      const coord = document.getElementById("loupe-coord");
+      cv.addEventListener("mousemove", (e) => {
+        const r = cv.getBoundingClientRect();
+        const x = Math.max(0, Math.min(17, Math.floor(((e.clientX - r.left) / r.width) * 18)));
+        const y = Math.max(0, Math.min(11, Math.floor(((e.clientY - r.top) / r.height) * 12)));
+        const cov = Math.max(0, Math.min(1, 4.7 - Math.hypot(x + 0.5 - 9, y + 0.5 - 6)));
+        if (coord) coord.textContent = `(x=${x}, y=${y}) α=${cov.toFixed(2)}`;
       });
       draw();
     };
