@@ -3,4 +3,5 @@
 !.moonignore
 _*
 target/
+docs/engine/
 Cargo.lock

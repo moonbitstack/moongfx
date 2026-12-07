@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guide — moongfx</title>
+  <meta name="description" content="Progressive guide to 2D paths, fill and stroke tessellation, gradients, clips, and software rasterization in MoonBit." />
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles/foundry.css" />
+  <script src="./scripts/foundry.js"></script>
+</head>
+<body>
+  <div class="ruler-top" aria-hidden="true">
+    <div class="ruler-ticks">
+      <span>0px</span><span>128px</span><span>256px</span><span>384px</span><span>512px</span><span>640px</span><span>768px</span><span>896px</span>
+    </div>
+    <span class="coord-readout" id="cursor-coords">(0, 0) px</span>
+  </div>
+
+  <header class="foundry-bar">
+    <div class="foundry-bar-inner">
+      <a class="foundry-brand" href="./" aria-label="moongfx home">
+        <img src="./assets/logo.svg" alt="" width="28" height="28" />
+        <span class="foundry-brand-word">moongfx</span>
+      </a>
+      <nav class="foundry-nav" aria-label="Primary">
+        <a href="./" data-en="Foundry" data-zh="光栅工坊">Foundry</a>
+        <a href="./guide.html" aria-current="page" data-en="Guide" data-zh="进阶指南">Guide</a>
+        <a href="./api.html" data-en="API" data-zh="接口参考">API</a>
+      </nav>
+      <div class="foundry-ctls">
+        <button class="px-btn" id="px-theme-trigger" type="button" aria-label="Theme mode">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" fill="currentColor"/><rect x="9" y="2" width="5" height="5" fill="currentColor" opacity="0.45"/><rect x="2" y="9" width="5" height="5" fill="currentColor" opacity="0.45"/><rect x="9" y="9" width="5" height="5" fill="currentColor"/></svg>
+          <span id="px-theme-label">Auto</span>
+        </button>
+        <div class="px-popover" id="px-popover" role="dialog" aria-label="Theme and timezone">
+          <div class="px-pop-lbl" data-en="Surface Mode" data-zh="底稿四态">Surface Mode</div>
+          <div class="px-pop-grid">
+            <button class="px-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+            <button class="px-opt" type="button" data-theme-opt="light" data-en="Proof" data-zh="光学底稿">Proof</button>
+            <button class="px-opt" type="button" data-theme-opt="dark" data-en="CRT" data-zh="荧光栅格">CRT</button>
+            <button class="px-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="定时">Timed</button>
+          </div>
+          <div class="px-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
+          <select class="px-tz" id="px-tz" aria-label="Timezone"></select>
+        </div>
+        <button class="px-btn" id="lang-toggle" type="button">中文</button>
+        <a class="px-btn" href="https://github.com/moonbitstack/moongfx" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="foundry-wrap">
+    <section class="sub-banner">
+      <span class="coord-tag" data-en="PROGRESSIVE FOUNDRY GUIDE" data-zh="二维光栅化渐进指南">PROGRESSIVE FOUNDRY GUIDE</span>
+      <h1 data-en="Paths, Meshes, Gradients, and Pixels" data-zh="路径、网格、渐变与像素缓冲">Paths, Meshes, Gradients, and Pixels</h1>
+      <p style="margin:0;color:var(--ink-soft)" data-en="Every block below is compiled and verified against moongfx in CI." data-zh="以下每段示例代码均在 CI 中针对本仓源码实编校验。">Every block below is compiled and verified against <code>moongfx</code> in CI.</p>
+    </section>
+
+    <div class="doc-grid">
+      <aside class="doc-toc">
+        <h4 data-en="Contents" data-zh="目录">Contents</h4>
+        <a href="#g-surface">1. Surface &amp; Canvas</a>
+        <a href="#g-paths">2. Bézier Paths &amp; Strokes</a>
+        <a href="#g-mask">3. Triangles &amp; Coverage Mask</a>
+      </aside>
+
+      <div>
+        <article class="doc-section" id="g-surface">
+          <span class="coord-tag">01 · FIRST DRAWING</span>
+          <h2 data-en="Drawing Into a Software Surface" data-zh="绘制至软件像素帧缓冲">Drawing Into a Software Surface</h2>
+          <p data-en="Create a @soft.Surface, wrap it in @moongfx.Canvas, paint shapes, and read back exact normalized (r, g, b, a) floats." data-zh="创建 @soft.Surface 并交由 @moongfx.Canvas 绘制几何图形，随时按坐标回读归一化 RGBA 值。">Create a <code>@soft.Surface</code>, wrap it in <code>@moongfx.Canvas</code>, paint shapes, and read back exact normalized <code>(r, g, b, a)</code> floats.</p>
+          <pre class="px-code" data-nocheck>moon add moonbitstack/moongfx</pre>
+          <pre class="px-code" data-lang="mbt">test {
+  let surface = @soft.Surface::new(120, 80)
+  let canvas = @moongfx.Canvas::new(surface)
+  canvas.clear(@moonrgba.Color::rgb(250, 248, 244))
+  canvas.fill_circle(
+    @moonmath.Vec2::new(60.0, 40.0),
+    28.0,
+    @moongfx.solid(@moonrgba.Color::rgb(225, 29, 72)),
+  )
+  let (r, _, _, a) = surface.pixel(60, 40)
+  assert_true(r > 0.8)
+  assert_true(a > 0.99)
+}</pre>
+        </article>
+
+        <article class="doc-section" id="g-paths">
+          <span class="coord-tag">02 · PATHS &amp; STROKES</span>
+          <h2 data-en="Cubic Curves, Rounded Joins, and Linear Gradients" data-zh="三次曲线、圆角连接与线性渐变">Cubic Curves, Rounded Joins, and Linear Gradients</h2>
+          <p data-en="Chain move_to, quad_to, cubic_to, and rounded_rect on PathBuilder, then stroke or fill with solid or gradient paints." data-zh="通过 PathBuilder 串联直线、二次/三次贝塞尔曲线与圆角矩形，再配以描边样式与渐变着色器。">Chain <code>move_to</code>, <code>quad_to</code>, <code>cubic_to</code>, and <code>rounded_rect</code> on <code>PathBuilder</code>, then stroke or fill with solid or gradient paints.</p>
+          <pre class="px-code" data-lang="mbt">test {
+  let path = @moongfx.Path::builder()
+    .move_to(@moonmath.Vec2::new(8.0, 40.0))
+    .cubic_to(
+      @moonmath.Vec2::new(28.0, 4.0),
+      @moonmath.Vec2::new(68.0, 76.0),
+      @moonmath.Vec2::new(96.0, 20.0),
+    )
+    .build()
+  let st = @moongfx.Stroke::new(4.0).with_join(@moongfx.Join::Round)
+  let tris = @moongfx.stroke(path, st)
+  assert_true(tris.length() > 0)
+}</pre>
+        </article>
+
+        <article class="doc-section" id="g-mask">
+          <span class="coord-tag">03 · COVERAGE MASKS</span>
+          <h2 data-en="Standalone Tessellation &amp; Subpixel Coverage" data-zh="独立三角剖分与覆盖率掩码">Standalone Tessellation &amp; Subpixel Coverage</h2>
+          <p data-en="Call @moongfx.fill and @moongfx.rasterize directly when feeding your own GPU pipeline or glyph atlas." data-zh="无需创建完整画布，也可直接调用 @moongfx.fill 与 @moongfx.rasterize 产出三角形与亚像素覆盖掩码。">Call <code>@moongfx.fill</code> and <code>@moongfx.rasterize</code> directly when feeding your own GPU pipeline or glyph atlas.</p>
+          <pre class="px-code" data-lang="mbt">test {
+  let disc = @moongfx.Path::builder()
+    .circle(@moonmath.Vec2::new(16.0, 16.0), 10.0)
+    .build()
+  let tris = @moongfx.fill(disc)
+  let mask = @moongfx.rasterize(tris, 32, 32)
+  assert_true(mask.coverage(16, 16) > 0.95)
+  assert_eq(mask.coverage(0, 0), 0.0)
+}</pre>
+        </article>
+      </div>
+    </div>
+
+    <footer class="foundry-footer">
+      <span>moongfx · Apache-2.0</span>
+      <div class="foundry-footer-links">
+        <a href="./" data-en="Foundry" data-zh="光栅工坊">Foundry</a>
+        <a href="./api.html" data-en="API" data-zh="接口">API</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moongfx">mooncakes.io</a>
+        <a href="https://github.com/moonbitstack/moongfx">GitHub</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

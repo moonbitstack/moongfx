@@ -1,129 +1,288 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>moongfx</title>
+  <title>moongfx — 2D Path Tessellation, Glyph Atlas &amp; Software Rasterizer for MoonBit</title>
+  <meta name="description" content="Cubic Bézier flattening, fill and stroke tessellation, shelf glyph atlas, GPU batch builder, and antialiasing software rasterizer in pure MoonBit." />
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles/theme.css" />
+  <link rel="stylesheet" href="./styles/foundry.css" />
+  <script src="./scripts/foundry.js"></script>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="#">
-        <img src="./assets/logo.svg" alt="moongfx" />
-        <span>moongfx</span>
-      </a>
-      <div class="controls">
-        <button class="pill" data-theme-btn="system" data-zh="跟随系统" data-en="System">跟随系统</button>
-        <button class="pill" data-theme-btn="light" data-zh="浅色" data-en="Light">浅色</button>
-        <button class="pill" data-theme-btn="dark" data-zh="暗色" data-en="Dark">暗色</button>
-        <button class="pill" data-theme-btn="scheduled" data-zh="定时" data-en="Scheduled">定时</button>
-        <button class="pill" data-lang-btn="zh">中文</button>
-        <button class="pill" data-lang-btn="en">EN</button>
-      </div>
-    </header>
+  <div class="ruler-top" aria-hidden="true">
+    <div class="ruler-ticks">
+      <span>0px</span><span>128px</span><span>256px</span><span>384px</span><span>512px</span><span>640px</span><span>768px</span><span>896px</span><span>1024px</span>
+    </div>
+    <span class="coord-readout" id="cursor-coords">(0, 0) px</span>
+  </div>
 
-    <section class="hero">
-      <div>
-        <h1>moongfx</h1>
-        <p data-zh="二维光栅化与几何引擎：贝塞尔扁平化、描边与三角剖分、字形图集、布尔裁剪、滤波与 moonsurf/soft 像素渲染。" data-en="2D rasterizer and geometry engine for MoonBit: path tessellation, glyph atlas, boolean ops, blur FX, and moonsurf/soft pixels.">二维光栅化与几何引擎：贝塞尔扁平化、描边与三角剖分、字形图集、布尔裁剪、滤波与 moonsurf/soft 像素渲染。</p>
-        <div class="stats">
-          <span class="stat"><span data-zh="版本：" data-en="Version: ">版本：</span><strong id="mod-version">-</strong></span>
-          <span class="stat"><span data-zh="子包：" data-en="Packages: ">子包：</span><strong id="pkg-count">-</strong></span>
-          <span class="stat"><span data-zh="公开项：" data-en="API: ">公开项：</span><strong id="api-count">-</strong></span>
+  <header class="foundry-bar">
+    <div class="foundry-bar-inner">
+      <a class="foundry-brand" href="./" aria-label="moongfx home">
+        <img src="./assets/logo.svg" alt="" width="28" height="28" />
+        <span class="foundry-brand-word">moongfx</span>
+      </a>
+      <nav class="foundry-nav" aria-label="Primary">
+        <a href="./" aria-current="page" data-en="Foundry" data-zh="光栅工坊">Foundry</a>
+        <a href="./guide.html" data-en="Guide" data-zh="进阶指南">Guide</a>
+        <a href="./api.html" data-en="API" data-zh="接口参考">API</a>
+      </nav>
+      <div class="foundry-ctls">
+        <button class="px-btn" id="px-theme-trigger" type="button" aria-label="Theme mode">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" fill="currentColor"/><rect x="9" y="2" width="5" height="5" fill="currentColor" opacity="0.45"/><rect x="2" y="9" width="5" height="5" fill="currentColor" opacity="0.45"/><rect x="9" y="9" width="5" height="5" fill="currentColor"/></svg>
+          <span id="px-theme-label">Auto</span>
+        </button>
+        <div class="px-popover" id="px-popover" role="dialog" aria-label="Theme and timezone">
+          <div class="px-pop-lbl" data-en="Surface Mode" data-zh="底稿四态">Surface Mode</div>
+          <div class="px-pop-grid">
+            <button class="px-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+            <button class="px-opt" type="button" data-theme-opt="light" data-en="Proof" data-zh="光学底稿">Proof</button>
+            <button class="px-opt" type="button" data-theme-opt="dark" data-en="CRT" data-zh="荧光栅格">CRT</button>
+            <button class="px-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="定时">Timed</button>
+          </div>
+          <div class="px-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
+          <select class="px-tz" id="px-tz" aria-label="Timezone"></select>
+        </div>
+        <button class="px-btn" id="lang-toggle" type="button">中文</button>
+        <a class="px-btn" href="https://github.com/moonbitstack/moongfx" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="foundry-wrap">
+    <!-- Asymmetric Optical Drafting Sheet Hero -->
+    <section class="drafting-hero">
+      <div class="hero-left">
+        <span class="coord-tag" data-en="ORIGIN (0,0) · FLOAT32 GEOMETRY · SUBPIXEL COVERAGE" data-zh="原点 (0,0) · 32 位浮点几何 · 亚像素覆盖率">ORIGIN (0,0) · FLOAT32 GEOMETRY · SUBPIXEL COVERAGE</span>
+        <h1 class="drafting-title"><span data-en="From Continuous Curve" data-zh="自连续贝塞尔曲线，">From Continuous Curve</span><br><span style="color:var(--ink)" data-en="to Exact Pixel Coverage." data-zh="至精确亚像素覆盖。">to Exact Pixel Coverage.</span></h1>
+        <p class="drafting-lede" data-en="moongfx turns 2D Bézier paths, strokes, gradients, and glyphs into indexed triangle meshes, shelf-packed coverage masks, GPU draw batches, or antialiased RGBA framebuffers — deterministic across every MoonBit target." data-zh="moongfx 将二维贝塞尔路径、圆角描边、线性径向渐变与字形轮廓转化为三角网格、货架图集掩码、GPU 批次缓冲或抗锯齿 RGBA 像素帧，在四目标上保持逐像素确定性。">moongfx turns 2D Bézier paths, strokes, gradients, and glyphs into indexed triangle meshes, shelf-packed coverage masks, GPU draw batches, or antialiased RGBA framebuffers — deterministic across every MoonBit target.</p>
+        <div class="cmd-box">
+          <code id="install-cmd">moon add moonbitstack/moongfx</code>
+          <button class="cmd-copy" type="button" data-copy="#install-cmd" data-en="Copy" data-zh="复制">Copy</button>
         </div>
       </div>
-      <div class="loupe-panel">
-        <div class="loupe-row">
-          <strong data-zh="16x 亚像素覆盖放大镜" data-en="16x Subpixel Coverage Loupe">16x 亚像素覆盖放大镜</strong>
-          <span id="loupe-coord" style="font-size:12px;color:var(--muted);">(x=9, y=6) α=1.00</span>
-          <div>
-            <button class="pill active" data-mode="rgba">RGBA</button>
-            <button class="pill" data-mode="coverage">Coverage</button>
-            <button class="pill" data-mode="wire">Wireframe</button>
+
+      <aside class="hero-spec-col" aria-label="Technical specifications">
+        <div class="spec-row">
+          <strong id="m-ver">v0.1.0</strong>
+          <span data-en="Release" data-zh="当前版本">Release</span>
+        </div>
+        <div class="spec-row">
+          <strong id="m-pkgs">8</strong>
+          <span data-en="Packages (core · soft · gpu)" data-zh="分层子包">Packages (core · soft · gpu)</span>
+        </div>
+        <div class="spec-row">
+          <strong>Float32</strong>
+          <span data-en="IEEE Subpixel Coordinates" data-zh="亚像素几何精度">IEEE Subpixel Coordinates</span>
+        </div>
+        <div class="spec-row">
+          <strong>NonZero / EvenOdd</strong>
+          <span data-en="Winding &amp; Scanline Rules" data-zh="环绕填充法则">Winding &amp; Scanline Rules</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Live MoonBit Subpixel Rasterizer & 9x9 Coverage Microscope -->
+    <section class="microscope-frame" id="microscope">
+      <div class="microscope-toolbar">
+        <div class="tool-group" role="group" aria-label="Shape presets">
+          <button class="tool-switch is-on" type="button" data-shape="crescent" data-en="Cubic Crescent" data-zh="三次贝塞尔弦月">Cubic Crescent</button>
+          <button class="tool-switch" type="button" data-shape="star" data-en="Self-Intersecting Star" data-zh="自交五角星">Self-Intersecting Star</button>
+          <button class="tool-switch" type="button" data-shape="stroke" data-en="Round-Join Stroke" data-zh="圆角连接描边">Round-Join Stroke</button>
+        </div>
+        <div class="tool-group">
+          <button class="tool-switch" type="button" id="btn-winding" data-en="Rule: NonZero" data-zh="法则: NonZero">Rule: NonZero</button>
+          <button class="tool-switch" type="button" id="btn-wireframe" data-en="Wireframe: Off" data-zh="三角剖分网: 关">Wireframe: Off</button>
+        </div>
+      </div>
+
+      <div class="microscope-split">
+        <div class="raster-viewport">
+          <div class="vp-caption">
+            <span data-en="moongfx/soft · 64×40 Antialiased Surface (click/move to probe)" data-zh="moongfx/soft · 64×40 实编软件光栅画布（移动或点击取样）">moongfx/soft · 64×40 Antialiased Surface (click/move to probe)</span>
+            <span id="tri-count-lbl">Triangles: —</span>
+          </div>
+          <div class="raster-stage-wrap">
+            <canvas id="raster-canvas" width="640" height="400" aria-label="Rasterized surface preview"></canvas>
           </div>
         </div>
-        <canvas id="loupe-canvas" width="288" height="192"></canvas>
+
+        <div class="loupe-viewport">
+          <div>
+            <div class="vp-caption">
+              <span data-en="9×9 Subpixel Coverage Loupe (Mask::coverage)" data-zh="9×9 亚像素覆盖率放大镜 (Mask::coverage)">9×9 Subpixel Coverage Loupe (Mask::coverage)</span>
+              <span id="loupe-origin-lbl">@ (27, 16)</span>
+            </div>
+            <div class="loupe-grid" id="loupe-grid" aria-live="polite"></div>
+          </div>
+          <div class="loupe-telemetry">
+            <span id="sample-xy">Pixel (27, 16)</span>
+            <span id="sample-cov">α = 1.00</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="grid">
-      <article class="card">
-        <h3 data-zh="三角剖分与布尔" data-en="Tessellation & Bool">三角剖分与布尔</h3>
-        <p data-zh="NonZero/EvenOdd 填充、圆角描边、Sutherland-Hodgman 裁剪与约束 Delaunay 剖分（moongfx/mesh）。" data-en="NonZero/EvenOdd fill, stroke expansion, polygon clipping, and constrained Delaunay triangulation.">NonZero/EvenOdd 填充、圆角描边、Sutherland-Hodgman 裁剪与约束 Delaunay 剖分（moongfx/mesh）。</p>
+    <!-- Foundry Capabilities Matrix -->
+    <section class="foundry-matrix">
+      <article class="matrix-cell">
+        <span class="coord-tag">01 · TESSELLATION</span>
+        <h3 data-en="Fill &amp; Stroke Triangulation" data-zh="填充与描边三角剖分">Fill &amp; Stroke Triangulation</h3>
+        <p data-en="Adaptive Bézier flattening with configurable tolerance, Miter/Bevel/Round joins, Butt/Round/Square caps, dash patterns, and NonZero or EvenOdd winding." data-zh="自适应曲率扁平化，完整支持斜接、斜切、圆角连接与虚线节律，并输出紧凑索引三角形。">Adaptive Bézier flattening with configurable tolerance, Miter/Bevel/Round joins, Butt/Round/Square caps, dash patterns, and <code>NonZero</code> or <code>EvenOdd</code> winding.</p>
       </article>
-      <article class="card">
-        <h3 data-zh="字形图集与排版" data-en="Atlas & Text">字形图集与排版</h3>
-        <p data-zh="Shelf 货架图集缓存与 moonfont 字形接入，支持对齐与自动断行（moongfx/text）。" data-en="Shelf glyph atlas cache with moonfont integration and text wrapping (moongfx/text).">Shelf 货架图集缓存与 moonfont 字形接入，支持对齐与自动断行（moongfx/text）。</p>
+      <article class="matrix-cell">
+        <span class="coord-tag">02 · GLYPH ATLAS</span>
+        <h3 data-en="Shelf-Packed Coverage Atlas" data-zh="货架式字形覆盖率图集">Shelf-Packed Coverage Atlas</h3>
+        <p data-en="Atlas and GlyphCache pack rasterized glyph masks into growing shelves with zero wasted rows and instant cache lookup." data-zh="Atlas 与 GlyphCache 将光栅化后的字形掩码紧密排入货架行，支持动态扩容与高速命中。"><code>Atlas</code> and <code>GlyphCache</code> pack rasterized glyph masks into growing shelves with zero wasted rows and instant cache lookup.</p>
       </article>
-      <article class="card">
-        <h3 data-zh="SoftSurfBackend" data-en="SoftSurfBackend">SoftSurfBackend</h3>
-        <p data-zh="直接实现 moonsurf/spec.Backend，将 Semantic/Draw2D 帧光栅化为 RGBA 像素缓冲。" data-en="Implements moonsurf/spec.Backend, rasterizing frames directly into RGBA buffers.">直接实现 moonsurf/spec.Backend，将 Semantic/Draw2D 帧光栅化为 RGBA 像素缓冲。</p>
+      <article class="matrix-cell">
+        <span class="coord-tag">03 · SOFT &amp; GPU</span>
+        <h3 data-en="Readback Pixels or Upload Batches" data-zh="像素回读与 GPU 批次双出口">Readback Pixels or Upload Batches</h3>
+        <p data-en="moongfx/soft renders gradients, clips, and masks into an inspectable RGBA Surface; moongfx/gpu records vertex/index draw calls ready for WebGPU." data-zh="moongfx/soft 直接输出可逐像素检视的 RGBA 帧缓冲；moongfx/gpu 则合并顶点与索引供 GPU 一次上传。"><code>moongfx/soft</code> renders gradients, clips, and masks into an inspectable RGBA <code>Surface</code>; <code>moongfx/gpu</code> records vertex/index draw calls ready for WebGPU.</p>
       </article>
     </section>
 
-    <section class="workshop">
-      <h2 data-zh="API 索引" data-en="API Reference">API 索引</h2>
-      <div class="api-controls">
-        <input id="api-search" class="api-search" type="search" placeholder="Filter symbols..." />
+    <footer class="foundry-footer">
+      <span>moongfx · Apache-2.0</span>
+      <div class="foundry-footer-links">
+        <a href="./guide.html" data-en="Guide" data-zh="指南">Guide</a>
+        <a href="./api.html" data-en="API" data-zh="接口">API</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moongfx">mooncakes.io</a>
+        <a href="https://github.com/moonbitstack/moongfx">GitHub</a>
       </div>
-      <div id="api-list" class="api-list"></div>
-    </section>
-  </div>
-  <script>
-    window.initWorkshop = () => {
-      const cv = document.getElementById("loupe-canvas");
-      if (!cv) return;
-      const ctx = cv.getContext("2d");
-      let mode = "rgba";
-      const draw = () => {
-        ctx.fillStyle = "#0b111b";
-        ctx.fillRect(0, 0, cv.width, cv.height);
-        const cell = 16;
-        const cx = 9, cy = 6, rad = 4.2;
-        for (let y = 0; y < 12; y++) {
-          for (let x = 0; x < 18; x++) {
-            const d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy);
-            const cov = Math.max(0, Math.min(1, rad + 0.5 - d));
-            if (mode === "rgba") {
-              ctx.fillStyle = `rgba(56, 189, 248, ${cov.toFixed(2)})`;
-              ctx.fillRect(x * cell + 1, y * cell + 1, cell - 2, cell - 2);
-            } else if (mode === "coverage") {
-              const g = Math.round(cov * 255);
-              ctx.fillStyle = `rgb(${g},${g},${g})`;
-              ctx.fillRect(x * cell + 1, y * cell + 1, cell - 2, cell - 2);
+    </footer>
+  </main>
+
+  <script type="module">
+    const canvas = document.getElementById("raster-canvas");
+    const ctx = canvas ? canvas.getContext("2d") : null;
+    const loupeGrid = document.getElementById("loupe-grid");
+    const triLbl = document.getElementById("tri-count-lbl");
+    const originLbl = document.getElementById("loupe-origin-lbl");
+    const sampleXy = document.getElementById("sample-xy");
+    const sampleCov = document.getElementById("sample-cov");
+    const btnWinding = document.getElementById("btn-winding");
+    const btnWire = document.getElementById("btn-wireframe");
+
+    let curShape = "crescent";
+    let evenOdd = false;
+    let showWire = false;
+    let probeX = 27;
+    let probeY = 16;
+
+    try {
+      const mod = await import("./engine/moongfx.js");
+
+      function render() {
+        const isDark = document.documentElement.dataset.resolvedTheme === "dark";
+        const data = JSON.parse(mod.raster_proof(curShape, evenOdd, probeX, probeY, isDark));
+        const W = data.w;
+        const H = data.h;
+        const scale = 10;
+
+        if (ctx) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (let y = 0; y < H; y++) {
+            for (let x = 0; x < W; x++) {
+              const i = (y * W + x) * 3;
+              ctx.fillStyle = `rgb(${data.rgb[i]}, ${data.rgb[i + 1]}, ${data.rgb[i + 2]})`;
+              ctx.fillRect(x * scale, y * scale, scale, scale);
             }
-            ctx.strokeStyle = "rgba(148,163,184,0.22)";
-            ctx.strokeRect(x * cell, y * cell, cell, cell);
           }
+          // Subtle pixel grid
+          ctx.strokeStyle = isDark ? "rgba(148,163,184,0.12)" : "rgba(15,23,42,0.08)";
+          ctx.lineWidth = 1;
+          for (let x = 0; x <= W; x++) {
+            ctx.beginPath(); ctx.moveTo(x * scale, 0); ctx.lineTo(x * scale, H * scale); ctx.stroke();
+          }
+          for (let y = 0; y <= H; y++) {
+            ctx.beginPath(); ctx.moveTo(0, y * scale); ctx.lineTo(W * scale, y * scale); ctx.stroke();
+          }
+          // Tessellation wireframe overlay
+          if (showWire) {
+            ctx.strokeStyle = isDark ? "#fbbf24" : "#0f172a";
+            ctx.lineWidth = 1.1;
+            for (const t of data.tris) {
+              ctx.beginPath();
+              ctx.moveTo(t[0] * scale, t[1] * scale);
+              ctx.lineTo(t[2] * scale, t[3] * scale);
+              ctx.lineTo(t[4] * scale, t[5] * scale);
+              ctx.closePath();
+              ctx.stroke();
+            }
+          }
+          // Probe reticle box
+          const x0 = Math.max(0, Math.min(W - 9, probeX - 4));
+          const y0 = Math.max(0, Math.min(H - 9, probeY - 4));
+          ctx.strokeStyle = "#f59e0b";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x0 * scale, y0 * scale, 9 * scale, 9 * scale);
         }
-        if (mode === "wire" || mode === "rgba") {
-          ctx.strokeStyle = "#f8fafc";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.arc(cx * cell, cy * cell, rad * cell, 0, Math.PI * 2);
-          ctx.stroke();
+
+        if (loupeGrid) {
+          loupeGrid.innerHTML = data.loupe.map((c) => {
+            const isCenter = c.x === probeX && c.y === probeY;
+            const lum = 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
+            const fg = lum > 138 ? "#0f172a" : "#f8fafc";
+            const txt = c.cov > 0 ? c.cov.toFixed(2).replace(/^0/, "") : "·";
+            return `<div class="loupe-cell${isCenter ? " is-center" : ""}" style="background:rgb(${c.r},${c.g},${c.b});color:${fg}">${txt}</div>`;
+          }).join("");
         }
-      };
-      document.querySelectorAll("[data-mode]").forEach((b) => {
+
+        if (triLbl) triLbl.textContent = `Triangles: ${data.triCount}`;
+        if (originLbl) originLbl.textContent = `@ (${probeX}, ${probeY})`;
+        if (sampleXy) sampleXy.textContent = `Pixel (${probeX}, ${probeY})`;
+        if (sampleCov) sampleCov.textContent = `coverage α = ${Number(data.centerCov).toFixed(2)}`;
+      }
+
+      document.querySelectorAll("[data-shape]").forEach((b) => {
         b.addEventListener("click", () => {
-          mode = b.dataset.mode;
-          document.querySelectorAll("[data-mode]").forEach((x) => x.classList.toggle("active", x === b));
-          draw();
+          document.querySelectorAll("[data-shape]").forEach((x) => x.classList.remove("is-on"));
+          b.classList.add("is-on");
+          curShape = b.dataset.shape;
+          render();
         });
       });
-      const coord = document.getElementById("loupe-coord");
-      cv.addEventListener("mousemove", (e) => {
-        const r = cv.getBoundingClientRect();
-        const x = Math.max(0, Math.min(17, Math.floor(((e.clientX - r.left) / r.width) * 18)));
-        const y = Math.max(0, Math.min(11, Math.floor(((e.clientY - r.top) / r.height) * 12)));
-        const cov = Math.max(0, Math.min(1, 4.7 - Math.hypot(x + 0.5 - 9, y + 0.5 - 6)));
-        if (coord) coord.textContent = `(x=${x}, y=${y}) α=${cov.toFixed(2)}`;
-      });
-      draw();
-    };
+
+      if (btnWinding) {
+        btnWinding.addEventListener("click", () => {
+          evenOdd = !evenOdd;
+          btnWinding.classList.toggle("is-on", evenOdd);
+          btnWinding.textContent = `Rule: ${evenOdd ? "EvenOdd" : "NonZero"}`;
+          render();
+        });
+      }
+
+      if (btnWire) {
+        btnWire.addEventListener("click", () => {
+          showWire = !showWire;
+          btnWire.classList.toggle("is-on", showWire);
+          btnWire.textContent = `Wireframe: ${showWire ? "On" : "Off"}`;
+          render();
+        });
+      }
+
+      if (canvas) {
+        const pick = (e) => {
+          const r = canvas.getBoundingClientRect();
+          probeX = Math.max(0, Math.min(63, Math.floor(((e.clientX - r.left) / r.width) * 64)));
+          probeY = Math.max(0, Math.min(39, Math.floor(((e.clientY - r.top) / r.height) * 40)));
+          render();
+        };
+        canvas.addEventListener("pointerdown", pick);
+        canvas.addEventListener("pointermove", (e) => {
+          if (e.buttons || e.pointerType === "mouse") pick(e);
+        });
+      }
+
+      window.onFoundryTheme = () => render();
+      render();
+    } catch (_) {
+      if (triLbl) triLbl.textContent = "Build docs/engine/moongfx.js";
+    }
   </script>
-  <script src="./scripts/site.js"></script>
 </body>
 </html>

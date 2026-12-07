@@ -1,15 +1,14 @@
-<p align="center">
-  <svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="moongfx">
-    <rect x="0" y="0" width="120" height="120" rx="24" fill="#12141c"/>
-    <circle cx="60" cy="60" r="34" fill="#e2584a"/>
-    <path d="M60 18 L70 46 L100 46 L76 64 L85 92 L60 74 L35 92 L44 64 L20 46 L50 46 Z" fill="none" stroke="#8fd4c4" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="60" cy="60" r="10" fill="#f2c14e"/>
-  </svg>
-</p>
-
-<h1 align="center">moongfx</h1>
-
-<p align="center">Two-dimensional drawing for MoonBit: paths, fill and stroke tessellation, a glyph atlas, and a software rasteriser that reads back the pixels it drew.</p>
+<div align="center">
+  <img src="docs/assets/logo.svg" alt="moongfx" width="84" height="84" />
+  <h1>moongfx</h1>
+  <p><b>Two-dimensional drawing for MoonBit: paths, fill and stroke tessellation, a glyph atlas, and a software rasteriser that reads back the pixels it drew.</b></p>
+  <p>
+    <a href="https://moonbitstack.github.io/moongfx/">Foundry</a> ·
+    <a href="https://moonbitstack.github.io/moongfx/guide.html">Guide</a> ·
+    <a href="https://moonbitstack.github.io/moongfx/api.html">API</a> ·
+    <a href="https://mooncakes.io/docs/moonbitstack/moongfx">mooncakes</a>
+  </p>
+</div>
 
 <p align="center">
   <a href="#install">Install</a> ·
