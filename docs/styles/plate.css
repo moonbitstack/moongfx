@@ -1951,13 +1951,36 @@ html[data-resolved-theme="dark"] .loupe-cell::after {
 }
 
 
-/* ---- scope: the five per cent roll ---------------------------------------
-   One load in twenty lands here instead of on the plate. The sheet becomes the
-   tube of an instrument: the paper turns to phosphor, the 48 px rule shrinks to
-   an 8 px cell so the lattice the drawings were always on becomes visible, and
-   a scanline passes over it. The type and the figures keep their own
-   construction — they only get coarser, because the grid did. */
-html.scope {
+/* ---- the egg: one load in twenty ---------------------------------------
+   Two shapes of the same joke, chosen by the tube the reader is on. On paper it
+   is 8bit: a palette cut down to a handful of inks, an eight pixel lattice, and
+   figures that step down to that grid. On ink it is the scope: phosphor, a
+   graticule with a heavier line every eighty, a scanline passing over. Both keep
+   the plate's construction; only the inks and the grid change. */
+html.egg {
+  --paper: #f2ecdd;
+  --paper-2: #e9e1cf;
+  --paper-3: #ddd3bd;
+  --ink: #16182b;
+  --ink-2: #3a3d5c;
+  --ink-3: #6b6e8c;
+  --rule: #c9bfa6;
+  --rule-2: #b0a68b;
+  --grid: rgba(22, 24, 43, 0.05);
+  --wash: rgba(22, 24, 43, 0.05);
+  --wash-2: rgba(22, 24, 43, 0.1);
+  --vector: #d63b2c;
+  --raster: #1f8f7c;
+  --handle: #d99b28;
+  --code-bg: #1a1c2e;
+  --code-ink: #e7e2cf;
+  --code-rule: #2c2f47;
+  --shadow: rgba(22, 24, 43, 0.14);
+  --egg-minor: rgba(22, 24, 43, 0.075);
+  --egg-major: rgba(22, 24, 43, 0.15);
+}
+
+html.egg[data-resolved-theme="dark"] {
   --paper: #050a07;
   --paper-2: #07100b;
   --paper-3: #0a1610;
@@ -1976,16 +1999,17 @@ html.scope {
   --code-ink: #b9ffd2;
   --code-rule: #15462c;
   --shadow: rgba(0, 0, 0, 0.6);
+  --egg-minor: rgba(139, 243, 174, 0.055);
+  --egg-major: rgba(139, 243, 174, 0.13);
 }
 
-html.scope body {
-  /* Minor cells every eight pixels, a heavier line every eighty: the graticule
-     of an instrument rather than graph paper. */
+html.egg body {
+  /* Minor cells every eight pixels, a heavier line every eighty. */
   background-image:
-    linear-gradient(to right, rgba(139, 243, 174, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 243, 174, 0.055) 1px, transparent 1px),
-    linear-gradient(to right, rgba(139, 243, 174, 0.13) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 243, 174, 0.13) 1px, transparent 1px);
+    linear-gradient(to right, var(--egg-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--egg-minor) 1px, transparent 1px),
+    linear-gradient(to right, var(--egg-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--egg-major) 1px, transparent 1px);
   background-size:
     8px 8px,
     8px 8px,
@@ -1993,15 +2017,13 @@ html.scope body {
     80px 80px;
 }
 
-html.scope body::after {
+html.egg body::after {
   opacity: 0.02;
 }
 
-html.scope .display .vec {
-  -webkit-text-stroke: 1.3px var(--ink);
-}
-
+/* The tube only exists on ink; on paper the egg is 8bit and has no scanline. */
 .scope-layer {
+  display: none;
   position: fixed;
   inset: 0;
   z-index: 91;
@@ -2010,6 +2032,10 @@ html.scope .display .vec {
     repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.3) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
     radial-gradient(120% 92% at 50% 46%, rgba(0, 0, 0, 0) 48%, rgba(0, 0, 0, 0.55) 100%),
     radial-gradient(58% 38% at 50% 0%, rgba(139, 243, 174, 0.06), rgba(0, 0, 0, 0) 72%);
+}
+
+html.egg[data-resolved-theme="dark"] .scope-layer {
+  display: block;
   animation: scope-flicker 7s steps(1) infinite;
 }
 
@@ -2025,13 +2051,12 @@ html.scope .display .vec {
   .scope-layer { animation: none; }
 }
 
-/* The surface is drawn by the engine in its own two inks; on the tube they are
-   turned to the one phosphor rather than left as a warm rectangle in a dark page. */
-html.scope #raster-canvas,
-html.scope #loupe,
-html.scope .brand img,
-html.scope .foot-mark img {
-  /* Two inks and a raster are turned to the one phosphor; the darks stay dark. */
+/* The surface and the mark are drawn in the brand inks; on the tube they are
+   turned to the one phosphor. On paper they are left as they are. */
+html.egg[data-resolved-theme="dark"] #raster-canvas,
+html.egg[data-resolved-theme="dark"] #loupe,
+html.egg[data-resolved-theme="dark"] .brand img,
+html.egg[data-resolved-theme="dark"] .foot-mark img {
   filter: hue-rotate(122deg) saturate(0.72) brightness(1.04);
 }
 
@@ -2071,4 +2096,16 @@ html.scope .foot-mark img {
   height: 5px;
   background: var(--raster);
   display: block;
+}
+
+.scope-tag .egg-night {
+  display: none;
+}
+
+html[data-resolved-theme="dark"] .scope-tag .egg-day {
+  display: none;
+}
+
+html[data-resolved-theme="dark"] .scope-tag .egg-night {
+  display: inline;
 }

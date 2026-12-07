@@ -24,7 +24,7 @@
   };
 
   const scoped = rollScope();
-  if (scoped) root.classList.add("scope");
+  if (scoped) root.classList.add("egg");
   const THEME_KEY = "moongfx_theme";
   const TZ_KEY = "moongfx_tz";
   const LANG_KEY = "moongfx_lang";
@@ -481,12 +481,12 @@
   const rowsFor = (c) => {
     const box = c.getBoundingClientRect();
     if (!box.height) return 0;
-    const scope = root.classList.contains("scope");
+    const egg = root.classList.contains("egg");
     // Ten and a half pixels a cell: coarse enough to read as a bitmap, fine
     // enough to keep the counters of S and X open. On the tube the lattice is
     // eight pixels, so the word steps down to match it.
-    const cell = scope ? 15 : 10.5;
-    return Math.min(scope ? 13 : 17, Math.max(9, Math.round(box.height / cell)));
+    const cell = egg ? 15 : 10.5;
+    return Math.min(egg ? 13 : 17, Math.max(9, Math.round(box.height / cell)));
   };
 
   let wordBusy = false;
@@ -534,7 +534,7 @@
   let scopeTag = null;
 
   const paintScope = () => {
-    root.classList.add("scope");
+    root.classList.add("egg");
     if (!scopeLayer) {
       scopeLayer = document.createElement("div");
       scopeLayer.className = "scope-layer";
@@ -546,7 +546,8 @@
       scopeTag.type = "button";
       scopeTag.className = "scope-tag";
       scopeTag.title = "Back to the plate";
-      scopeTag.innerHTML = "<i></i><b>scope · 1 in 20</b><span>cell 8 px</span>";
+      scopeTag.innerHTML =
+        "<i></i><b class=\"egg-day\">8bit · 1 in 20</b><b class=\"egg-night\">scope · 1 in 20</b><span>cell 8 px</span>";
       scopeTag.addEventListener("click", exitScope);
       document.body.appendChild(scopeTag);
     }
@@ -554,7 +555,7 @@
   };
 
   const exitScope = () => {
-    root.classList.remove("scope");
+    root.classList.remove("egg");
     sessionStorage.setItem(SCOPE_KEY, "off");
     if (scopeLayer) scopeLayer.remove();
     if (scopeTag) scopeTag.remove();
@@ -617,7 +618,7 @@
       });
     }
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && root.classList.contains("scope")) exitScope();
+      if (e.key === "Escape" && root.classList.contains("egg")) exitScope();
     });
 
     applyLang(lang0, false);
