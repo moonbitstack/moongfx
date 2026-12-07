@@ -644,7 +644,15 @@
     }
   });
 
+  // Canvas does not wait for a web font the way layout does: ask for the face
+  // by name and draw once it is in, or the block shapes come from a fallback.
   if (document.fonts) {
     document.fonts.ready.then(() => drawWord(false));
+    Promise.all([
+      document.fonts.load('800 64px Archivo'),
+      document.fonts.load('800 64px "Noto Sans SC"'),
+    ])
+      .then(() => drawWord(false))
+      .catch(() => {});
   }
 })();
