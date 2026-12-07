@@ -157,9 +157,10 @@ def logo_checks():
         len(re.findall(r"<rect[^>]*width=\"96\"", body)) == 0,
         "logo: a rectangle covers the whole canvas",
     )
-    check(body.count("<path") >= 6, "logo: the coverage cells are missing")
-    check('stroke="' in body, "logo: the exact contour is missing")
-    check('fill-rule="nonzero"' in body, "logo: the cells are not a single fill")
+    cells = re.findall(r'<rect x="[\d.]+" y="[\d.]+" width="([\d.]+)"', body)
+    check(len(cells) >= 40, "logo: the coverage mask has too few cells")
+    check(len(set(cells)) == 1, "logo: the cells are not one grid")
+    check('fill="#c9452e"' in body, "logo: the ink is not the brand cinnabar")
 
 
 def figure_checks():
