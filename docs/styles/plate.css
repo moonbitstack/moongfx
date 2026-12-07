@@ -611,6 +611,8 @@ main {
   display: block;
   width: 100%;
   height: 100%;
+  /* One canvas pixel is one cell: only nearest-neighbour can preserve it. */
+  image-rendering: pixelated;
 }
 
 .display .fallback {

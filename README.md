@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" alt="moongfx: the letter G sampled into a 16 by 16 coverage mask" width="96" height="96" />
+  <img src="docs/assets/logo.svg" alt="moongfx: the letter G assembled from raised square cells" width="96" height="96" />
   <h1>moongfx</h1>
   <p><b>Continuous curves, exact pixel coverage.</b><br />
   Two-dimensional drawing for MoonBit: Bézier paths, fill and stroke tessellation,<br />

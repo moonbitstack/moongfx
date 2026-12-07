@@ -151,16 +151,50 @@ def logo_checks():
     body = text(LOGO)
     check('xmlns="http://www.w3.org/2000/svg"' in body, "logo: no xmlns")
     check('viewBox="0 0 96 96"' in body, "logo: no square viewBox")
-    check("<title>" in body, "logo: no title")
+    check("<title>moongfx</title>" in body, "logo: no title")
     check('role="img"' in body, "logo: no img role")
+    check(
+        "the letter G assembled from raised square cells" in body,
+        "logo: the accessible name does not describe the mark",
+    )
     check(
         len(re.findall(r"<rect[^>]*width=\"96\"", body)) == 0,
         "logo: a rectangle covers the whole canvas",
     )
-    cells = re.findall(r'<rect x="[\d.]+" y="[\d.]+" width="([\d.]+)"', body)
-    check(len(cells) >= 40, "logo: the coverage mask has too few cells")
-    check(len(set(cells)) == 1, "logo: the cells are not one grid")
-    check('fill="#c9452e"' in body, "logo: the ink is not the brand cinnabar")
+
+    # The mark is one extruded mask: a lit top plane, a shaded right plane, the
+    # front plane itself, and the grooves between neighbouring cells. Each is a
+    # single path, so two adjacent faces cannot alias against each other.
+    plane = re.search(r'<path d="([^"]+)" fill="#c9452e" fill-rule="nonzero"/>', body)
+    check(plane is not None, "logo: no front plane")
+    if plane is None:
+        return
+    cell = 5.0
+    found = re.findall(r"M([\d.]+) ([\d.]+)h5\.0v5\.0h-5\.0Z", plane.group(1))
+    check(len(found) >= 80, "logo: the front plane has too few cells")
+    cells = {(float(x), float(y)) for x, y in found}
+    check(len(cells) == len(found), "logo: a cell is drawn twice")
+
+    check('fill="url(#lit)"' in body, "logo: the top faces are not lit")
+    check(body.count("<stop") >= 2, "logo: the light has no falloff")
+    check('fill="#6b1f0c"' in body, "logo: the right faces are not shaded")
+
+    # Every groove must join two cells, so the count has to match the mask: a
+    # groove on the silhouette would be a cut, not a seam.
+    grooves = re.search(r'<path d="([^"]+)" fill="none" stroke="#9c3521"', body)
+    check(grooves is not None, "logo: the cells are not grooved")
+    if grooves is None:
+        return
+    want_v = sum(1 for (x, y) in cells if (x + cell, y) in cells)
+    want_h = sum(1 for (x, y) in cells if (x, y + cell) in cells)
+    check(
+        grooves.group(1).count("v5.45") == want_v,
+        "logo: the vertical grooves do not match the cell adjacency",
+    )
+    check(
+        grooves.group(1).count("h5.45") == want_h,
+        "logo: the horizontal grooves do not match the cell adjacency",
+    )
 
 
 def figure_checks():

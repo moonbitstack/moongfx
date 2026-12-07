@@ -389,77 +389,93 @@
 
   /* ---- the wordmark: the browser's own rasteriser at 16 px per cell ---- */
 
-  let wordBusy = false;
-
-  const paintWord = (c, blockCss) => {
+  const paintWord = (c, rows) => {
     const box = c.getBoundingClientRect();
     if (!box.width || !box.height) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const cols = Math.max(18, Math.floor(box.width / blockCss));
-    const rows = Math.max(6, Math.floor(box.height / blockCss));
+    rows = Math.max(8, Math.round(rows));
+    // The grid is the canvas: one cell is one device pixel, so the browser can
+    // only scale it up, never blend two cells into a third tone.
+    const cols = Math.max(12, Math.round((rows * box.width) / box.height));
     const off = document.createElement("canvas");
     off.width = cols;
     off.height = rows;
     const o = off.getContext("2d", { willReadFrequently: true });
     const word = c.dataset.word || "PIXELS";
-    o.clearRect(0, 0, cols, rows);
-    let size = rows * 1.5;
-    o.font = `500 ${size}px Archivo, "Noto Sans SC", sans-serif`;
-    const m = o.measureText(word);
-    if (m.width > cols * 0.99) {
-      size *= (cols * 0.99) / m.width;
-      o.font = `500 ${size}px Archivo, "Noto Sans SC", sans-serif`;
-    }
+    const family = 'Archivo, "Noto Sans SC", sans-serif';
+    const glyphs = [...word];
+    let size = rows * 2;
+    o.font = `700 ${size}px ${family}`;
+    let m = o.measureText(word);
+    const fit = Math.min(
+      (cols * 0.985) / m.width,
+      (rows * 0.9) / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent),
+    );
+    size *= fit;
+    o.font = `700 ${size}px ${family}`;
     o.fillStyle = "#000";
     o.textBaseline = "alphabetic";
-    o.fillText(word, (cols - o.measureText(word).width) / 2, rows * 0.93 - size * 0.06);
+    // Measured ink, not a guessed baseline: the word sits on the optical centre.
+    m = o.measureText(word);
+    const asc = m.actualBoundingBoxAscent;
+    const desc = m.actualBoundingBoxDescent;
+    // Set the word to the full measure by opening the tracking, not by pulling
+    // the letterforms: a bitmap face that is stretched sideways stops being the
+    // face it came from, and the line has to end where the line above ends.
+    const widths = glyphs.map((g) => o.measureText(g).width);
+    const ink = widths.reduce((a, b) => a + b, 0);
+    const gaps = Math.max(1, glyphs.length - 1);
+    // Flush left, and set to the measure by opening the tracking rather than by
+    // pulling the letterforms: a bitmap face stretched sideways stops being the
+    // face it came from. Widening the tracking is what a discrete grid does when
+    // it has to reach the same margin as the continuous line above it.
+    const track = Math.min(size * 0.38, Math.max(0, (cols * 0.985 - ink) / gaps));
+    let pen = 0;
+    const baseline = (rows - (asc + desc)) / 2 + asc;
+    glyphs.forEach((g, i) => {
+      o.fillText(g, pen, baseline);
+      pen += widths[i] + track;
+    });
     const data = o.getImageData(0, 0, cols, rows).data;
 
-    c.width = Math.round(box.width * dpr);
-    c.height = Math.round(box.height * dpr);
+    c.width = cols;
+    c.height = rows;
     const ctx = c.getContext("2d");
-    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.clearRect(0, 0, cols, rows);
     ctx.fillStyle = css("--ink");
-    const px = (box.width * dpr) / cols;
+    const at = (x, y) => data[(y * cols + x) * 4 + 3] / 255;
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
-        const a = data[(y * cols + x) * 4 + 3] / 255;
-        // Three coverage levels, not a continuous alpha: the word is printed,
-        // not airbrushed. A half-covered cell only survives next to a solid one,
-        // so no speck floats away from a stem.
-        if (a < 0.26) continue;
-        let step = a >= 0.7 ? 1 : 0.52;
-        if (step < 1) {
-          let grip = false;
-          for (let dy = -1; dy <= 1 && !grip; dy++) {
-            for (let dx = -1; dx <= 1 && !grip; dx++) {
-              const yy = y + dy;
-              const xx = x + dx;
-              if (yy < 0 || yy >= rows || xx < 0 || xx >= cols) continue;
-              if (data[(yy * cols + xx) * 4 + 3] / 255 >= 0.7) grip = true;
-            }
-          }
-          if (!grip) continue;
-        }
-        ctx.globalAlpha = step;
-        ctx.fillRect(Math.round(x * px), Math.round(y * px), Math.ceil(px), Math.ceil(px));
+        // One bit per cell. A cell is either inked or it is not: a half-covered
+        // cell next to a stem reads as dither noise, not as measurement, and the
+        // measurement is what the plate below is for.
+        if (at(x, y) < 0.42) continue;
+        ctx.fillRect(x, y, 1, 1);
       }
     }
     ctx.globalAlpha = 1;
   };
 
-  const resolveWord = (factor, duration) => {
+  const rowsFor = (c) => {
+    const box = c.getBoundingClientRect();
+    if (!box.height) return 0;
+    // Ten and a half pixels a cell: coarse enough to read as a bitmap, fine
+    // enough to keep the counters of S and X open.
+    return Math.min(17, Math.max(9, Math.round(box.height / 10.5)));
+  };
+
+  let wordBusy = false;
+
+  const resolveWord = (coarse, duration) => {
     const c = document.getElementById("word-ras");
     if (!c || wordBusy) return;
-    const box = c.getBoundingClientRect();
-    if (!box.width) return;
-    const base = Math.max(5, Math.round(box.width / 92));
+    if (!c.getBoundingClientRect().width) return;
+    const base = rowsFor(c);
     if (reduce) {
       paintWord(c, base);
       return;
     }
     wordBusy = true;
-    const from = Math.round(base * factor);
+    const from = Math.max(7, Math.round(base / coarse));
     const t0 = performance.now();
     const step = (now) => {
       const k = Math.min(1, (now - t0) / duration);
@@ -482,8 +498,8 @@
     if (!c) return;
     const box = c.getBoundingClientRect();
     if (!box.width || !box.height) return;
-    if (animate) resolveWord(1.9, 820);
-    else paintWord(c, Math.max(5, Math.round(box.width / 92)));
+    if (animate) resolveWord(2.2, 760);
+    else paintWord(c, rowsFor(c));
   };
 
   /* ---- boot ---- */
@@ -520,7 +536,7 @@
 
     const word = document.getElementById("word-ras");
     if (word) {
-      word.addEventListener("pointerenter", () => resolveWord(2.6, 640));
+      word.addEventListener("pointerenter", () => resolveWord(2.2, 620));
     }
     const motif = document.getElementById("motif");
     if (motif) {
