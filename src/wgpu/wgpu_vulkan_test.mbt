@@ -16,7 +16,7 @@ test "WgpuBackend renders rect and DemoFace text live on Vulkan lavapipe" {
   let device = @moonwgpu.Instance::new(backend=vk)
     .request_adapter()
     .request_device()
-  let backend = try! @wgpu.WgpuBackend::new(device, 64, 48)
+  let backend = @wgpu.WgpuBackend::new(device, 64, 48)
   let canvas = @moongfx.Canvas::new(backend)
   canvas.clear(@moonrgba.Color::rgb(10, 20, 30))
   canvas.fill_rect(
@@ -35,7 +35,7 @@ test "WgpuBackend renders rect and DemoFace text live on Vulkan lavapipe" {
   )
   canvas.flush()
   assert_true(backend.last_error() is None)
-  let rgba = try! backend.readback_rgba()
+  let rgba = backend.readback_rgba()
   assert_eq(rgba.length(), 64 * 48 * 4)
 
   // Inside red rect at (12, 12)

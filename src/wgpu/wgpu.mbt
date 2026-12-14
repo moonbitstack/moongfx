@@ -53,7 +53,7 @@ pub let glyph_wgsl : String =
   #|@fragment
   #|fn fs_main(in: GlyphOut) -> @location(0) vec4<f32> {
   #|  let texel = textureSample(atlas_tex, atlas_samp, in.uv);
-  #|  return vec4<f32>(in.color.rgb * texel.rgb, in.color.a * texel.a);
+  #|  return in.color * texel;
   #|}
 
 ///|
@@ -152,7 +152,7 @@ fn to_ndc_x(x : Float, width : Int32) -> Float {
 ///|
 fn to_ndc_y(y : Float, height : Int32) -> Float {
   let h = if height <= 0 { 1.0F } else { Float::from_int(height) }
-  y / h * 2.0F - 1.0F
+  1.0F - y / h * 2.0F
 }
 
 ///|
@@ -187,6 +187,78 @@ fn check_shader(shader : @moonwgpu.ShaderModule) -> Unit raise @core.Refused {
 }
 
 ///|
+#cfg(target="native")
+fn create_stage_shaders(
+  device : @moonwgpu.Device,
+) -> (
+  @moonwgpu.ShaderModule,
+  @moonwgpu.ShaderModule,
+  @moonwgpu.ShaderModule,
+  @moonwgpu.ShaderModule,
+  String,
+  String,
+) raise @core.Refused {
+  let path_vs = device.create_shader_module(
+    descriptor=@types.ShaderModuleDescriptor::spirv(
+      label="moongfx-path-vs",
+      words=path_vertex_spv,
+    ),
+  )
+  check_shader(path_vs)
+  let path_fs = device.create_shader_module(
+    descriptor=@types.ShaderModuleDescriptor::spirv(
+      label="moongfx-path-fs",
+      words=path_fragment_spv,
+    ),
+  )
+  check_shader(path_fs)
+  let glyph_vs = device.create_shader_module(
+    descriptor=@types.ShaderModuleDescriptor::spirv(
+      label="moongfx-glyph-vs",
+      words=glyph_vertex_spv,
+    ),
+  )
+  check_shader(glyph_vs)
+  let glyph_fs = device.create_shader_module(
+    descriptor=@types.ShaderModuleDescriptor::spirv(
+      label="moongfx-glyph-fs",
+      words=glyph_fragment_spv,
+    ),
+  )
+  check_shader(glyph_fs)
+  (path_vs, path_fs, glyph_vs, glyph_fs, "main", "main")
+}
+
+///|
+#cfg(not(target="native"))
+fn create_stage_shaders(
+  device : @moonwgpu.Device,
+) -> (
+  @moonwgpu.ShaderModule,
+  @moonwgpu.ShaderModule,
+  @moonwgpu.ShaderModule,
+  @moonwgpu.ShaderModule,
+  String,
+  String,
+) raise @core.Refused {
+  let path_shader = device.create_shader_module(
+    descriptor=@types.ShaderModuleDescriptor::wgsl(
+      label="moongfx-path",
+      source=path_wgsl,
+    ),
+  )
+  check_shader(path_shader)
+  let glyph_shader = device.create_shader_module(
+    descriptor=@types.ShaderModuleDescriptor::wgsl(
+      label="moongfx-glyph",
+      source=glyph_wgsl,
+    ),
+  )
+  check_shader(glyph_shader)
+  (path_shader, path_shader, glyph_shader, glyph_shader, "vs_main", "fs_main")
+}
+
+///|
 /// Create a `WgpuBackend` with an offscreen RGBA render target and WGSL pipelines.
 pub fn WgpuBackend::new(
   device : @moonwgpu.Device,
@@ -207,21 +279,9 @@ pub fn WgpuBackend::new(
   )
   let target_view = target.create_view()
 
-  let path_shader = device.create_shader_module(
-    descriptor=@types.ShaderModuleDescriptor::wgsl(
-      label="moongfx-path",
-      source=path_wgsl,
-    ),
+  let (path_vs, path_fs, glyph_vs, glyph_fs, vs_entry, fs_entry) = create_stage_shaders(
+    device,
   )
-  check_shader(path_shader)
-
-  let glyph_shader = device.create_shader_module(
-    descriptor=@types.ShaderModuleDescriptor::wgsl(
-      label="moongfx-glyph",
-      source=glyph_wgsl,
-    ),
-  )
-  check_shader(glyph_shader)
 
   let path_layout = device.create_pipeline_layout(
     descriptor=@types.PipelineLayoutDescriptor::new(bind_group_layouts=[]),
@@ -230,8 +290,8 @@ pub fn WgpuBackend::new(
     descriptor=@types.RenderPipelineDescriptor::new(
       layout=path_layout.id(),
       vertex=@types.VertexState::new(
-        shader=path_shader.id(),
-        entry_point="vs_main",
+        shader=path_vs.id(),
+        entry_point=vs_entry,
         buffers=[
           @types.VertexBufferLayout::new(
             array_stride=24,
@@ -252,8 +312,8 @@ pub fn WgpuBackend::new(
         ],
       ),
       fragment=@types.FragmentState::new(
-        shader=path_shader.id(),
-        entry_point="fs_main",
+        shader=path_fs.id(),
+        entry_point=fs_entry,
         targets=[@types.ColorTargetState::new(format~, blend=alpha_blend())],
       ),
       label="moongfx-path-pipeline",
@@ -283,8 +343,8 @@ pub fn WgpuBackend::new(
     descriptor=@types.RenderPipelineDescriptor::new(
       layout=glyph_layout.id(),
       vertex=@types.VertexState::new(
-        shader=glyph_shader.id(),
-        entry_point="vs_main",
+        shader=glyph_vs.id(),
+        entry_point=vs_entry,
         buffers=[
           @types.VertexBufferLayout::new(
             array_stride=32,
@@ -310,8 +370,8 @@ pub fn WgpuBackend::new(
         ],
       ),
       fragment=@types.FragmentState::new(
-        shader=glyph_shader.id(),
-        entry_point="fs_main",
+        shader=glyph_fs.id(),
+        entry_point=fs_entry,
         targets=[@types.ColorTargetState::new(format~, blend=alpha_blend())],
       ),
       label="moongfx-glyph-pipeline",
@@ -687,6 +747,46 @@ pub impl @moongfx.Backend for WgpuBackend with fn pop_clip(self) {
 
 ///|
 pub impl @moongfx.Backend for WgpuBackend with fn flush(self) {
+  let prepared : Array[(QueuedDraw, @moonwgpu.Buffer)] = []
+  try {
+    for draw in self.draws {
+      match draw {
+        Path(vertices~, vertex_count~, scissor~) => {
+          if scissor.w <= 0 || scissor.h <= 0 || vertex_count <= 0 {
+            continue
+          }
+          let vb = self.device.create_buffer(
+            descriptor=@types.BufferDescriptor::new(
+              size=vertices.length(),
+              usage=@types.BufferUsages::vertex() |
+                @types.BufferUsages::copy_dst(),
+            ),
+          )
+          self.device.queue().write_buffer(buffer=vb, offset=0, data=vertices)
+          prepared.push((draw, vb))
+        }
+        Textured(vertices~, bind_group=_, scissor~) => {
+          if scissor.w <= 0 || scissor.h <= 0 {
+            continue
+          }
+          let vb = self.device.create_buffer(
+            descriptor=@types.BufferDescriptor::new(
+              size=vertices.length(),
+              usage=@types.BufferUsages::vertex() |
+                @types.BufferUsages::copy_dst(),
+            ),
+          )
+          self.device.queue().write_buffer(buffer=vb, offset=0, data=vertices)
+          prepared.push((draw, vb))
+        }
+      }
+    }
+  } catch {
+    err => {
+      self.error_state = Some(err)
+      return
+    }
+  }
   let encoder = self.device.create_command_encoder(label="moongfx-flush")
   let pass = try {
     let (r, g, b) = self.clear_color.components()
@@ -711,20 +811,10 @@ pub impl @moongfx.Backend for WgpuBackend with fn flush(self) {
   let mut draws_sent = 0
   let mut tris_sent = 0
   try {
-    for draw in self.draws {
+    for item in prepared {
+      let (draw, vb) = item
       match draw {
-        Path(vertices~, vertex_count~, scissor~) => {
-          if scissor.w <= 0 || scissor.h <= 0 || vertex_count <= 0 {
-            continue
-          }
-          let vb = self.device.create_buffer(
-            descriptor=@types.BufferDescriptor::new(
-              size=vertices.length(),
-              usage=@types.BufferUsages::vertex() |
-                @types.BufferUsages::copy_dst(),
-            ),
-          )
-          self.device.queue().write_buffer(buffer=vb, offset=0, data=vertices)
+        Path(vertices=_, vertex_count~, scissor~) => {
           pass.set_pipeline(pipeline=self.path_pipeline)
           pass.set_scissor_rect(
             x=scissor.x,
@@ -737,18 +827,7 @@ pub impl @moongfx.Backend for WgpuBackend with fn flush(self) {
           draws_sent = draws_sent + 1
           tris_sent = tris_sent + vertex_count / 3
         }
-        Textured(vertices~, bind_group~, scissor~) => {
-          if scissor.w <= 0 || scissor.h <= 0 {
-            continue
-          }
-          let vb = self.device.create_buffer(
-            descriptor=@types.BufferDescriptor::new(
-              size=vertices.length(),
-              usage=@types.BufferUsages::vertex() |
-                @types.BufferUsages::copy_dst(),
-            ),
-          )
-          self.device.queue().write_buffer(buffer=vb, offset=0, data=vertices)
+        Textured(vertices=_, bind_group~, scissor~) => {
           pass.set_pipeline(pipeline=self.glyph_pipeline)
           pass.set_bind_group(index=0, bind_group~)
           pass.set_scissor_rect(

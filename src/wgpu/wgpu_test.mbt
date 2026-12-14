@@ -46,4 +46,20 @@ test "WgpuBackend executes Canvas clear, shapes, text, and clip on memory HAL" {
   assert_true(backend.submitted_triangles() >= 6)
   let rgba = try! backend.readback_rgba()
   assert_eq(rgba.length(), 64 * 48 * 4)
+
+  // Verify WGSL modules parse and validate cleanly on Memory HAL.
+  let path_mod = device.create_shader_module(
+    descriptor=@types.ShaderModuleDescriptor::wgsl(
+      label="wgsl-path-check",
+      source=@wgpu.path_wgsl,
+    ),
+  )
+  assert_eq(path_mod.get_compilation_info().messages.length(), 0)
+  let glyph_mod = device.create_shader_module(
+    descriptor=@types.ShaderModuleDescriptor::wgsl(
+      label="wgsl-glyph-check",
+      source=@wgpu.glyph_wgsl,
+    ),
+  )
+  assert_eq(glyph_mod.get_compilation_info().messages.length(), 0)
 }
