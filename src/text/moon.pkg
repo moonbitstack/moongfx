@@ -1,5 +1,7 @@
-// Text layout, line wrapping, and `@moongfx.GlyphSource` adapter over `moonfont`.
+// Text layout, line wrapping, OpenType shaping, bidi, and `@moongfx.GlyphSource` adapter over `moonfont`.
 import {
   "moonbitstack/moonfont",
+  "moonbitstack/moonfont/shape",
+  "moonbitstack/moonfont/parley",
   "moonbitstack/moongfx",
 }

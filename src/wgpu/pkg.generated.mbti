@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moongfx/wgpu"
+
+import {
+  "moonbitstack/moongfx",
+  "moonbitstack/moonimage/raster",
+  "moonbitstack/moonrgba",
+  "moonbitstack/moonwgpu",
+  "moonbitstack/moonwgpu/core",
+  "moonbitstack/moonwgpu/types",
+}
+
+// Values
+pub let glyph_wgsl : String
+
+pub let path_wgsl : String
+
+// Errors
+
+// Types and methods
+pub struct WgpuBackend {
+  device : @moonwgpu.Device
+  width : Int32
+  height : Int32
+  format : @types.TextureFormat
+  target : @moonwgpu.Texture
+  target_view : @moonwgpu.TextureView
+  path_pipeline : @moonwgpu.RenderPipeline
+  glyph_pipeline : @moonwgpu.RenderPipeline
+  glyph_bgl : @moonwgpu.BindGroupLayout
+  sampler : @moonwgpu.Sampler
+  mut clear_color : @moonrgba.Color
+  mut submitted_draw_count : Int32
+  mut submitted_tri_count : Int32
+  mut error_state : @core.Refused?
+  // private fields
+}
+pub fn WgpuBackend::last_error(Self) -> @core.Refused?
+pub fn WgpuBackend::new(@moonwgpu.Device, Int32, Int32, format? : @types.TextureFormat) -> Self raise @core.Refused
+pub fn WgpuBackend::readback_rgba(Self) -> Array[Byte] raise @core.Refused
+pub fn WgpuBackend::submitted_draws(Self) -> Int32
+pub fn WgpuBackend::submitted_triangles(Self) -> Int32
+pub fn WgpuBackend::target(Self) -> @moonwgpu.Texture
+pub impl @moongfx.Backend for WgpuBackend
+
+// Type aliases
+
+// Traits

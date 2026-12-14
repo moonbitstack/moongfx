@@ -72,7 +72,7 @@ pub struct Encode {
   cmds : Array[DrawCmd]
 }
 pub fn Encode::new() -> Self
-pub fn Encode::push_triangles(Self, Array[@moongfx.Triangle], @moonrgba.Color, clip? : @moongfx.Bounds?) -> Unit
+pub fn Encode::push_triangles(Self, Array[@moongfx.Triangle], @moonrgba.Color, clip? : @moongfx.Bounds) -> Unit
 
 #derive(Eq)
 pub(all) struct PipelineDesc {

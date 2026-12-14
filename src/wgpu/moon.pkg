@@ -1,0 +1,23 @@
+import {
+  "moonbitstack/moongfx",
+  "moonbitstack/moonimage",
+  "moonbitstack/moonmath",
+  "moonbitstack/moonrgba",
+  "moonbitstack/moonwgpu",
+  "moonbitstack/moonwgpu/core",
+  "moonbitstack/moonwgpu/types",
+}
+
+import {
+  "moonbitstack/moonwgpu/hal/memory",
+} for "test"
+
+#cfg(target = "native")
+import {
+  "moonbitlang/core/env",
+  "moonbitstack/moonwgpu/hal/vulkan",
+} for "test"
+
+options(
+  targets: { "wgpu_vulkan_test.mbt": [ "native" ] },
+)

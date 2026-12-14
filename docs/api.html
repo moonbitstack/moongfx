@@ -54,12 +54,12 @@
     <header class="page-head">
       <div class="kicker"><span data-en="API 03 · every public declaration" data-zh="接口 03 · 全部公开声明">API 03 · every public declaration</span></div>
       <h1 data-en="Public reference" data-zh="公开接口参考">Public reference</h1>
-      <p><span data-en="Generated from each package's pkg.generated.mbti and the doc comments in the source. Version " data-zh="由各子包的 pkg.generated.mbti 与源码文档注释生成。版本 ">Generated from each package's <code>pkg.generated.mbti</code> and the doc comments in the source. Version </span><span data-fill="version">0.1.0</span> · <span data-fill="packages">8</span> <span data-en="packages" data-zh="个子包">packages</span> · <span data-fill="declarations">208</span> <span data-en="declarations." data-zh="条声明。">declarations.</span></p>
+      <p><span data-en="Generated from each package's pkg.generated.mbti and the doc comments in the source. Version " data-zh="由各子包的 pkg.generated.mbti 与源码文档注释生成。版本 ">Generated from each package's <code>pkg.generated.mbti</code> and the doc comments in the source. Version </span><span data-fill="version">0.2.0</span> · <span data-fill="packages">10</span> <span data-en="packages" data-zh="个子包">packages</span> · <span data-fill="declarations">225</span> <span data-en="declarations." data-zh="条声明。">declarations.</span></p>
     </header>
 
     <div class="api-bar">
       <input class="api-filter" id="api-filter" type="search" aria-label="Filter declarations" placeholder="Filter by name, type or method…" data-ph-en="Filter by name, type or method…" data-ph-zh="按名称、类型或方法筛选…" />
-      <span class="api-count" id="api-count">208 declarations</span>
+      <span class="api-count" id="api-count">225 declarations</span>
     </div>
 
     <div class="doc">
@@ -69,10 +69,12 @@
         <a href="#pkg-bool" data-spy="pkg-bool"><i>02</i><span>bool</span></a>
         <a href="#pkg-fx" data-spy="pkg-fx"><i>03</i><span>fx</span></a>
         <a href="#pkg-gpu" data-spy="pkg-gpu"><i>04</i><span>gpu</span></a>
-        <a href="#pkg-mesh" data-spy="pkg-mesh"><i>05</i><span>mesh</span></a>
-        <a href="#pkg-soft" data-spy="pkg-soft"><i>06</i><span>soft</span></a>
-        <a href="#pkg-surf" data-spy="pkg-surf"><i>07</i><span>surf</span></a>
-        <a href="#pkg-text" data-spy="pkg-text"><i>08</i><span>text</span></a>
+        <a href="#pkg-laws" data-spy="pkg-laws"><i>05</i><span>laws</span></a>
+        <a href="#pkg-mesh" data-spy="pkg-mesh"><i>06</i><span>mesh</span></a>
+        <a href="#pkg-soft" data-spy="pkg-soft"><i>07</i><span>soft</span></a>
+        <a href="#pkg-surf" data-spy="pkg-surf"><i>08</i><span>surf</span></a>
+        <a href="#pkg-text" data-spy="pkg-text"><i>09</i><span>text</span></a>
+        <a href="#pkg-wgpu" data-spy="pkg-wgpu"><i>10</i><span>wgpu</span></a>
       </aside>
       <div class="prose api-body">
                 <section class="pkg-sec" data-pkg="moonbitstack/moongfx" id="pkg-core">
@@ -1178,7 +1180,7 @@
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
-            <pre class="decl-sig" data-nocheck>pub fn Encode::push_triangles(Self, Array[@moongfx.Triangle], @moonrgba.Color, clip? : @moongfx.Bounds?) -&gt; Unit</pre>
+            <pre class="decl-sig" data-nocheck>pub fn Encode::push_triangles(Self, Array[@moongfx.Triangle], @moonrgba.Color, clip? : @moongfx.Bounds) -&gt; Unit</pre>
             <p class="decl-doc">Append `tris` with solid `color` and optional `clip` into a `DrawCmd`.</p>
           </article>
           <article class="decl" data-kind="type">
@@ -1207,8 +1209,31 @@
             <p class="decl-doc">One vertex of a batch: where it lands on the target, and where it samples. `texcoord` is in the pixel space of the texture the draw call names, so an atlas cell is `(x, y)` to `(x + width, y + height)`. A plain fill leaves it at zero and the backend ignores it.</p>
           </article>
         </section>
+        <section class="pkg-sec" data-pkg="moonbitstack/moongfx/laws" id="pkg-laws">
+          <div class="pkg-head"><span class="n">05</span><h2>moonbitstack/moongfx/laws</h2><span class="ct">4 items</span></div>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn atlas_shelf_fit(Int32, Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Advance a shelf atlas cursor by `item_w` within `[cursor, atlas_w]`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn clamp_coverage(Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Clamp an 8-bit coverage sample into `[0, 255]`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn clip_interval_len(Int32, Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Clip `[start, start + span)` to `[0, limit]`, returning the clipped span length.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn pixel_buffer_offset(Int32, Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Compute a verified RGBA pixel byte offset inside `[0, total_bytes]`.</p>
+          </article>
+        </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/mesh" id="pkg-mesh">
-          <div class="pkg-head"><span class="n">05</span><h2>moonbitstack/moongfx/mesh</h2><span class="ct">2 items</span></div>
+          <div class="pkg-head"><span class="n">06</span><h2>moonbitstack/moongfx/mesh</h2><span class="ct">2 items</span></div>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn area(Array[@moongfx.Triangle]) -&gt; Float</pre>
@@ -1221,7 +1246,7 @@
           </article>
         </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/soft" id="pkg-soft">
-          <div class="pkg-head"><span class="n">06</span><h2>moonbitstack/moongfx/soft</h2><span class="ct">6 items</span></div>
+          <div class="pkg-head"><span class="n">07</span><h2>moonbitstack/moongfx/soft</h2><span class="ct">6 items</span></div>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub struct Surface {
@@ -1259,7 +1284,7 @@
           </article>
         </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/surf" id="pkg-surf">
-          <div class="pkg-head"><span class="n">07</span><h2>moonbitstack/moongfx/surf</h2><span class="ct">6 items</span></div>
+          <div class="pkg-head"><span class="n">08</span><h2>moonbitstack/moongfx/surf</h2><span class="ct">6 items</span></div>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub struct SoftSurfBackend {
@@ -1298,11 +1323,26 @@
           </article>
         </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/text" id="pkg-text">
-          <div class="pkg-head"><span class="n">08</span><h2>moonbitstack/moongfx/text</h2><span class="ct">9 items</span></div>
+          <div class="pkg-head"><span class="n">09</span><h2>moonbitstack/moongfx/text</h2><span class="ct">13 items</span></div>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn bidi_runs(StringView, base_dir? : @shape.Direction) -&gt; Array[@parley.BidiRun]</pre>
+            <p class="decl-doc">Resolve bidirectional runs using `moonfont/parley` UAX #9.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn layout_bidi_paragraph(String, FontFace, Float, TextBox, base_dir? : @shape.Direction) -&gt; @parley.Paragraph</pre>
+            <p class="decl-doc">Lay out a shaped bidirectional paragraph via `moonfont/parley`.</p>
+          </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn layout_text(&amp;@moongfx.GlyphSource, String, Float, TextBox) -&gt; Array[Line]</pre>
             <p class="decl-doc">Lay out `text` inside `box` using `src`, returning positioned `Line` records.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn layout_text_bidi(&amp;@moongfx.GlyphSource, String, Float, TextBox, base_dir? : @shape.Direction) -&gt; Array[Line]</pre>
+            <p class="decl-doc">Lay out `text` inside `box` with UAX #9 bidi run reordering.</p>
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
@@ -1328,6 +1368,11 @@
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn FontFace::new(@moonfont.Face) -&gt; Self</pre>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn FontFace::shape_text(Self, StringView, direction? : @shape.Direction, features? : Array[@shape.Feature]) -&gt; Array[@shape.ShapedGlyph]</pre>
+            <p class="decl-doc">Shape a text run with OpenType GSUB/GPOS/kern tables via `moonfont/shape`.</p>
           </article>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>
@@ -1361,6 +1406,70 @@
   Char
 }</pre>
             <p class="decl-doc">Line-wrapping policy.</p>
+          </article>
+        </section>
+        <section class="pkg-sec" data-pkg="moonbitstack/moongfx/wgpu" id="pkg-wgpu">
+          <div class="pkg-head"><span class="n">10</span><h2>moonbitstack/moongfx/wgpu</h2><span class="ct">9 items</span></div>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub let glyph_wgsl : String</pre>
+            <p class="decl-doc">WGSL shader for textured quads (glyph coverage masks and RGBA images).</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub let path_wgsl : String</pre>
+            <p class="decl-doc">WGSL shader for solid and gradient-sampled 2D tessellated triangles.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub struct WgpuBackend {
+  device : @moonwgpu.Device
+  width : Int32
+  height : Int32
+  format : @types.TextureFormat
+  target : @moonwgpu.Texture
+  target_view : @moonwgpu.TextureView
+  path_pipeline : @moonwgpu.RenderPipeline
+  glyph_pipeline : @moonwgpu.RenderPipeline
+  glyph_bgl : @moonwgpu.BindGroupLayout
+  sampler : @moonwgpu.Sampler
+  mut clear_color : @moonrgba.Color
+  mut submitted_draw_count : Int32
+  mut submitted_tri_count : Int32
+  mut error_state : @core.Refused?
+  // private fields
+}</pre>
+            <p class="decl-doc">Real 2D GPU backend for `@moongfx.Canvas` built on `moonwgpu`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn WgpuBackend::last_error(Self) -&gt; @core.Refused?</pre>
+            <p class="decl-doc">Return the last deferred GPU error captured during `flush` or draw queueing, if any.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn WgpuBackend::new(@moonwgpu.Device, Int32, Int32, format? : @types.TextureFormat) -&gt; Self raise @core.Refused</pre>
+            <p class="decl-doc">Create a `WgpuBackend` with an offscreen RGBA render target and WGSL pipelines.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn WgpuBackend::readback_rgba(Self) -&gt; Array[Byte] raise @core.Refused</pre>
+            <p class="decl-doc">Read back the rendered target texture as tightly packed `width * height * 4` RGBA bytes.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn WgpuBackend::submitted_draws(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Total draw calls submitted by the most recent `flush`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn WgpuBackend::submitted_triangles(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Total triangles submitted by the most recent `flush`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn WgpuBackend::target(Self) -&gt; @moonwgpu.Texture</pre>
+            <p class="decl-doc">Return the underlying offscreen `moonwgpu.Texture`.</p>
           </article>
         </section>
       </div>

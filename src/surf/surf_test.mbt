@@ -19,8 +19,8 @@ test "SoftSurfBackend rasterizes moonsurf Rect, Circle, Path, TextRun, and Seman
         box,
         label="Go",
         style=@spec.SemStyle::new(
-          bg=Some(@moonrgba.Color::rgb(59, 130, 246)),
-          fg=Some(@moonrgba.Color::rgb(255, 255, 255)),
+          bg=@moonrgba.Color::rgb(59, 130, 246),
+          fg=@moonrgba.Color::rgb(255, 255, 255),
         ),
       ),
     ],

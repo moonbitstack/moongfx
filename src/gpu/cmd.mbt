@@ -51,7 +51,7 @@ pub fn Encode::push_triangles(
   self : Encode,
   tris : Array[@moongfx.Triangle],
   color : @moonrgba.Color,
-  clip~ : @moongfx.Bounds? = None,
+  clip? : @moongfx.Bounds,
 ) -> Unit {
   let first_index = self.indices.length()
   let base_v = self.vertices.length()

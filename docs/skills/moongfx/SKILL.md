@@ -5,9 +5,11 @@ description: "2D drawing in MoonBit: build paths (lines, quadratics, cubics, arc
 
 # moongfx
 
-Paths in, pixels or batches out. Three packages: `moonbitstack/moongfx` for the
-drawing contract, `moonbitstack/moongfx/soft` for the software backend, and
-`moonbitstack/moongfx/gpu` for the batch format a GPU backend uploads.
+Paths in, pixels or GPU draws out. Core packages: `moonbitstack/moongfx` for the
+drawing contract, `moonbitstack/moongfx/soft` for the software backend,
+`moonbitstack/moongfx/wgpu` for the `moonwgpu` WGSL 2D GPU backend,
+`moonbitstack/moongfx/text` for `moonfont` OpenType shaping and UAX #9 bidi layout,
+and `moonbitstack/moongfx/gpu` for the batch format.
 
 ```bash
 moon add moonbitstack/moongfx

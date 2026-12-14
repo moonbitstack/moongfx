@@ -337,6 +337,8 @@ Two of those scenes — the stroke and the curves — are also drawn by raqote, 
 
 The worst pixel is one on an edge, where the two sides sample differently: this rasteriser takes eight samples down each pixel row where the reference integrates exactly, and a round join is a chain of chords at the stroke's flattening tolerance where the reference draws an arc. The `text` scene agrees to the last bit because the atlas, the blit and the reference all draw the same rectangles.
 
+In addition, `moongfx/wgpu` executes live WGSL path and glyph-atlas rendering on Mesa `lavapipe` (`MOONGFX_VULKAN_LIVE=1`) with pixel read-back checks, and `moongfx/laws` proves atlas shelf packing, pixel buffer offset bounds, coverage clamping, and clip interval bounds via `moon prove src/laws`.
+
 ## API
 
 ### Types
@@ -389,8 +391,10 @@ The worst pixel is one on an edge, where the two sides sample differently: this 
 | `moongfx/bool` | 2D polygon clipping and boolean operations (`clip_rect`, `clip_poly`, `union`, `intersect`, `diff`, `xor`) |
 | `moongfx/mesh` | Constrained Delaunay triangulation (`cdt`) over `moonmath/geom` |
 | `moongfx/fx` | Separable `box_blur`, `gauss_blur`, and `drop_shadow` on masks |
-| `moongfx/text` | Text alignment, word/char wrapping (`layout_text`), and `FontFace` over `moonfont` |
+| `moongfx/text` | Text alignment, word/char wrapping (`layout_text`), UAX #9 bidi (`layout_text_bidi`), and OpenType shaping (`FontFace` over `moonfont`) |
 | `moongfx/surf` | `SoftSurfBackend` implementing `moonsurf/spec.Backend` |
+| `moongfx/wgpu` | `WgpuBackend` implementing `moongfx.Backend` over `moonwgpu` WGSL pipelines |
+| `moongfx/laws` | Formally verified atlas-shelf, pixel-offset, coverage, and clip-interval laws |
 
 ## What it is not
 

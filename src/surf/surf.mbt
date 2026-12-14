@@ -25,7 +25,7 @@ pub fn SoftSurfBackend::new(
   let safe_h = if h < 1 { 1 } else { h }
   let surface = @soft.Surface::new(safe_w, safe_h)
   let canvas = @moongfx.Canvas::new(surface)
-  { vp, surface, canvas, glyphs, images: {}, }
+  { vp, surface, canvas, glyphs, images: Map([]), }
 }
 
 ///|

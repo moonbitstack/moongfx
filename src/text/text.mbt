@@ -227,3 +227,148 @@ pub fn layout_text(
   }
   out
 }
+
+///|
+/// Shape a text run with OpenType GSUB/GPOS/kern tables via `moonfont/shape`.
+pub fn FontFace::shape_text(
+  self : FontFace,
+  text : StringView,
+  direction~ : @shape.Direction = Ltr,
+  features~ : Array[@shape.Feature] = @shape.default_features(),
+) -> Array[@shape.ShapedGlyph] {
+  self.face.shape(text, features~, direction~)
+}
+
+///|
+pub impl @parley.FontResolver for FontFace with fn shape_span(
+  self,
+  _font_id,
+  text,
+  direction,
+) {
+  self.face.shape(text, direction~)
+}
+
+///|
+pub impl @parley.FontResolver for FontFace with fn line_metrics(self, _font_id) {
+  let m = self.face.font_metrics()
+  let desc = if m.descent < 0 { -m.descent } else { m.descent }
+  (m.ascent, desc, m.line_gap)
+}
+
+///|
+/// Resolve bidirectional runs using `moonfont/parley` UAX #9.
+pub fn bidi_runs(
+  text : StringView,
+  base_dir~ : @shape.Direction = Ltr,
+) -> Array[@parley.BidiRun] {
+  @parley.resolve_bidi(text, base_dir~)
+}
+
+///|
+fn to_parley_align(align : Align) -> @parley.Align {
+  match align {
+    Left => @parley.Align::Start
+    Center => @parley.Align::Center
+    Right => @parley.Align::End
+  }
+}
+
+///|
+/// Lay out a shaped bidirectional paragraph via `moonfont/parley`.
+pub fn layout_bidi_paragraph(
+  text : String,
+  face : FontFace,
+  size : Float,
+  box : TextBox,
+  base_dir~ : @shape.Direction = Ltr,
+) -> @parley.Paragraph {
+  let px = size.round().to_int()
+  let font_size = if px < 1 { 1 } else { px }
+  let max_w = box.width.round().to_int()
+  let span : @parley.TextSpan = {
+    text,
+    style: { font_id: 0, font_size, letter_spacing: 0, },
+  }
+  if max_w > 0 {
+    @parley.layout_paragraph(
+      [span],
+      face,
+      max_width=max_w,
+      align=to_parley_align(box.align),
+      base_dir~,
+    )
+  } else {
+    @parley.layout_paragraph(
+      [span],
+      face,
+      align=to_parley_align(box.align),
+      base_dir~,
+    )
+  }
+}
+
+///|
+fn reorder_bidi_line(line : String, base_dir : @shape.Direction) -> String {
+  let chars = line.to_array()
+  if chars.is_empty() {
+    return line
+  }
+  let runs = @parley.resolve_bidi(line, base_dir~)
+  let ordered_runs = match base_dir {
+    @shape.Direction::Rtl => {
+      let rev : Array[@parley.BidiRun] = []
+      let mut i = runs.length() - 1
+      while i >= 0 {
+        rev.push(runs[i])
+        i = i - 1
+      }
+      rev
+    }
+    @shape.Direction::Ltr => runs
+  }
+  let sb = StringBuilder()
+  let n = chars.length()
+  for run in ordered_runs {
+    let s = if run.start < 0 { 0 } else { run.start }
+    let e = if run.stop > n { n } else { run.stop }
+    if run.direction == @shape.Direction::Rtl {
+      let mut idx = e - 1
+      while idx >= s {
+        sb.write_char(chars[idx])
+        idx = idx - 1
+      }
+    } else {
+      for idx = s; idx < e; idx = idx + 1 {
+        sb.write_char(chars[idx])
+      }
+    }
+  }
+  sb.to_string()
+}
+
+///|
+/// Lay out `text` inside `box` with UAX #9 bidi run reordering.
+pub fn layout_text_bidi(
+  src : &@moongfx.GlyphSource,
+  text : String,
+  size : Float,
+  box : TextBox,
+  base_dir~ : @shape.Direction = Ltr,
+) -> Array[Line] {
+  let wrapped = wrap_lines(src, text, size, box.width, wrap=box.wrap)
+  let asc = src.ascent(size)
+  let step = size * box.line_height
+  let out : Array[Line] = []
+  for i = 0; i < wrapped.length(); i = i + 1 {
+    let vis = reorder_bidi_line(wrapped[i], base_dir)
+    let w = measure_str(src, vis, size)
+    let x = match box.align {
+      Left => 0.0F
+      Center => (box.width - w) * 0.5F
+      Right => box.width - w
+    }
+    out.push({ text: vis, x, y: asc + Float::from_int(i) * step, width: w, })
+  }
+  out
+}

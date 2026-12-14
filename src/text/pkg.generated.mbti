@@ -3,11 +3,19 @@ package "moonbitstack/moongfx/text"
 
 import {
   "moonbitstack/moonfont",
+  "moonbitstack/moonfont/parley",
+  "moonbitstack/moonfont/shape",
   "moonbitstack/moongfx",
 }
 
 // Values
+pub fn bidi_runs(StringView, base_dir? : @shape.Direction) -> Array[@parley.BidiRun]
+
+pub fn layout_bidi_paragraph(String, FontFace, Float, TextBox, base_dir? : @shape.Direction) -> @parley.Paragraph
+
 pub fn layout_text(&@moongfx.GlyphSource, String, Float, TextBox) -> Array[Line]
+
+pub fn layout_text_bidi(&@moongfx.GlyphSource, String, Float, TextBox, base_dir? : @shape.Direction) -> Array[Line]
 
 pub fn wrap_lines(&@moongfx.GlyphSource, String, Float, Float, wrap? : Wrap) -> Array[String]
 
@@ -25,6 +33,8 @@ pub struct FontFace {
   face : @moonfont.Face
 }
 pub fn FontFace::new(@moonfont.Face) -> Self
+pub fn FontFace::shape_text(Self, StringView, direction? : @shape.Direction, features? : Array[@shape.Feature]) -> Array[@shape.ShapedGlyph]
+pub impl @parley.FontResolver for FontFace
 pub impl @moongfx.GlyphSource for FontFace
 
 #derive(Eq)
