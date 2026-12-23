@@ -9,7 +9,7 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "scripts" / "shaders"
-OUTPUT = ROOT / "src" / "wgpu" / "shaders_spv.mbt"
+OUTPUT = ROOT / "src" / "wgpu" / "spv.mbt"
 
 MODULES = [
     ("path.vert", "vert", "path_vertex_spv"),

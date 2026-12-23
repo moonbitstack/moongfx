@@ -1,6 +1,6 @@
 name = "moonbitstack/moongfx"
 
-version = "0.2.3"
+version = "0.3.0"
 
 readme = "README.md"
 
@@ -29,6 +29,9 @@ keywords = [
   "clipping",
   "gpu",
   "renderer",
+  "tiny-skia",
+  "raqote",
+  "vello",
 ]
 
 description = "Two-dimensional drawing for MoonBit: paths, fill and stroke tessellation, glyph atlas and a software rasteriser."
@@ -36,10 +39,10 @@ description = "Two-dimensional drawing for MoonBit: paths, fill and stroke tesse
 source = "src"
 
 import {
-  "moonbitstack/moonfont@0.2.2",
-  "moonbitstack/moonimage@0.3.2",
-  "moonbitstack/moonmath@0.4.2",
-  "moonbitstack/moonrgba@0.2.3",
-  "moonbitstack/moonsurf@0.1.5",
-  "moonbitstack/moonwgpu@0.1.7",
+  "moonbitstack/moonfont@0.3.0",
+  "moonbitstack/moonimage@0.4.0",
+  "moonbitstack/moonmath@0.5.0",
+  "moonbitstack/moonrgba@0.3.0",
+  "moonbitstack/moonsurf@0.2.0",
+  "moonbitstack/moonwgpu@0.2.0",
 }
