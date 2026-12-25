@@ -1,6 +1,6 @@
 name = "moonbitstack/moongfx"
 
-version = "0.3.1"
+version = "0.3.2"
 
 readme = "README.md"
 
@@ -43,6 +43,6 @@ import {
   "moonbitstack/moonimage@0.4.1",
   "moonbitstack/moonmath@0.5.0",
   "moonbitstack/moonrgba@0.3.0",
-  "moonbitstack/moonsurf@0.2.1",
-  "moonbitstack/moonwgpu@0.3.0",
+  "moonbitstack/moonsurf@0.2.2",
+  "moonbitstack/moonwgpu@0.3.1",
 }
