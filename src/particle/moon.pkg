@@ -1,1 +1,4 @@
-// Deterministic SoA 2D particle system.
+// Deterministic SoA 2D particle system, emitters, affectors, and ribbon trails.
+import {
+  "moonbitlang/core/math",
+}

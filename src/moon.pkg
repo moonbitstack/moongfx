@@ -6,6 +6,7 @@ import {
   "moonbitlang/core/debug",
   "moonbitlang/core/float",
   "moonbitlang/core/math",
+  "moonbitstack/moongfx/spec",
   "moonbitstack/moonimage",
   "moonbitstack/moonmath",
   "moonbitstack/moonrgba",

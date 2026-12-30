@@ -54,12 +54,12 @@
     <header class="page-head">
       <div class="kicker"><span data-en="API 03 · every public declaration" data-zh="接口 03 · 全部公开声明">API 03 · every public declaration</span></div>
       <h1 data-en="Public reference" data-zh="公开接口参考">Public reference</h1>
-      <p><span data-en="Generated from each package's pkg.generated.mbti and the doc comments in the source. Version " data-zh="由各子包的 pkg.generated.mbti 与源码文档注释生成。版本 ">Generated from each package's <code>pkg.generated.mbti</code> and the doc comments in the source. Version </span><span data-fill="version">0.4.0</span> · <span data-fill="packages">13</span> <span data-en="packages" data-zh="个子包">packages</span> · <span data-fill="declarations">307</span> <span data-en="declarations." data-zh="条声明。">declarations.</span></p>
+      <p><span data-en="Generated from each package's pkg.generated.mbti and the doc comments in the source. Version " data-zh="由各子包的 pkg.generated.mbti 与源码文档注释生成。版本 ">Generated from each package's <code>pkg.generated.mbti</code> and the doc comments in the source. Version </span><span data-fill="version">0.4.1</span> · <span data-fill="packages">14</span> <span data-en="packages" data-zh="个子包">packages</span> · <span data-fill="declarations">374</span> <span data-en="declarations." data-zh="条声明。">declarations.</span></p>
     </header>
 
     <div class="api-bar">
       <input class="api-filter" id="api-filter" type="search" aria-label="Filter declarations" placeholder="Filter by name, type or method…" data-ph-en="Filter by name, type or method…" data-ph-zh="按名称、类型或方法筛选…" />
-      <span class="api-count" id="api-count">307 declarations</span>
+      <span class="api-count" id="api-count">374 declarations</span>
     </div>
 
     <div class="doc">
@@ -74,14 +74,15 @@
         <a href="#pkg-particle" data-spy="pkg-particle"><i>07</i><span>particle</span></a>
         <a href="#pkg-pdf" data-spy="pkg-pdf"><i>08</i><span>pdf</span></a>
         <a href="#pkg-soft" data-spy="pkg-soft"><i>09</i><span>soft</span></a>
-        <a href="#pkg-surf" data-spy="pkg-surf"><i>10</i><span>surf</span></a>
-        <a href="#pkg-text" data-spy="pkg-text"><i>11</i><span>text</span></a>
-        <a href="#pkg-vector" data-spy="pkg-vector"><i>12</i><span>vector</span></a>
-        <a href="#pkg-wgpu" data-spy="pkg-wgpu"><i>13</i><span>wgpu</span></a>
+        <a href="#pkg-spec" data-spy="pkg-spec"><i>10</i><span>spec</span></a>
+        <a href="#pkg-surf" data-spy="pkg-surf"><i>11</i><span>surf</span></a>
+        <a href="#pkg-text" data-spy="pkg-text"><i>12</i><span>text</span></a>
+        <a href="#pkg-vector" data-spy="pkg-vector"><i>13</i><span>vector</span></a>
+        <a href="#pkg-wgpu" data-spy="pkg-wgpu"><i>14</i><span>wgpu</span></a>
       </aside>
       <div class="prose api-body">
                 <section class="pkg-sec" data-pkg="moonbitstack/moongfx" id="pkg-core">
-          <div class="pkg-head"><span class="n">01</span><h2>moonbitstack/moongfx</h2><span class="ct">173 items</span></div>
+          <div class="pkg-head"><span class="n">01</span><h2>moonbitstack/moongfx</h2><span class="ct">186 items</span></div>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub let coarse : Flatten</pre>
@@ -161,6 +162,16 @@
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn variable_stroke(Array[WidthSample], tolerance? : Float) -&gt; Array[Triangle]</pre>
             <p class="decl-doc">Expand a variable-width stroke with per-sample widths and smooth round caps.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn wang_cubic_steps(@moonmath.Vec2, @moonmath.Vec2, @moonmath.Vec2, @moonmath.Vec2, Float) -&gt; Int32</pre>
+            <p class="decl-doc">Wang's formula upper bound on segments needed to flatten a cubic Bezier within `tolerance`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn wang_quad_steps(@moonmath.Vec2, @moonmath.Vec2, @moonmath.Vec2, Float) -&gt; Int32</pre>
+            <p class="decl-doc">Wang's formula upper bound on segments needed to flatten a quadratic Bezier within `tolerance`.</p>
           </article>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>
@@ -836,6 +847,11 @@
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Path::flatten_wang(Self, flatten? : Flatten) -&gt; Array[Contour]</pre>
+            <p class="decl-doc">Flatten a path using Wang's analytic step count formula for quadratic and cubic Bezier segments.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Path::is_empty(Self) -&gt; Bool</pre>
             <p class="decl-doc">Whether the path draws nothing.</p>
           </article>
@@ -943,6 +959,63 @@
           </article>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub struct Picture {
+  width : Int32
+  height : Int32
+  ops : Array[PictureOp]
+  bounds : Bounds
+}</pre>
+            <p class="decl-doc">Retained immutable display list recorded from a `Canvas`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Picture::bounds(Self) -&gt; Bounds</pre>
+            <p class="decl-doc">Bounding box covering every geometric operation in the picture.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Picture::diff_dirty_tiles(Self, Self, tile_size? : Int32) -&gt; Array[(Int32, Int32)]</pre>
+            <p class="decl-doc">Return the `(tx, ty)` coordinates of `tile_size x tile_size` tiles whose operations differ.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Picture::height(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Target height of the recorded picture in pixels.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Picture::op_count(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Number of recorded drawing operations.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Picture::record(Int32, Int32, (Canvas) -&gt; Unit) -&gt; Self</pre>
+            <p class="decl-doc">Record all drawing calls emitted by `draw` into an immutable `Picture`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Picture::replay(Self, &amp;Backend) -&gt; Unit</pre>
+            <p class="decl-doc">Replay every recorded operation into `backend`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Picture::width(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Target width of the recorded picture in pixels.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) enum PictureOp {
+  Clear(@moonrgba.Color)
+  FillTris(Array[Triangle], Paint, Bounds)
+  FillMask(Mask, Bounds, Quad, Paint)
+  DrawImage(@raster.Image, Quad, Float)
+  PushClip(Mask)
+  PopClip
+}</pre>
+            <p class="decl-doc">A recorded device-space drawing operation inside a retained `Picture`.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct Quad {
   top_left : @moonmath.Vec2
   top_right : @moonmath.Vec2
@@ -1035,6 +1108,11 @@
   tolerance : Float
 }</pre>
             <p class="decl-doc">Everything about how a path is stroked: the width, what happens at corners and ends, the miter limit that stops a sharp corner running away, and an optional dash pattern.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Stroke::from_config(@spec.StrokeConfig) -&gt; Self</pre>
+            <p class="decl-doc">Construct a `Stroke` from a `@moonknob`-resolved `@spec.StrokeConfig`.</p>
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
@@ -1544,7 +1622,64 @@
           </article>
         </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/particle" id="pkg-particle">
-          <div class="pkg-head"><span class="n">07</span><h2>moonbitstack/moongfx/particle</h2><span class="ct">10 items</span></div>
+          <div class="pkg-head"><span class="n">07</span><h2>moonbitstack/moongfx/particle</h2><span class="ct">30 items</span></div>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn sample_color((Float, Float, Float, Float), (Float, Float, Float, Float), Float) -&gt; (Float, Float, Float, Float)</pre>
+            <p class="decl-doc">Linearly interpolate an RGBA tuple over normalized particle lifetime `u`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn sample_size(Float, Float, Float) -&gt; Float</pre>
+            <p class="decl-doc">Sample a scalar curve over normalized particle lifetime `u` in `[0, 1]`.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub struct Drag {
+  factor : Float
+}</pre>
+            <p class="decl-doc">Exponential velocity damping affector.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Drag::new(Float) -&gt; Self</pre>
+          </article>
+          <article class="decl" data-kind="impl">
+            <span class="decl-kind" data-kind="impl">impl</span>
+            <pre class="decl-sig" data-nocheck>pub impl Affector for Drag</pre>
+            <p class="decl-doc">Open force/affector extension contract for deterministic particle simulation.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub struct Emitter {
+  shape : EmitterShape
+  rate : Float
+  speed : Float
+  life : Float
+  mut accum : Float
+}</pre>
+            <p class="decl-doc">Configurable emitter driving a `ParticleSystem` with explicit `dt`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Emitter::emit(Self, ParticleSystem, Float) -&gt; Int32</pre>
+            <p class="decl-doc">Emit particles deterministically into `sys` over timestep `dt`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Emitter::new(EmitterShape, Float, Float, Float) -&gt; Self</pre>
+            <p class="decl-doc">Create a new emitter spawning `rate` particles per second.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) enum EmitterShape {
+  Point(Float, Float)
+  Line(Float, Float, Float, Float)
+  Ring(Float, Float, Float)
+  Cone(Float, Float, Float, Float)
+}</pre>
+            <p class="decl-doc">Geometric source shape for deterministic particle emission.</p>
+          </article>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub struct Gravity {
@@ -1599,6 +1734,78 @@
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn ParticleSystem::step(Self, Float, affectors? : Array[&amp;Affector]) -&gt; Unit</pre>
             <p class="decl-doc">Advance all particles by explicit timestep `dt`, applying optional affectors and reaping expired ones.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub struct Trail {
+  max_age : Float
+  points : Array[TrailPoint]
+}</pre>
+            <p class="decl-doc">Deterministic ribbon trail storing recent path samples with lifetime fade.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Trail::len(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Number of live control points in the trail.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Trail::new(Float) -&gt; Self</pre>
+            <p class="decl-doc">Create an empty ribbon trail whose samples fade out after `max_age` seconds.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Trail::push(Self, Float, Float, Float) -&gt; Unit</pre>
+            <p class="decl-doc">Append a new ribbon sample point.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Trail::step(Self, Float) -&gt; Unit</pre>
+            <p class="decl-doc">Advance sample ages by `dt` and drop expired points.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Trail::strip(Self) -&gt; Array[TrailVertex]</pre>
+            <p class="decl-doc">Build tapered left/right ribbon vertices for triangle-strip rendering.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct TrailPoint {
+  x : Float
+  y : Float
+  width : Float
+  mut age : Float
+}</pre>
+            <p class="decl-doc">A timestamped vertex sample along a ribbon trail.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct TrailVertex {
+  lx : Float
+  ly : Float
+  rx : Float
+  ry : Float
+  alpha : Float
+}</pre>
+            <p class="decl-doc">A ribbon trail vertex pair emitted for triangle-strip rendering.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub struct Vortex {
+  cx : Float
+  cy : Float
+  strength : Float
+}</pre>
+            <p class="decl-doc">Tangential vortex swirl affector around `(cx, cy)`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Vortex::new(Float, Float, Float) -&gt; Self</pre>
+          </article>
+          <article class="decl" data-kind="impl">
+            <span class="decl-kind" data-kind="impl">impl</span>
+            <pre class="decl-sig" data-nocheck>pub impl Affector for Vortex</pre>
+            <p class="decl-doc">Open force/affector extension contract for deterministic particle simulation.</p>
           </article>
           <article class="decl" data-kind="trait">
             <span class="decl-kind" data-kind="trait">trait</span>
@@ -1707,8 +1914,183 @@
             <p class="decl-doc">The width in pixels.</p>
           </article>
         </section>
+        <section class="pkg-sec" data-pkg="moonbitstack/moongfx/spec" id="pkg-spec">
+          <div class="pkg-head"><span class="n">10</span><h2>moonbitstack/moongfx/spec</h2><span class="ct">22 items</span></div>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn resolve_render_config(RenderConfig, config? : RenderOverrides, flat? : RenderOverrides, wins? : @moonknob.Wins) -&gt; RenderConfig</pre>
+            <p class="decl-doc">Resolve `RenderConfig` across `Preset &lt; Config &lt; Flat` layers via `@moonknob.Merge`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn resolve_stroke_config(StrokeConfig, config? : StrokeOverrides, flat? : StrokeOverrides, wins? : @moonknob.Wins) -&gt; StrokeConfig</pre>
+            <p class="decl-doc">Resolve `StrokeConfig` across `Preset &lt; Config &lt; Flat` layers.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) enum AaLevel {
+  None
+  Fast
+  Analytic
+  Supersampled
+}</pre>
+            <p class="decl-doc">Anti-aliasing quality level for vector rasterisation.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) enum CapMode {
+  Butt
+  Round
+  Square
+}</pre>
+            <p class="decl-doc">Cap style setting for `@moonknob`-managed stroke configuration.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) enum GpuTier {
+  Auto
+  Instanced
+  Compute
+}</pre>
+            <p class="decl-doc">Hardware rendering pipeline tier for the WebGPU backend.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) enum GradSpace {
+  Srgb
+  LinearSrgb
+  Oklab
+  Oklch
+}</pre>
+            <p class="decl-doc">Colour space used when interpolating gradient stops.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) enum JoinMode {
+  Miter
+  Bevel
+  Round
+}</pre>
+            <p class="decl-doc">Join style setting for `@moonknob`-managed stroke configuration.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct PdfConfig {
+  profile : PdfProfile
+  compress : Bool
+  subset_fonts : Bool
+  embed_tounicode : Bool
+}</pre>
+            <p class="decl-doc">PDF export settings resolved through `@moonknob.Merge`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn PdfConfig::default() -&gt; Self</pre>
+            <p class="decl-doc">Default PDF 1.7 settings with stream compression and font subsetting enabled.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) enum PdfProfile {
+  Pdf17
+  PdfA2b
+}</pre>
+            <p class="decl-doc">Output conformance profile for the PDF vector backend.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct RenderConfig {
+  aa : AaLevel
+  tolerance : Float
+  atlas_max_pages : Int32
+  atlas_page_size : Int32
+  grad_space : GradSpace
+  gpu_tier : GpuTier
+  pdf_profile : PdfProfile
+  tile_size : Int32
+}</pre>
+            <p class="decl-doc">Renderer configuration resolved through `@moonknob.Merge`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn RenderConfig::apply(Self, RenderOverrides, @moonknob.Merge, prefix? : String) -&gt; Self</pre>
+            <p class="decl-doc">Apply partial overrides onto `base` with `@moonknob.Merge`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn RenderConfig::default() -&gt; Self</pre>
+            <p class="decl-doc">Default balanced configuration for interactive rendering.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn RenderConfig::preview() -&gt; Self</pre>
+            <p class="decl-doc">Fast preview preset trading curve smoothness for throughput.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn RenderConfig::print() -&gt; Self</pre>
+            <p class="decl-doc">Print and archival preset favouring fine curves and PDF/A-2b output.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct RenderOverrides {
+  aa : AaLevel?
+  tolerance : Float?
+  atlas_max_pages : Int32?
+  atlas_page_size : Int32?
+  grad_space : GradSpace?
+  gpu_tier : GpuTier?
+  pdf_profile : PdfProfile?
+  tile_size : Int32?
+}</pre>
+            <p class="decl-doc">Partial overrides layered onto a `RenderConfig` during three-layer resolution.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn RenderOverrides::empty() -&gt; Self</pre>
+            <p class="decl-doc">Empty override record leaving every field at its base value.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct StrokeConfig {
+  width : Float
+  join : JoinMode
+  cap : CapMode
+  miter_limit : Float
+  dash_offset : Float
+  tolerance : Float
+}</pre>
+            <p class="decl-doc">Stroke configuration resolved through `@moonknob.Merge`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn StrokeConfig::apply(Self, StrokeOverrides, @moonknob.Merge, prefix? : String) -&gt; Self</pre>
+            <p class="decl-doc">Apply partial overrides onto `self` with `@moonknob.Merge`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn StrokeConfig::default() -&gt; Self</pre>
+            <p class="decl-doc">Default stroke settings matching SVG painting defaults.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct StrokeOverrides {
+  width : Float?
+  join : JoinMode?
+  cap : CapMode?
+  miter_limit : Float?
+  dash_offset : Float?
+  tolerance : Float?
+}</pre>
+            <p class="decl-doc">Partial overrides layered onto a `StrokeConfig`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn StrokeOverrides::empty() -&gt; Self</pre>
+            <p class="decl-doc">Empty stroke override record.</p>
+          </article>
+        </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/surf" id="pkg-surf">
-          <div class="pkg-head"><span class="n">10</span><h2>moonbitstack/moongfx/surf</h2><span class="ct">6 items</span></div>
+          <div class="pkg-head"><span class="n">11</span><h2>moonbitstack/moongfx/surf</h2><span class="ct">6 items</span></div>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub struct SoftSurfBackend {
@@ -1747,7 +2129,7 @@
           </article>
         </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/text" id="pkg-text">
-          <div class="pkg-head"><span class="n">11</span><h2>moonbitstack/moongfx/text</h2><span class="ct">22 items</span></div>
+          <div class="pkg-head"><span class="n">12</span><h2>moonbitstack/moongfx/text</h2><span class="ct">22 items</span></div>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn bidi_runs(StringView, base_dir? : @shape.Direction) -&gt; Array[@parley.BidiRun]</pre>
@@ -1897,11 +2279,16 @@
           </article>
         </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/vector" id="pkg-vector">
-          <div class="pkg-head"><span class="n">12</span><h2>moonbitstack/moongfx/vector</h2><span class="ct">4 items</span></div>
+          <div class="pkg-head"><span class="n">13</span><h2>moonbitstack/moongfx/vector</h2><span class="ct">16 items</span></div>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn ease_cubic(Float, Float, Float, Float, Float) -&gt; Float</pre>
             <p class="decl-doc">Evaluate a cubic bezier easing curve at normalized progress `u` in `[0, 1]`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn parse_svg(String) -&gt; SvgScene</pre>
+            <p class="decl-doc">Parse a static SVG document subset (`&lt;svg&gt;`, `&lt;g&gt;`, `&lt;path&gt;`, `&lt;rect&gt;`, `&lt;circle&gt;`, `&lt;line&gt;`) without filesystem I/O.</p>
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
@@ -1912,6 +2299,11 @@
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn sample_keyframes(Array[Keyframe], Float) -&gt; Float</pre>
             <p class="decl-doc">Sample a sorted array of Lottie keyframes at frame time `t`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn trim_contour(Array[@moonmath.Vec2], Float, Float) -&gt; Array[@moonmath.Vec2]</pre>
+            <p class="decl-doc">Slice a polyline contour to the normalized arc-length range `[start, end]`.</p>
           </article>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>
@@ -1925,9 +2317,89 @@
 }</pre>
             <p class="decl-doc">A scalar Lottie keyframe with normalized cubic-bezier easing handles.</p>
           </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct LayerState {
+  tx : Float
+  ty : Float
+  scale : Float
+  opacity : Float
+  trim_start : Float
+  trim_end : Float
+}</pre>
+            <p class="decl-doc">Sampled layer transform and trim state at a specific frame timestamp.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct LottieLayer {
+  tx : Array[Keyframe]
+  ty : Array[Keyframe]
+  scale : Array[Keyframe]
+  opacity : Array[Keyframe]
+  trim_start : Array[Keyframe]
+  trim_end : Array[Keyframe]
+}</pre>
+            <p class="decl-doc">A keyframed Lottie vector layer evaluated deterministically at frame `t`.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub struct Player {
+  duration : Float
+  fps : Float
+  mut time : Float
+  layers : Array[LottieLayer]
+}</pre>
+            <p class="decl-doc">Deterministic animation player driven exclusively by explicit time `t`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Player::advance(Self, Float) -&gt; Unit</pre>
+            <p class="decl-doc">Advance the playback clock by `dt`, clamping at `duration`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Player::new(Float, Float, Array[LottieLayer]) -&gt; Self</pre>
+            <p class="decl-doc">Create a deterministic `Player` starting at time `0.0`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Player::sample(Self) -&gt; Array[LayerState]</pre>
+            <p class="decl-doc">Evaluate every layer's keyframed state at the current playback time.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Player::seek(Self, Float) -&gt; Unit</pre>
+            <p class="decl-doc">Seek directly to an explicit timestamp `t` in `[0, duration]`.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct SvgScene {
+  width : Float
+  height : Float
+  shapes : Array[SvgShape]
+}</pre>
+            <p class="decl-doc">A parsed static SVG scene containing its viewport dimensions and shapes.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn SvgScene::shape_count(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Number of shapes inside the SVG scene.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct SvgShape {
+  path : @moongfx.Path
+  fill : (Float, Float, Float, Float)?
+  stroke : (Float, Float, Float, Float)?
+  stroke_width : Float
+  opacity : Float
+  transform : @moonmath.Affine2
+}</pre>
+            <p class="decl-doc">A single parsed SVG vector shape with optional fill and stroke styling.</p>
+          </article>
         </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/wgpu" id="pkg-wgpu">
-          <div class="pkg-head"><span class="n">13</span><h2>moonbitstack/moongfx/wgpu</h2><span class="ct">13 items</span></div>
+          <div class="pkg-head"><span class="n">14</span><h2>moonbitstack/moongfx/wgpu</h2><span class="ct">13 items</span></div>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub let glyph_wgsl : String</pre>

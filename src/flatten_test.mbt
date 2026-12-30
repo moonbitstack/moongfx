@@ -100,3 +100,19 @@ test "the presets are ordered from coarse to fine" {
   assert_true(@moongfx.coarse.tolerance > @moongfx.standard.tolerance)
   assert_true(@moongfx.standard.tolerance > @moongfx.fine.tolerance)
 }
+
+///|
+test "wang step bounds and flatten_wang stay accurate" {
+  let p0 = @moonmath.Vec2::new(0.0, 0.0)
+  let p1 = @moonmath.Vec2::new(50.0, 100.0)
+  let p2 = @moonmath.Vec2::new(100.0, 0.0)
+  assert_true(@moongfx.wang_quad_steps(p0, p1, p2, 0.5) >= 4)
+  let c1 = @moonmath.Vec2::new(30.0, 90.0)
+  let c2 = @moonmath.Vec2::new(70.0, -90.0)
+  let p3 = @moonmath.Vec2::new(100.0, 0.0)
+  assert_true(@moongfx.wang_cubic_steps(p0, c1, c2, p3, 0.5) >= 6)
+  let path = @moongfx.Path::builder().move_to(p0).cubic_to(c1, c2, p3).build()
+  let contours = path.flatten_wang(flatten=@moongfx.standard)
+  assert_eq(contours.length(), 1)
+  assert_true(contours[0].length() >= 7)
+}

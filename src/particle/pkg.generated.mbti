@@ -2,10 +2,36 @@
 package "moonbitstack/moongfx/particle"
 
 // Values
+pub fn sample_color((Float, Float, Float, Float), (Float, Float, Float, Float), Float) -> (Float, Float, Float, Float)
+
+pub fn sample_size(Float, Float, Float) -> Float
 
 // Errors
 
 // Types and methods
+pub struct Drag {
+  factor : Float
+}
+pub fn Drag::new(Float) -> Self
+pub impl Affector for Drag
+
+pub struct Emitter {
+  shape : EmitterShape
+  rate : Float
+  speed : Float
+  life : Float
+  mut accum : Float
+}
+pub fn Emitter::emit(Self, ParticleSystem, Float) -> Int32
+pub fn Emitter::new(EmitterShape, Float, Float, Float) -> Self
+
+pub(all) enum EmitterShape {
+  Point(Float, Float)
+  Line(Float, Float, Float, Float)
+  Ring(Float, Float, Float)
+  Cone(Float, Float, Float, Float)
+}
+
 pub struct Gravity {
   ax : Float
   ay : Float
@@ -27,6 +53,39 @@ pub fn ParticleSystem::new(seed? : UInt32) -> Self
 pub fn ParticleSystem::next_f32(Self) -> Float
 pub fn ParticleSystem::spawn(Self, Float, Float, Float, Float, Float) -> Unit
 pub fn ParticleSystem::step(Self, Float, affectors? : Array[&Affector]) -> Unit
+
+pub struct Trail {
+  max_age : Float
+  points : Array[TrailPoint]
+}
+pub fn Trail::len(Self) -> Int32
+pub fn Trail::new(Float) -> Self
+pub fn Trail::push(Self, Float, Float, Float) -> Unit
+pub fn Trail::step(Self, Float) -> Unit
+pub fn Trail::strip(Self) -> Array[TrailVertex]
+
+pub(all) struct TrailPoint {
+  x : Float
+  y : Float
+  width : Float
+  mut age : Float
+}
+
+pub(all) struct TrailVertex {
+  lx : Float
+  ly : Float
+  rx : Float
+  ry : Float
+  alpha : Float
+}
+
+pub struct Vortex {
+  cx : Float
+  cy : Float
+  strength : Float
+}
+pub fn Vortex::new(Float, Float, Float) -> Self
+pub impl Affector for Vortex
 
 // Type aliases
 

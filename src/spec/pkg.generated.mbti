@@ -1,0 +1,126 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moongfx/spec"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonknob",
+}
+
+// Values
+pub fn resolve_render_config(RenderConfig, config? : RenderOverrides, flat? : RenderOverrides, wins? : @moonknob.Wins) -> RenderConfig
+
+pub fn resolve_stroke_config(StrokeConfig, config? : StrokeOverrides, flat? : StrokeOverrides, wins? : @moonknob.Wins) -> StrokeConfig
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AaLevel {
+  None
+  Fast
+  Analytic
+  Supersampled
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CapMode {
+  Butt
+  Round
+  Square
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GpuTier {
+  Auto
+  Instanced
+  Compute
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GradSpace {
+  Srgb
+  LinearSrgb
+  Oklab
+  Oklch
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum JoinMode {
+  Miter
+  Bevel
+  Round
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PdfConfig {
+  profile : PdfProfile
+  compress : Bool
+  subset_fonts : Bool
+  embed_tounicode : Bool
+}
+pub fn PdfConfig::default() -> Self
+pub impl @moonknob.Mergeable for PdfConfig
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PdfProfile {
+  Pdf17
+  PdfA2b
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RenderConfig {
+  aa : AaLevel
+  tolerance : Float
+  atlas_max_pages : Int32
+  atlas_page_size : Int32
+  grad_space : GradSpace
+  gpu_tier : GpuTier
+  pdf_profile : PdfProfile
+  tile_size : Int32
+}
+pub fn RenderConfig::apply(Self, RenderOverrides, @moonknob.Merge, prefix? : String) -> Self
+pub fn RenderConfig::default() -> Self
+pub fn RenderConfig::preview() -> Self
+pub fn RenderConfig::print() -> Self
+pub impl @moonknob.Mergeable for RenderConfig
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RenderOverrides {
+  aa : AaLevel?
+  tolerance : Float?
+  atlas_max_pages : Int32?
+  atlas_page_size : Int32?
+  grad_space : GradSpace?
+  gpu_tier : GpuTier?
+  pdf_profile : PdfProfile?
+  tile_size : Int32?
+}
+pub fn RenderOverrides::empty() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StrokeConfig {
+  width : Float
+  join : JoinMode
+  cap : CapMode
+  miter_limit : Float
+  dash_offset : Float
+  tolerance : Float
+}
+pub fn StrokeConfig::apply(Self, StrokeOverrides, @moonknob.Merge, prefix? : String) -> Self
+pub fn StrokeConfig::default() -> Self
+pub impl @moonknob.Mergeable for StrokeConfig
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StrokeOverrides {
+  width : Float?
+  join : JoinMode?
+  cap : CapMode?
+  miter_limit : Float?
+  dash_offset : Float?
+  tolerance : Float?
+}
+pub fn StrokeOverrides::empty() -> Self
+
+// Type aliases
+
+// Traits

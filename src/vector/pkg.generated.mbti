@@ -4,14 +4,19 @@ package "moonbitstack/moongfx/vector"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moongfx",
+  "moonbitstack/moonmath",
 }
 
 // Values
 pub fn ease_cubic(Float, Float, Float, Float, Float) -> Float
 
+pub fn parse_svg(String) -> SvgScene
+
 pub fn parse_svg_path(String) -> @moongfx.Path
 
 pub fn sample_keyframes(Array[Keyframe], Float) -> Float
+
+pub fn trim_contour(Array[@moonmath.Vec2], Float, Float) -> Array[@moonmath.Vec2]
 
 // Errors
 
@@ -24,6 +29,52 @@ pub(all) struct Keyframe {
   out_y : Float
   in_x : Float
   in_y : Float
+}
+
+#derive(@debug.Debug)
+pub(all) struct LayerState {
+  tx : Float
+  ty : Float
+  scale : Float
+  opacity : Float
+  trim_start : Float
+  trim_end : Float
+}
+
+pub(all) struct LottieLayer {
+  tx : Array[Keyframe]
+  ty : Array[Keyframe]
+  scale : Array[Keyframe]
+  opacity : Array[Keyframe]
+  trim_start : Array[Keyframe]
+  trim_end : Array[Keyframe]
+}
+
+pub struct Player {
+  duration : Float
+  fps : Float
+  mut time : Float
+  layers : Array[LottieLayer]
+}
+pub fn Player::advance(Self, Float) -> Unit
+pub fn Player::new(Float, Float, Array[LottieLayer]) -> Self
+pub fn Player::sample(Self) -> Array[LayerState]
+pub fn Player::seek(Self, Float) -> Unit
+
+pub(all) struct SvgScene {
+  width : Float
+  height : Float
+  shapes : Array[SvgShape]
+}
+pub fn SvgScene::shape_count(Self) -> Int32
+
+pub(all) struct SvgShape {
+  path : @moongfx.Path
+  fill : (Float, Float, Float, Float)?
+  stroke : (Float, Float, Float, Float)?
+  stroke_width : Float
+  opacity : Float
+  transform : @moonmath.Affine2
 }
 
 // Type aliases

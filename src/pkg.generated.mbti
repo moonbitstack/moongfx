@@ -3,6 +3,7 @@ package "moonbitstack/moongfx"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moongfx/spec",
   "moonbitstack/moonimage/raster",
   "moonbitstack/moonmath",
   "moonbitstack/moonrgba",
@@ -40,6 +41,10 @@ pub fn stroke(Path, Stroke, flatten? : Flatten) -> Array[Triangle]
 pub fn to_oklab(@moonrgba.Color) -> Oklab
 
 pub fn variable_stroke(Array[WidthSample], tolerance? : Float) -> Array[Triangle]
+
+pub fn wang_cubic_steps(@moonmath.Vec2, @moonmath.Vec2, @moonmath.Vec2, @moonmath.Vec2, Float) -> Int32
+
+pub fn wang_quad_steps(@moonmath.Vec2, @moonmath.Vec2, @moonmath.Vec2, Float) -> Int32
 
 // Errors
 
@@ -322,6 +327,7 @@ pub fn Path::bounds(Self) -> Bounds
 pub fn Path::builder() -> PathBuilder
 pub fn Path::elements(Self) -> Array[PathEl]
 pub fn Path::flatten(Self, flatten? : Flatten) -> Array[Contour]
+pub fn Path::flatten_wang(Self, flatten? : Flatten) -> Array[Contour]
 pub fn Path::is_empty(Self) -> Bool
 pub fn Path::new() -> Self
 pub fn Path::transform(Self, @moonmath.Affine2) -> Self
@@ -355,6 +361,29 @@ pub(all) enum PathEl {
   CubicTo(@moonmath.Vec2, @moonmath.Vec2, @moonmath.Vec2)
   Arc(Arc)
   Close
+}
+
+pub struct Picture {
+  width : Int32
+  height : Int32
+  ops : Array[PictureOp]
+  bounds : Bounds
+}
+pub fn Picture::bounds(Self) -> Bounds
+pub fn Picture::diff_dirty_tiles(Self, Self, tile_size? : Int32) -> Array[(Int32, Int32)]
+pub fn Picture::height(Self) -> Int32
+pub fn Picture::op_count(Self) -> Int32
+pub fn Picture::record(Int32, Int32, (Canvas) -> Unit) -> Self
+pub fn Picture::replay(Self, &Backend) -> Unit
+pub fn Picture::width(Self) -> Int32
+
+pub(all) enum PictureOp {
+  Clear(@moonrgba.Color)
+  FillTris(Array[Triangle], Paint, Bounds)
+  FillMask(Mask, Bounds, Quad, Paint)
+  DrawImage(@raster.Image, Quad, Float)
+  PushClip(Mask)
+  PopClip
 }
 
 #derive(Eq, @debug.Debug)
@@ -416,6 +445,7 @@ pub(all) struct Stroke {
   dash_offset : Float
   tolerance : Float
 }
+pub fn Stroke::from_config(@spec.StrokeConfig) -> Self
 pub fn Stroke::new(Float) -> Self
 pub fn Stroke::with_cap(Self, Cap) -> Self
 pub fn Stroke::with_dashes(Self, Array[Float], offset? : Float) -> Self

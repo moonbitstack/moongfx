@@ -93,6 +93,30 @@ pub fn Stroke::with_tolerance(self : Stroke, flatten : Flatten) -> Stroke {
 }
 
 ///|
+/// Construct a `Stroke` from a `@moonknob`-resolved `@spec.StrokeConfig`.
+pub fn Stroke::from_config(cfg : @spec.StrokeConfig) -> Stroke {
+  let join : Join = match cfg.join {
+    Miter => Miter
+    Bevel => Bevel
+    Round => Round
+  }
+  let cap : Cap = match cfg.cap {
+    Butt => Butt
+    Round => Round
+    Square => Square
+  }
+  {
+    width: cfg.width,
+    join,
+    cap,
+    miter_limit: cfg.miter_limit,
+    dash: [],
+    dash_offset: cfg.dash_offset,
+    tolerance: cfg.tolerance,
+  }
+}
+
+///|
 /// The stroke drawn along `path`, as triangles covering exactly the inked area.
 pub fn stroke(
   path : Path,

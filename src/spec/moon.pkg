@@ -1,0 +1,5 @@
+// Shared configuration types and @moonknob merge/resolve contracts for moongfx.
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonknob",
+}
