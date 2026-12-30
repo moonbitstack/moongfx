@@ -11,11 +11,21 @@ import {
 // Values
 pub fn bidi_runs(StringView, base_dir? : @shape.Direction) -> Array[@parley.BidiRun]
 
+pub fn hit_rich(&@moongfx.GlyphSource, Array[RichRun], Float) -> (Int32, Int32)?
+
 pub fn layout_bidi_paragraph(String, FontFace, Float, TextBox, base_dir? : @shape.Direction) -> @parley.Paragraph
+
+pub fn layout_rich(&@moongfx.GlyphSource, Array[RichSpan]) -> Array[RichRun]
 
 pub fn layout_text(&@moongfx.GlyphSource, String, Float, TextBox) -> Array[Line]
 
 pub fn layout_text_bidi(&@moongfx.GlyphSource, String, Float, TextBox, base_dir? : @shape.Direction) -> Array[Line]
+
+pub fn median3(Float, Float, Float) -> Float
+
+pub fn sample_msdf(Float, Float, Float, threshold? : Float, smooth? : Float) -> Float
+
+pub fn sdf_from_mask(@moongfx.Mask, spread? : Float) -> @moongfx.Mask
 
 pub fn wrap_lines(&@moongfx.GlyphSource, String, Float, Float, wrap? : Wrap) -> Array[String]
 
@@ -27,6 +37,14 @@ pub(all) enum Align {
   Left
   Center
   Right
+}
+
+#derive(Eq)
+pub(all) enum Decoration {
+  None
+  Underline
+  WavyUnderline
+  Strikethrough
 }
 
 pub struct FontFace {
@@ -43,6 +61,26 @@ pub(all) struct Line {
   x : Float
   y : Float
   width : Float
+}
+
+pub(all) struct RichRun {
+  text : String
+  x : Float
+  y : Float
+  width : Float
+  style : RichStyle
+}
+
+pub(all) struct RichSpan {
+  text : String
+  style : RichStyle
+}
+
+pub(all) struct RichStyle {
+  size : Float
+  bold : Bool
+  italic : Bool
+  decoration : Decoration
 }
 
 #derive(Eq)

@@ -78,6 +78,17 @@ fn to_paint(fill : @spec.Fill) -> @moongfx.Paint {
         @moongfx.Gradient::new(gstops),
       )
     }
+    @spec.Fill::RadialGradient(cx~, cy~, r~, stops~) => {
+      let gstops : Array[@moongfx.Stop] = Array(capacity=stops.length())
+      for s in stops {
+        gstops.push({ offset: Float::from_double(s.offset), color: s.color, })
+      }
+      let c = @moonmath.Vec2::new(
+        Float::from_double(cx),
+        Float::from_double(cy),
+      )
+      @moongfx.radial(c, Float::from_double(r), @moongfx.Gradient::new(gstops))
+    }
   }
 }
 
@@ -216,6 +227,30 @@ fn SoftSurfBackend::draw_cmd(
       self.canvas.apply(m)
     }
     @spec.DrawCmd::PopTransform => self.canvas.restore()
+    @spec.DrawCmd::Shadow(rect~, radius~, shadow~) => {
+      let b = to_bounds(rect)
+      let spread = Float::from_double(shadow.spread)
+      let dx = Float::from_double(shadow.dx)
+      let dy = Float::from_double(shadow.dy)
+      let sb : @moongfx.Bounds = {
+        min_x: b.min_x + dx - spread,
+        min_y: b.min_y + dy - spread,
+        max_x: b.max_x + dx + spread,
+        max_y: b.max_y + dy + spread,
+      }
+      let rad = Float::from_double(radius)
+      let rad = if rad + spread > 0.0F { rad + spread } else { 0.0F }
+      self.canvas.fill_rounded_rect(
+        sb,
+        @moongfx.Corners::same(rad),
+        @moongfx.solid(shadow.color),
+      )
+    }
+    @spec.DrawCmd::Retained(cmds~, ..) =>
+      for sub in cmds {
+        self.draw_cmd(sub)
+      }
+    @spec.DrawCmd::PushOpacity(_) | @spec.DrawCmd::PopOpacity => ()
     @spec.DrawCmd::Mesh2D(..) | @spec.DrawCmd::Cells(..) => ()
   }
 }

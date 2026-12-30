@@ -54,12 +54,12 @@
     <header class="page-head">
       <div class="kicker"><span data-en="API 03 · every public declaration" data-zh="接口 03 · 全部公开声明">API 03 · every public declaration</span></div>
       <h1 data-en="Public reference" data-zh="公开接口参考">Public reference</h1>
-      <p><span data-en="Generated from each package's pkg.generated.mbti and the doc comments in the source. Version " data-zh="由各子包的 pkg.generated.mbti 与源码文档注释生成。版本 ">Generated from each package's <code>pkg.generated.mbti</code> and the doc comments in the source. Version </span><span data-fill="version">0.3.3</span> · <span data-fill="packages">10</span> <span data-en="packages" data-zh="个子包">packages</span> · <span data-fill="declarations">225</span> <span data-en="declarations." data-zh="条声明。">declarations.</span></p>
+      <p><span data-en="Generated from each package's pkg.generated.mbti and the doc comments in the source. Version " data-zh="由各子包的 pkg.generated.mbti 与源码文档注释生成。版本 ">Generated from each package's <code>pkg.generated.mbti</code> and the doc comments in the source. Version </span><span data-fill="version">0.4.0</span> · <span data-fill="packages">13</span> <span data-en="packages" data-zh="个子包">packages</span> · <span data-fill="declarations">307</span> <span data-en="declarations." data-zh="条声明。">declarations.</span></p>
     </header>
 
     <div class="api-bar">
       <input class="api-filter" id="api-filter" type="search" aria-label="Filter declarations" placeholder="Filter by name, type or method…" data-ph-en="Filter by name, type or method…" data-ph-zh="按名称、类型或方法筛选…" />
-      <span class="api-count" id="api-count">225 declarations</span>
+      <span class="api-count" id="api-count">307 declarations</span>
     </div>
 
     <div class="doc">
@@ -71,14 +71,17 @@
         <a href="#pkg-gpu" data-spy="pkg-gpu"><i>04</i><span>gpu</span></a>
         <a href="#pkg-laws" data-spy="pkg-laws"><i>05</i><span>laws</span></a>
         <a href="#pkg-mesh" data-spy="pkg-mesh"><i>06</i><span>mesh</span></a>
-        <a href="#pkg-soft" data-spy="pkg-soft"><i>07</i><span>soft</span></a>
-        <a href="#pkg-surf" data-spy="pkg-surf"><i>08</i><span>surf</span></a>
-        <a href="#pkg-text" data-spy="pkg-text"><i>09</i><span>text</span></a>
-        <a href="#pkg-wgpu" data-spy="pkg-wgpu"><i>10</i><span>wgpu</span></a>
+        <a href="#pkg-particle" data-spy="pkg-particle"><i>07</i><span>particle</span></a>
+        <a href="#pkg-pdf" data-spy="pkg-pdf"><i>08</i><span>pdf</span></a>
+        <a href="#pkg-soft" data-spy="pkg-soft"><i>09</i><span>soft</span></a>
+        <a href="#pkg-surf" data-spy="pkg-surf"><i>10</i><span>surf</span></a>
+        <a href="#pkg-text" data-spy="pkg-text"><i>11</i><span>text</span></a>
+        <a href="#pkg-vector" data-spy="pkg-vector"><i>12</i><span>vector</span></a>
+        <a href="#pkg-wgpu" data-spy="pkg-wgpu"><i>13</i><span>wgpu</span></a>
       </aside>
       <div class="prose api-body">
                 <section class="pkg-sec" data-pkg="moonbitstack/moongfx" id="pkg-core">
-          <div class="pkg-head"><span class="n">01</span><h2>moonbitstack/moongfx</h2><span class="ct">154 items</span></div>
+          <div class="pkg-head"><span class="n">01</span><h2>moonbitstack/moongfx</h2><span class="ct">173 items</span></div>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub let coarse : Flatten</pre>
@@ -116,6 +119,16 @@
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn mix_oklab(@moonrgba.Color, @moonrgba.Color, Float) -&gt; @moonrgba.Color</pre>
+            <p class="decl-doc">Interpolate two colors linearly in perceptually uniform Oklab space.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn mix_oklch(@moonrgba.Color, @moonrgba.Color, Float) -&gt; @moonrgba.Color</pre>
+            <p class="decl-doc">Interpolate two colors along the shortest hue arc in Oklch space.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn radial(@moonmath.Vec2, Float, Gradient, focus? : @moonmath.Vec2, space? : @moonmath.Affine2) -&gt; Paint</pre>
             <p class="decl-doc">A radial gradient with the focus at the centre, which is the common case: the colour runs outwards evenly.</p>
           </article>
@@ -137,7 +150,17 @@
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn stroke(Path, Stroke, flatten? : Flatten) -&gt; Array[Triangle]</pre>
-            <p class="decl-doc">The stroke drawn along `path`, as triangles covering exactly the inked area. The outline is built first — both sides of the line, with its joins and caps — and then filled with the non-zero rule, which is what makes a tight corner or a self-crossing path come out right instead of being inked twice.</p>
+            <p class="decl-doc">The stroke drawn along `path`, as triangles covering exactly the inked area.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn to_oklab(@moonrgba.Color) -&gt; Oklab</pre>
+            <p class="decl-doc">Convert an sRGB `Color` into `Oklab`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn variable_stroke(Array[WidthSample], tolerance? : Float) -&gt; Array[Triangle]</pre>
+            <p class="decl-doc">Expand a variable-width stroke with per-sample widths and smooth round caps.</p>
           </article>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>
@@ -606,6 +629,11 @@
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Gradient::at_oklab(Self, Float) -&gt; @moonrgba.Color</pre>
+            <p class="decl-doc">Sample a gradient ramp in Oklab space at parameter `t`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Gradient::new(Array[Stop], spread? : Spread) -&gt; Self</pre>
             <p class="decl-doc">A gradient from a list of stops, sorted by offset so that a caller may pass them in any order.</p>
           </article>
@@ -687,6 +715,77 @@
           </article>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct MeshPatch {
+  c00 : @moonrgba.Color
+  c10 : @moonrgba.Color
+  c01 : @moonrgba.Color
+  c11 : @moonrgba.Color
+}</pre>
+            <p class="decl-doc">Four-corner Coons color patch evaluated bilinearly in Oklab space.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn MeshPatch::sample(Self, Float, Float) -&gt; @moonrgba.Color</pre>
+            <p class="decl-doc">Evaluate a `MeshPatch` at normalized `(u, v)` in `[0, 1] x [0, 1]`.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct NinePatch {
+  source : Bounds
+  left : Float
+  top : Float
+  right : Float
+  bottom : Float
+}</pre>
+            <p class="decl-doc">Slice insets for a DPI-aware nine-patch UI sprite.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn NinePatch::emit(Self, Bounds) -&gt; Array[PatchQuad]</pre>
+            <p class="decl-doc">Emit up to 9 non-overlapping source/destination slice quads covering `dst`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn NinePatch::new(Bounds, Float, Float, Float, Float) -&gt; Self</pre>
+            <p class="decl-doc">Build a `NinePatch` from source image bounds and corner inset sizes.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct Oklab {
+  l : Double
+  a : Double
+  b : Double
+  alpha : Double
+}</pre>
+            <p class="decl-doc">Perceptually uniform Oklab color coordinates.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Oklab::to_color(Self) -&gt; @moonrgba.Color</pre>
+            <p class="decl-doc">Convert an `Oklab` value back to sRGB `Color`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Oklab::to_oklch(Self) -&gt; Oklch</pre>
+            <p class="decl-doc">Convert an `Oklab` value to polar `Oklch`.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct Oklch {
+  l : Double
+  c : Double
+  h : Double
+  alpha : Double
+}</pre>
+            <p class="decl-doc">Polar form of Oklab (lightness, chroma, hue in radians).</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Oklch::to_oklab(Self) -&gt; Oklab</pre>
+            <p class="decl-doc">Convert an `Oklch` value back to `Oklab`.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) enum Paint {
   Solid(@moonrgba.Color)
   Linear(LinearGradient)
@@ -699,6 +798,14 @@
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Paint::sample(Self, @moonmath.Vec2) -&gt; (Float, Float, Float, Float)</pre>
             <p class="decl-doc">The paint's colour at `p`, as straight sRGB channels and alpha, each from zero to one. This is the reference the backends implement; a GPU backend evaluates the same expressions in a fragment shader.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct PatchQuad {
+  src : Bounds
+  dst : Bounds
+}</pre>
+            <p class="decl-doc">One source-to-destination textured slice emitted by `NinePatch::emit`.</p>
           </article>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>
@@ -927,7 +1034,7 @@
   dash_offset : Float
   tolerance : Float
 }</pre>
-            <p class="decl-doc">Everything about how a path is stroked: the width, what happens at corners and ends, the miter limit that stops a sharp corner running away, and an optional dash pattern. `Stroke::new(width)` gives the common case — miter joins up to the usual limit of four, butt caps, no dashes — and the `with_` methods change one thing at a time.</p>
+            <p class="decl-doc">Everything about how a path is stroked: the width, what happens at corners and ends, the miter limit that stops a sharp corner running away, and an optional dash pattern.</p>
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
@@ -942,7 +1049,7 @@
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Stroke::with_dashes(Self, Array[Float], offset? : Float) -&gt; Self</pre>
-            <p class="decl-doc">The same stroke, dashed. The pattern alternates on and off lengths starting with on; an odd-length pattern repeats with the first length carried over.</p>
+            <p class="decl-doc">The same stroke, dashed.</p>
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
@@ -952,12 +1059,26 @@
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Stroke::with_miter_limit(Self, Float) -&gt; Self</pre>
-            <p class="decl-doc">The same stroke with a different miter limit: the ratio of miter length to width above which a corner is bevelled instead.</p>
+            <p class="decl-doc">The same stroke with a different miter limit.</p>
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Stroke::with_tolerance(Self, Flatten) -&gt; Self</pre>
             <p class="decl-doc">The same stroke, flattening its curves to `flatten`'s tolerance.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct SweepGradient {
+  centre : @moonmath.Vec2
+  start_angle : Float
+  ramp : Gradient
+}</pre>
+            <p class="decl-doc">Conic (sweep) gradient around `centre` starting at `start_angle` radians.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn SweepGradient::sample(Self, @moonmath.Vec2) -&gt; @moonrgba.Color</pre>
+            <p class="decl-doc">Sample a conic sweep gradient at `p` using Oklab interpolation.</p>
           </article>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>
@@ -977,6 +1098,14 @@
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn Triangle::bounds(Self) -&gt; Bounds</pre>
             <p class="decl-doc">The box the three corners span.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct WidthSample {
+  point : @moonmath.Vec2
+  width : Float
+}</pre>
+            <p class="decl-doc">A pressure- or velocity-sampled point for variable-width stroke expansion.</p>
           </article>
           <article class="decl" data-kind="trait">
             <span class="decl-kind" data-kind="trait">trait</span>
@@ -1004,7 +1133,12 @@
           </article>
         </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/bool" id="pkg-bool">
-          <div class="pkg-head"><span class="n">02</span><h2>moonbitstack/moongfx/bool</h2><span class="ct">7 items</span></div>
+          <div class="pkg-head"><span class="n">02</span><h2>moonbitstack/moongfx/bool</h2><span class="ct">10 items</span></div>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn boolean(Array[@moonmath.Vec2], Array[@moonmath.Vec2], BoolOp) -&gt; Array[@moongfx.Contour]</pre>
+            <p class="decl-doc">General polygon boolean operation supporting convex and non-convex simple contours.</p>
+          </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn clip_poly(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -&gt; Array[@moonmath.Vec2]</pre>
@@ -1018,12 +1152,12 @@
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn diff(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -&gt; Array[@moongfx.Contour]</pre>
-            <p class="decl-doc">Difference `a \ b` (outer contour `a` with reversed hole `b` when overlapping).</p>
+            <p class="decl-doc">Difference `a \ b` as closed contours.</p>
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn intersect(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -&gt; Array[@moongfx.Contour]</pre>
-            <p class="decl-doc">Intersection of two convex polygons, returned as an array of contours.</p>
+            <p class="decl-doc">Intersection of two closed polygons, returned as closed contours.</p>
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
@@ -1032,21 +1166,46 @@
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn simplify(Array[@moonmath.Vec2], eps? : Float) -&gt; Array[@moonmath.Vec2]</pre>
+            <p class="decl-doc">Remove nearly collinear or duplicate consecutive vertices from a contour.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn union(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -&gt; Array[@moongfx.Contour]</pre>
-            <p class="decl-doc">Union of two polygons (returns single merged boundary if convexly overlapping, or both contours).</p>
+            <p class="decl-doc">Union of two closed polygons, merging overlapping boundaries.</p>
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn xor(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -&gt; Array[@moongfx.Contour]</pre>
-            <p class="decl-doc">Symmetric difference `a xor b` as even-odd contours.</p>
+            <p class="decl-doc">Symmetric difference `a xor b` as closed contours.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) enum BoolOp {
+  Union
+  Intersect
+  Diff
+  Xor
+}</pre>
+            <p class="decl-doc">Boolean set operation on closed polygons.</p>
           </article>
         </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/fx" id="pkg-fx">
-          <div class="pkg-head"><span class="n">03</span><h2>moonbitstack/moongfx/fx</h2><span class="ct">3 items</span></div>
+          <div class="pkg-head"><span class="n">03</span><h2>moonbitstack/moongfx/fx</h2><span class="ct">18 items</span></div>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn blend_premul(BlendMode, (Float, Float, Float, Float), (Float, Float, Float, Float)) -&gt; (Float, Float, Float, Float)</pre>
+            <p class="decl-doc">Composite premultiplied source `(sr, sg, sb, sa)` onto destination `(dr, dg, db, da)`.</p>
+          </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn box_blur(@moongfx.Mask, Int32) -&gt; @moongfx.Mask</pre>
             <p class="decl-doc">Separable box blur of radius `r` on a `@moongfx.Mask`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn dilate(@moongfx.Mask, Int32) -&gt; @moongfx.Mask</pre>
+            <p class="decl-doc">Apply a morphological dilation of radius `r` to a coverage mask.</p>
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
@@ -1055,8 +1214,107 @@
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn erode(@moongfx.Mask, Int32) -&gt; @moongfx.Mask</pre>
+            <p class="decl-doc">Apply a morphological erosion of radius `r` to a coverage mask.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn gauss_blur(@moongfx.Mask, Double) -&gt; @moongfx.Mask</pre>
             <p class="decl-doc">Separable Gaussian blur with standard deviation `sigma`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn run_filters(@moongfx.Mask, Array[&amp;CustomFilter]) -&gt; @moongfx.Mask</pre>
+            <p class="decl-doc">Run a sequence of custom filters as a simple DAG chain.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) enum BlendMode {
+  Clear
+  Src
+  Dst
+  SrcOver
+  DstOver
+  SrcIn
+  DstIn
+  SrcOut
+  DstOut
+  SrcAtop
+  DstAtop
+  Xor
+  Plus
+  Multiply
+  Screen
+  Overlay
+  Darken
+  Lighten
+  ColorDodge
+  ColorBurn
+  HardLight
+  SoftLight
+  Difference
+  Exclusion
+  Hue
+  Saturation
+  Color
+  Luminosity
+  Modulate
+}</pre>
+            <p class="decl-doc">W3C Compositing and Blending Level 1 Porter-Duff, separable, and HSL modes.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub struct ColorMatrix {
+  m : Array[Float]
+}</pre>
+            <p class="decl-doc">A 4x5 row-major color transformation matrix operating on normalized `[0, 1]` RGBA.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn ColorMatrix::apply(Self, Float, Float, Float, Float) -&gt; (Float, Float, Float, Float)</pre>
+            <p class="decl-doc">Apply a `ColorMatrix` to a straight RGBA pixel tuple in `[0, 1]`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn ColorMatrix::brightness(Float) -&gt; Self</pre>
+            <p class="decl-doc">Scale RGB brightness by `factor`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn ColorMatrix::contrast(Float) -&gt; Self</pre>
+            <p class="decl-doc">Scale RGB contrast about mid-gray `0.5`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn ColorMatrix::grayscale() -&gt; Self</pre>
+            <p class="decl-doc">Rec. 709 grayscale color matrix.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn ColorMatrix::identity() -&gt; Self</pre>
+            <p class="decl-doc">Identity 4x5 color matrix.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn ColorMatrix::invert() -&gt; Self</pre>
+            <p class="decl-doc">Invert RGB channels while preserving alpha.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn ColorMatrix::new(Array[Float]) -&gt; Self</pre>
+            <p class="decl-doc">Build a `ColorMatrix` from 20 row-major floats (4 rows of `[r, g, b, a, bias]`).</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn ColorMatrix::sepia() -&gt; Self</pre>
+            <p class="decl-doc">Warm sepia tone matrix.</p>
+          </article>
+          <article class="decl" data-kind="trait">
+            <span class="decl-kind" data-kind="trait">trait</span>
+            <pre class="decl-sig" data-nocheck>pub(open) trait CustomFilter {
+  fn apply(Self, @moongfx.Mask) -&gt; @moongfx.Mask
+}</pre>
+            <p class="decl-doc">Open filter extension contract for user-defined mask/effect stages.</p>
           </article>
         </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/gpu" id="pkg-gpu">
@@ -1210,7 +1468,7 @@
           </article>
         </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/laws" id="pkg-laws">
-          <div class="pkg-head"><span class="n">05</span><h2>moonbitstack/moongfx/laws</h2><span class="ct">4 items</span></div>
+          <div class="pkg-head"><span class="n">05</span><h2>moonbitstack/moongfx/laws</h2><span class="ct">12 items</span></div>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn atlas_shelf_fit(Int32, Int32, Int32) -&gt; Int32</pre>
@@ -1228,8 +1486,48 @@
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn evenodd_parity_toggle(Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Prove even-odd winding parity toggle always stays in `{0, 1}` and flips state.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn pdf_xref_monotonic(Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Prove PDF xref byte offset strictly advances for any non-empty object body.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn pixel_buffer_offset(Int32, Int32, Int32) -&gt; Int32</pre>
             <p class="decl-doc">Compute a verified RGBA pixel byte offset inside `[0, total_bytes]`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn porter_duff_over_alpha(Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Prove Porter-Duff SrcOver integer alpha stays in `[0, 255]` and never drops below `sa` or `da`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn premul_channel_bound(Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Prove premultiplied integer channel scaling keeps `channel &lt;= alpha`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn rects_disjoint_horiz(Int32, Int32, Int32) -&gt; Bool</pre>
+            <p class="decl-doc">Prove two horizontal shelf allocations separated by at least 1px padding never overlap.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn rects_disjoint_vert(Int32, Int32, Int32) -&gt; Bool</pre>
+            <p class="decl-doc">Prove two stacked shelves with `y2 &gt;= ay + ah` never overlap vertically.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn tile_index_bound(Int32, Int32, Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Prove a valid 2D tile coordinate maps strictly inside `[0, total)`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn tile_prefix_bound(Int32, Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Prove a tile prefix-sum slice `[offset, offset + count)` fits inside `total`.</p>
           </article>
         </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/mesh" id="pkg-mesh">
@@ -1237,16 +1535,142 @@
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn area(Array[@moongfx.Triangle]) -&gt; Float</pre>
-            <p class="decl-doc">Total signed/unsigned area of a triangle mesh.</p>
+            <p class="decl-doc">Total unsigned area of a triangle mesh.</p>
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn cdt(Array[@moonmath.Vec2], edges? : Array[(Int32, Int32)]) -&gt; Array[@moongfx.Triangle]</pre>
-            <p class="decl-doc">Triangulate `points` into `@moongfx.Triangle` using `moonmath/geom.delaunay`, enforcing optional constraint segments `edges`.</p>
+            <p class="decl-doc">Triangulate `points` into `@moongfx.Triangle` using `moonmath/geom.delaunay`, enforcing constraint segments `edges` via convex quad diagonal flips.</p>
+          </article>
+        </section>
+        <section class="pkg-sec" data-pkg="moonbitstack/moongfx/particle" id="pkg-particle">
+          <div class="pkg-head"><span class="n">07</span><h2>moonbitstack/moongfx/particle</h2><span class="ct">10 items</span></div>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub struct Gravity {
+  ax : Float
+  ay : Float
+}</pre>
+            <p class="decl-doc">Built-in constant acceleration affector (e.g. gravity).</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn Gravity::new(Float, Float) -&gt; Self</pre>
+          </article>
+          <article class="decl" data-kind="impl">
+            <span class="decl-kind" data-kind="impl">impl</span>
+            <pre class="decl-sig" data-nocheck>pub impl Affector for Gravity</pre>
+            <p class="decl-doc">Open force/affector extension contract for deterministic particle simulation.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub struct ParticleSystem {
+  px : Array[Float]
+  py : Array[Float]
+  vx : Array[Float]
+  vy : Array[Float]
+  age : Array[Float]
+  life : Array[Float]
+  mut rng : UInt32
+}</pre>
+            <p class="decl-doc">Structure-of-Arrays (SoA) deterministic 2D particle simulation.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn ParticleSystem::len(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Number of currently live particles.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn ParticleSystem::new(seed? : UInt32) -&gt; Self</pre>
+            <p class="decl-doc">Create an empty `ParticleSystem` seeded with an explicit PRNG state.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn ParticleSystem::next_f32(Self) -&gt; Float</pre>
+            <p class="decl-doc">Deterministic xorshift32 sample in `[0, 1)`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn ParticleSystem::spawn(Self, Float, Float, Float, Float, Float) -&gt; Unit</pre>
+            <p class="decl-doc">Spawn a single particle with explicit position, velocity, and lifetime.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn ParticleSystem::step(Self, Float, affectors? : Array[&amp;Affector]) -&gt; Unit</pre>
+            <p class="decl-doc">Advance all particles by explicit timestep `dt`, applying optional affectors and reaping expired ones.</p>
+          </article>
+          <article class="decl" data-kind="trait">
+            <span class="decl-kind" data-kind="trait">trait</span>
+            <pre class="decl-sig" data-nocheck>pub(open) trait Affector {
+  fn apply(Self, ParticleSystem, Float) -&gt; Unit
+}</pre>
+            <p class="decl-doc">Open force/affector extension contract for deterministic particle simulation.</p>
+          </article>
+        </section>
+        <section class="pkg-sec" data-pkg="moonbitstack/moongfx/pdf" id="pkg-pdf">
+          <div class="pkg-head"><span class="n">08</span><h2>moonbitstack/moongfx/pdf</h2><span class="ct">10 items</span></div>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub struct PdfDocument {
+  width : Float
+  height : Float
+  mut clip_depth : Int32
+  // private fields
+}</pre>
+            <p class="decl-doc">Pure-vector PDF 1.7 document backend with zero GPU dependency.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn PdfDocument::emit_path(Self, Array[@spec.PathOp], @moonrgba.Color?, @spec.Stroke?) -&gt; Unit</pre>
+            <p class="decl-doc">Emit a vector path using native PDF `m`, `l`, `q`-&gt;`c`, `c`, and `h` operators.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn PdfDocument::emit_text(Self, Float, Float, String, Float, @moonrgba.Color) -&gt; Unit</pre>
+            <p class="decl-doc">Emit a PDF Helvetica text run at top-down coordinates `(x, y)`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn PdfDocument::emit_triangles(Self, Array[@moongfx.Triangle], @moongfx.Paint) -&gt; Unit</pre>
+            <p class="decl-doc">Emit raw PDF path-and-fill operators for a single triangle mesh with `paint`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn PdfDocument::new(Float, Float) -&gt; Self</pre>
+            <p class="decl-doc">Create a new PDF document with page size `width x height` in points.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn PdfDocument::next_page(Self) -&gt; Unit</pre>
+            <p class="decl-doc">Start a new page by committing the current content stream.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn PdfDocument::to_pdf_string(Self) -&gt; String</pre>
+            <p class="decl-doc">Serialize the document to a valid ISO 32000-1 PDF 1.7 string with monotonic `xref` offsets.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub struct PdfSurfBackend {
+  vp : @spec.Viewport
+  doc : PdfDocument
+}</pre>
+            <p class="decl-doc">Pure-vector PDF `moonsurf` backend with zero GPU dependency.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn PdfSurfBackend::new(@spec.Viewport) -&gt; Self</pre>
+            <p class="decl-doc">Create a `PdfSurfBackend` matching a `moonsurf` `Viewport`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn PdfSurfBackend::to_pdf_string(Self) -&gt; String</pre>
+            <p class="decl-doc">Return the serialized ISO 32000-1 PDF 1.7 document string.</p>
           </article>
         </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/soft" id="pkg-soft">
-          <div class="pkg-head"><span class="n">07</span><h2>moonbitstack/moongfx/soft</h2><span class="ct">6 items</span></div>
+          <div class="pkg-head"><span class="n">09</span><h2>moonbitstack/moongfx/soft</h2><span class="ct">6 items</span></div>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub struct Surface {
@@ -1284,7 +1708,7 @@
           </article>
         </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/surf" id="pkg-surf">
-          <div class="pkg-head"><span class="n">08</span><h2>moonbitstack/moongfx/surf</h2><span class="ct">6 items</span></div>
+          <div class="pkg-head"><span class="n">10</span><h2>moonbitstack/moongfx/surf</h2><span class="ct">6 items</span></div>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub struct SoftSurfBackend {
@@ -1323,7 +1747,7 @@
           </article>
         </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/text" id="pkg-text">
-          <div class="pkg-head"><span class="n">09</span><h2>moonbitstack/moongfx/text</h2><span class="ct">13 items</span></div>
+          <div class="pkg-head"><span class="n">11</span><h2>moonbitstack/moongfx/text</h2><span class="ct">22 items</span></div>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn bidi_runs(StringView, base_dir? : @shape.Direction) -&gt; Array[@parley.BidiRun]</pre>
@@ -1331,8 +1755,18 @@
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn hit_rich(&amp;@moongfx.GlyphSource, Array[RichRun], Float) -&gt; (Int32, Int32)?</pre>
+            <p class="decl-doc">Hit-test a horizontal coordinate `px` inside a laid-out `RichRun` array, returning `(span_index, char_offset)` or `None` if empty.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn layout_bidi_paragraph(String, FontFace, Float, TextBox, base_dir? : @shape.Direction) -&gt; @parley.Paragraph</pre>
             <p class="decl-doc">Lay out a shaped bidirectional paragraph via `moonfont/parley`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn layout_rich(&amp;@moongfx.GlyphSource, Array[RichSpan]) -&gt; Array[RichRun]</pre>
+            <p class="decl-doc">Lay out multiple styled spans across a line with baseline alignment and width measurement.</p>
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
@@ -1343,6 +1777,21 @@
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub fn layout_text_bidi(&amp;@moongfx.GlyphSource, String, Float, TextBox, base_dir? : @shape.Direction) -&gt; Array[Line]</pre>
             <p class="decl-doc">Lay out `text` inside `box` with UAX #9 bidi run reordering.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn median3(Float, Float, Float) -&gt; Float</pre>
+            <p class="decl-doc">Compute the median of three distance channels (used to reconstruct MSDF edges).</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn sample_msdf(Float, Float, Float, threshold? : Float, smooth? : Float) -&gt; Float</pre>
+            <p class="decl-doc">Sample an MSDF RGB texel at normalized distance `threshold` with anti-aliased smoothing.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn sdf_from_mask(@moongfx.Mask, spread? : Float) -&gt; @moongfx.Mask</pre>
+            <p class="decl-doc">Build an 8-bit signed distance field mask from a binary/alpha glyph `Mask`. `spread` controls the distance range in pixels mapped to `[0, 255]`.</p>
           </article>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
@@ -1357,6 +1806,16 @@
   Right
 }</pre>
             <p class="decl-doc">Horizontal text alignment inside a layout box.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) enum Decoration {
+  None
+  Underline
+  WavyUnderline
+  Strikethrough
+}</pre>
+            <p class="decl-doc">Text decoration flags for rich paragraph spans.</p>
           </article>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>
@@ -1386,6 +1845,35 @@
           </article>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct RichRun {
+  text : String
+  x : Float
+  y : Float
+  width : Float
+  style : RichStyle
+}</pre>
+            <p class="decl-doc">A positioned run produced by `layout_rich`.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct RichSpan {
+  text : String
+  style : RichStyle
+}</pre>
+            <p class="decl-doc">A styled text run inside a rich paragraph.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct RichStyle {
+  size : Float
+  bold : Bool
+  italic : Bool
+  decoration : Decoration
+}</pre>
+            <p class="decl-doc">Styling attributes attached to a single span inside a `RichParagraph`.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
             <pre class="decl-sig" data-nocheck>pub(all) struct TextBox {
   width : Float
   line_height : Float
@@ -1408,8 +1896,38 @@
             <p class="decl-doc">Line-wrapping policy.</p>
           </article>
         </section>
+        <section class="pkg-sec" data-pkg="moonbitstack/moongfx/vector" id="pkg-vector">
+          <div class="pkg-head"><span class="n">12</span><h2>moonbitstack/moongfx/vector</h2><span class="ct">4 items</span></div>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn ease_cubic(Float, Float, Float, Float, Float) -&gt; Float</pre>
+            <p class="decl-doc">Evaluate a cubic bezier easing curve at normalized progress `u` in `[0, 1]`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn parse_svg_path(String) -&gt; @moongfx.Path</pre>
+            <p class="decl-doc">Parse an SVG path `d` attribute string into a `@moongfx.Path`. Supports `M/m`, `L/l`, `H/h`, `V/v`, `Q/q`, `C/c`, and `Z/z`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn sample_keyframes(Array[Keyframe], Float) -&gt; Float</pre>
+            <p class="decl-doc">Sample a sorted array of Lottie keyframes at frame time `t`.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub(all) struct Keyframe {
+  frame : Float
+  value : Float
+  out_x : Float
+  out_y : Float
+  in_x : Float
+  in_y : Float
+}</pre>
+            <p class="decl-doc">A scalar Lottie keyframe with normalized cubic-bezier easing handles.</p>
+          </article>
+        </section>
         <section class="pkg-sec" data-pkg="moonbitstack/moongfx/wgpu" id="pkg-wgpu">
-          <div class="pkg-head"><span class="n">10</span><h2>moonbitstack/moongfx/wgpu</h2><span class="ct">9 items</span></div>
+          <div class="pkg-head"><span class="n">13</span><h2>moonbitstack/moongfx/wgpu</h2><span class="ct">13 items</span></div>
           <article class="decl" data-kind="value">
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub let glyph_wgsl : String</pre>
@@ -1419,6 +1937,30 @@
             <span class="decl-kind" data-kind="value">value</span>
             <pre class="decl-sig" data-nocheck>pub let path_wgsl : String</pre>
             <p class="decl-doc">WGSL shader for solid and gradient-sampled 2D tessellated triangles.</p>
+          </article>
+          <article class="decl" data-kind="type">
+            <span class="decl-kind" data-kind="type">type</span>
+            <pre class="decl-sig" data-nocheck>pub struct TileGrid {
+  cols : Int32
+  rows : Int32
+  counts : Array[Int32]
+}</pre>
+            <p class="decl-doc">Tile grid binning dimensions for 16x16 compute vector rasterization.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn TileGrid::bin(Self, @moongfx.Bounds) -&gt; Unit</pre>
+            <p class="decl-doc">Increment every tile touched by `box`.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn TileGrid::new(Int32, Int32) -&gt; Self</pre>
+            <p class="decl-doc">Create a `TileGrid` covering a framebuffer of `width x height` pixels.</p>
+          </article>
+          <article class="decl" data-kind="value">
+            <span class="decl-kind" data-kind="value">value</span>
+            <pre class="decl-sig" data-nocheck>pub fn TileGrid::prefix_sum(Self) -&gt; (Array[Int32], Int32)</pre>
+            <p class="decl-doc">Compute exclusive prefix-sum offsets across all tiles and return `(offsets, total)`.</p>
           </article>
           <article class="decl" data-kind="type">
             <span class="decl-kind" data-kind="type">type</span>

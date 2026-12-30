@@ -1,0 +1,31 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moongfx/vector"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moongfx",
+}
+
+// Values
+pub fn ease_cubic(Float, Float, Float, Float, Float) -> Float
+
+pub fn parse_svg_path(String) -> @moongfx.Path
+
+pub fn sample_keyframes(Array[Keyframe], Float) -> Float
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct Keyframe {
+  frame : Float
+  value : Float
+  out_x : Float
+  out_y : Float
+  in_x : Float
+  in_y : Float
+}
+
+// Type aliases
+
+// Traits

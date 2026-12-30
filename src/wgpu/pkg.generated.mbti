@@ -18,6 +18,15 @@ pub let path_wgsl : String
 // Errors
 
 // Types and methods
+pub struct TileGrid {
+  cols : Int32
+  rows : Int32
+  counts : Array[Int32]
+}
+pub fn TileGrid::bin(Self, @moongfx.Bounds) -> Unit
+pub fn TileGrid::new(Int32, Int32) -> Self
+pub fn TileGrid::prefix_sum(Self) -> (Array[Int32], Int32)
+
 pub struct WgpuBackend {
   device : @moonwgpu.Device
   width : Int32

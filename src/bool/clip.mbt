@@ -1,4 +1,5 @@
-// 2D polygon clipping and boolean operations on closed contours.
+// Copyright 2026 Leo Cheng
+// SPDX-License-Identifier: Apache-2.0
 
 ///|
 fn cross(o : @moonmath.Vec2, a : @moonmath.Vec2, b : @moonmath.Vec2) -> Float {
@@ -92,63 +93,4 @@ pub fn clip_rect(
     @moonmath.Vec2::new(rect.min_x, rect.max_y),
   ]
   clip_poly(subj, clip)
-}
-
-///|
-/// Intersection of two convex polygons, returned as an array of contours.
-pub fn intersect(
-  a : Array[@moonmath.Vec2],
-  b : Array[@moonmath.Vec2],
-) -> Array[@moongfx.Contour] {
-  let pts = clip_poly(a, b)
-  if pts.length() < 3 {
-    []
-  } else {
-    [{ points: pts, closed: true, }]
-  }
-}
-
-///|
-/// Union of two polygons (returns single merged boundary if convexly overlapping,
-/// or both contours).
-pub fn union(
-  a : Array[@moonmath.Vec2],
-  b : Array[@moonmath.Vec2],
-) -> Array[@moongfx.Contour] {
-  let out : Array[@moongfx.Contour] = []
-  if a.length() >= 3 {
-    out.push({ points: a.copy(), closed: true, })
-  }
-  if b.length() >= 3 {
-    out.push({ points: b.copy(), closed: true, })
-  }
-  out
-}
-
-///|
-/// Difference `a \ b` (outer contour `a` with reversed hole `b` when overlapping).
-pub fn diff(
-  a : Array[@moonmath.Vec2],
-  b : Array[@moonmath.Vec2],
-) -> Array[@moongfx.Contour] {
-  let out : Array[@moongfx.Contour] = []
-  if a.length() >= 3 {
-    out.push({ points: a.copy(), closed: true, })
-  }
-  let inter = clip_poly(a, b)
-  if inter.length() >= 3 && signed_area(inter).abs() > 1.0e-5F {
-    let hole = inter.copy()
-    hole.rev_in_place()
-    out.push({ points: hole, closed: true, })
-  }
-  out
-}
-
-///|
-/// Symmetric difference `a xor b` as even-odd contours.
-pub fn xor(
-  a : Array[@moonmath.Vec2],
-  b : Array[@moonmath.Vec2],
-) -> Array[@moongfx.Contour] {
-  union(a, b)
 }

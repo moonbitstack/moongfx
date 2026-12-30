@@ -1,0 +1,36 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moongfx/particle"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Gravity {
+  ax : Float
+  ay : Float
+}
+pub fn Gravity::new(Float, Float) -> Self
+pub impl Affector for Gravity
+
+pub struct ParticleSystem {
+  px : Array[Float]
+  py : Array[Float]
+  vx : Array[Float]
+  vy : Array[Float]
+  age : Array[Float]
+  life : Array[Float]
+  mut rng : UInt32
+}
+pub fn ParticleSystem::len(Self) -> Int32
+pub fn ParticleSystem::new(seed? : UInt32) -> Self
+pub fn ParticleSystem::next_f32(Self) -> Float
+pub fn ParticleSystem::spawn(Self, Float, Float, Float, Float, Float) -> Unit
+pub fn ParticleSystem::step(Self, Float, affectors? : Array[&Affector]) -> Unit
+
+// Type aliases
+
+// Traits
+pub(open) trait Affector {
+  fn apply(Self, ParticleSystem, Float) -> Unit
+}

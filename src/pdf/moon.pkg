@@ -1,0 +1,10 @@
+import {
+  "moonbitstack/moongfx",
+  "moonbitstack/moonrgba",
+  "moonbitstack/moonsurf/lower",
+  "moonbitstack/moonsurf/spec",
+}
+
+import {
+  "moonbitstack/moonmath",
+} for "wbtest"

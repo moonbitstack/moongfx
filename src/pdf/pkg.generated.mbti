@@ -1,0 +1,40 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moongfx/pdf"
+
+import {
+  "moonbitstack/moongfx",
+  "moonbitstack/moonimage/raster",
+  "moonbitstack/moonrgba",
+  "moonbitstack/moonsurf/spec",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct PdfDocument {
+  width : Float
+  height : Float
+  mut clip_depth : Int32
+  // private fields
+}
+pub fn PdfDocument::emit_path(Self, Array[@spec.PathOp], @moonrgba.Color?, @spec.Stroke?) -> Unit
+pub fn PdfDocument::emit_text(Self, Float, Float, String, Float, @moonrgba.Color) -> Unit
+pub fn PdfDocument::emit_triangles(Self, Array[@moongfx.Triangle], @moongfx.Paint) -> Unit
+pub fn PdfDocument::new(Float, Float) -> Self
+pub fn PdfDocument::next_page(Self) -> Unit
+pub fn PdfDocument::to_pdf_string(Self) -> String
+pub impl @moongfx.Backend for PdfDocument
+
+pub struct PdfSurfBackend {
+  vp : @spec.Viewport
+  doc : PdfDocument
+}
+pub fn PdfSurfBackend::new(@spec.Viewport) -> Self
+pub fn PdfSurfBackend::to_pdf_string(Self) -> String
+pub impl @spec.Backend for PdfSurfBackend
+
+// Type aliases
+
+// Traits

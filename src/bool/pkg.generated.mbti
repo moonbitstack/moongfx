@@ -2,11 +2,14 @@
 package "moonbitstack/moongfx/bool"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moongfx",
   "moonbitstack/moonmath",
 }
 
 // Values
+pub fn boolean(Array[@moonmath.Vec2], Array[@moonmath.Vec2], BoolOp) -> Array[@moongfx.Contour]
+
 pub fn clip_poly(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -> Array[@moonmath.Vec2]
 
 pub fn clip_rect(Array[@moonmath.Vec2], @moongfx.Bounds) -> Array[@moonmath.Vec2]
@@ -17,6 +20,8 @@ pub fn intersect(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -> Array[@moongfx
 
 pub fn signed_area(Array[@moonmath.Vec2]) -> Float
 
+pub fn simplify(Array[@moonmath.Vec2], eps? : Float) -> Array[@moonmath.Vec2]
+
 pub fn union(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -> Array[@moongfx.Contour]
 
 pub fn xor(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -> Array[@moongfx.Contour]
@@ -24,6 +29,13 @@ pub fn xor(Array[@moonmath.Vec2], Array[@moonmath.Vec2]) -> Array[@moongfx.Conto
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BoolOp {
+  Union
+  Intersect
+  Diff
+  Xor
+}
 
 // Type aliases
 

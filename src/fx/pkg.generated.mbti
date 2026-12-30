@@ -2,20 +2,77 @@
 package "moonbitstack/moongfx/fx"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moongfx",
 }
 
 // Values
+pub fn blend_premul(BlendMode, (Float, Float, Float, Float), (Float, Float, Float, Float)) -> (Float, Float, Float, Float)
+
 pub fn box_blur(@moongfx.Mask, Int32) -> @moongfx.Mask
+
+pub fn dilate(@moongfx.Mask, Int32) -> @moongfx.Mask
 
 pub fn drop_shadow(@moongfx.Mask, Int32, Int32, Double) -> @moongfx.Mask
 
+pub fn erode(@moongfx.Mask, Int32) -> @moongfx.Mask
+
 pub fn gauss_blur(@moongfx.Mask, Double) -> @moongfx.Mask
+
+pub fn run_filters(@moongfx.Mask, Array[&CustomFilter]) -> @moongfx.Mask
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BlendMode {
+  Clear
+  Src
+  Dst
+  SrcOver
+  DstOver
+  SrcIn
+  DstIn
+  SrcOut
+  DstOut
+  SrcAtop
+  DstAtop
+  Xor
+  Plus
+  Multiply
+  Screen
+  Overlay
+  Darken
+  Lighten
+  ColorDodge
+  ColorBurn
+  HardLight
+  SoftLight
+  Difference
+  Exclusion
+  Hue
+  Saturation
+  Color
+  Luminosity
+  Modulate
+}
+
+#derive(@debug.Debug)
+pub struct ColorMatrix {
+  m : Array[Float]
+}
+pub fn ColorMatrix::apply(Self, Float, Float, Float, Float) -> (Float, Float, Float, Float)
+pub fn ColorMatrix::brightness(Float) -> Self
+pub fn ColorMatrix::contrast(Float) -> Self
+pub fn ColorMatrix::grayscale() -> Self
+pub fn ColorMatrix::identity() -> Self
+pub fn ColorMatrix::invert() -> Self
+pub fn ColorMatrix::new(Array[Float]) -> Self
+pub fn ColorMatrix::sepia() -> Self
 
 // Type aliases
 
 // Traits
+pub(open) trait CustomFilter {
+  fn apply(Self, @moongfx.Mask) -> @moongfx.Mask
+}
