@@ -2,234 +2,364 @@
 // SPDX-License-Identifier: Apache-2.0
 
 ///|
-fn is_num_char(c : Char) -> Bool {
-  (c >= '0' && c <= '9') ||
-  c == '.' ||
-  c == '-' ||
-  c == '+' ||
-  c == 'e' ||
-  c == 'E'
+/// A single parsed SVG vector shape with optional fill and stroke styling.
+pub(all) struct SvgShape {
+  path : @moongfx.Path
+  fill : (Float, Float, Float, Float)?
+  stroke : (Float, Float, Float, Float)?
+  stroke_width : Float
+  opacity : Float
+  transform : @moonmath.Affine2
 }
 
 ///|
-fn parse_float_slice(s : String) -> Float {
-  let chars = s.to_array()
-  let n = chars.length()
+/// A parsed static SVG scene containing its viewport dimensions and shapes.
+pub(all) struct SvgScene {
+  width : Float
+  height : Float
+  shapes : Array[SvgShape]
+}
+
+///|
+/// Number of shapes inside the SVG scene.
+pub fn SvgScene::shape_count(self : SvgScene) -> Int32 {
+  self.shapes.length()
+}
+
+///|
+/// Combined bounding box of all shapes in the scene, if non-empty.
+pub fn SvgScene::bounds(self : SvgScene) -> @moongfx.Bounds? {
+  let n = self.shapes.length()
   if n == 0 {
-    return 0.0F
+    return None
   }
-  let mut i = 0
-  let mut neg = false
-  if chars[i] == '-' {
-    neg = true
-    i += 1
-  } else if chars[i] == '+' {
-    i += 1
-  }
-  let mut val = 0.0
-  while i < n && chars[i] >= '0' && chars[i] <= '9' {
-    val = val * 10.0 + (chars[i].to_int() - 48).to_double()
-    i += 1
-  }
-  if i < n && chars[i] == '.' {
-    i += 1
-    let mut scale = 0.1
-    while i < n && chars[i] >= '0' && chars[i] <= '9' {
-      val += (chars[i].to_int() - 48).to_double() * scale
-      scale *= 0.1
-      i += 1
+  let b0 = self.shapes[0].path.bounds()
+  let mut min_x = b0.min_x
+  let mut min_y = b0.min_y
+  let mut max_x = b0.max_x
+  let mut max_y = b0.max_y
+  for i = 1; i < n; i = i + 1 {
+    let b = self.shapes[i].path.bounds()
+    if b.min_x < min_x {
+      min_x = b.min_x
+    }
+    if b.min_y < min_y {
+      min_y = b.min_y
+    }
+    if b.max_x > max_x {
+      max_x = b.max_x
+    }
+    if b.max_y > max_y {
+      max_y = b.max_y
     }
   }
-  if i < n && (chars[i] == 'e' || chars[i] == 'E') {
-    i += 1
-    let mut eneg = false
-    if i < n && chars[i] == '-' {
-      eneg = true
-      i += 1
-    } else if i < n && chars[i] == '+' {
-      i += 1
-    }
-    let mut exp = 0
-    while i < n && chars[i] >= '0' && chars[i] <= '9' {
-      exp = exp * 10 + (chars[i].to_int() - 48)
-      i += 1
-    }
-    let mut pow = 1.0
-    for _ in 0..<exp {
-      pow *= 10.0
-    }
-    val = if eneg { val / pow } else { val * pow }
-  }
-  Float::from_double(if neg { -val } else { val })
+  Some({ min_x, min_y, max_x, max_y, })
 }
 
 ///|
-/// Parse an SVG path `d` attribute string into a `@moongfx.Path`.
-/// Supports `M/m`, `L/l`, `H/h`, `V/v`, `Q/q`, `C/c`, and `Z/z`.
-pub fn parse_svg_path(d : String) -> @moongfx.Path {
-  let chars = d.to_array()
-  let n = chars.length()
-  let b = @moongfx.Path::builder()
-  let mut i = 0
-  let mut cmd = ' '
-  let mut cx = 0.0F
-  let mut cy = 0.0F
-  let mut sx = 0.0F
-  let mut sy = 0.0F
-  let skip_ws = fn() {
-    while i < n &&
-          (
-            chars[i] == ' ' ||
-            chars[i] == ',' ||
-            chars[i] == '\t' ||
-            chars[i] == '\n' ||
-            chars[i] == '\r'
-          ) {
-      i += 1
-    }
-  }
-  let read_num = fn() -> Float? {
-    skip_ws()
-    if i >= n || !is_num_char(chars[i]) {
-      return None
-    }
-    let sb = StringBuilder()
-    let mut seen_dot = false
-    let mut seen_exp = false
-    let start = i
-    while i < n {
-      let ch = chars[i]
-      if ch >= '0' && ch <= '9' {
-        sb.write_char(ch)
-        i += 1
-      } else if ch == '.' && !seen_dot && !seen_exp {
-        seen_dot = true
-        sb.write_char(ch)
-        i += 1
-      } else if (ch == '-' || ch == '+') &&
-        (i == start || chars[i - 1] == 'e' || chars[i - 1] == 'E') {
-        sb.write_char(ch)
-        i += 1
-      } else if (ch == 'e' || ch == 'E') && !seen_exp {
-        seen_exp = true
-        sb.write_char(ch)
-        i += 1
+/// Gradient stop definition parsed from `<stop>` inside `<defs>`.
+pub(all) struct SvgStop {
+  offset : Float
+  color : (Float, Float, Float, Float)
+}
+
+///|
+/// Linear or radial gradient definition parsed from SVG `<defs>`.
+pub(all) struct SvgGradient {
+  id : String
+  radial : Bool
+  stops : Array[SvgStop]
+}
+
+///|
+/// Clip path definition parsed from `<clipPath>`.
+pub(all) struct SvgClip {
+  id : String
+  paths : Array[@moongfx.Path]
+}
+
+///|
+/// Text element parsed from `<text>`.
+pub(all) struct SvgText {
+  x : Float
+  y : Float
+  text : String
+  fill : (Float, Float, Float, Float)?
+  font_size : Float
+  transform : @moonmath.Affine2
+}
+
+///|
+/// Full SVG 2.0 static document containing shapes, gradients, clip paths, and text.
+pub(all) struct SvgDoc {
+  width : Float
+  height : Float
+  shapes : Array[SvgShape]
+  gradients : Array[SvgGradient]
+  clips : Array[SvgClip]
+  texts : Array[SvgText]
+}
+
+///|
+/// Project an `SvgDoc` down to its geometry-only `SvgScene`.
+pub fn SvgDoc::to_scene(self : SvgDoc) -> SvgScene {
+  { width: self.width, height: self.height, shapes: self.shapes, }
+}
+
+///|
+fn build_shape_path(name : String, raw : String) -> @moongfx.Path? {
+  match name {
+    "path" => extract_attr(raw, "d").map(parse_svg_path)
+    "rect" => {
+      let x = attr_f32(raw, "x", 0.0F)
+      let y = attr_f32(raw, "y", 0.0F)
+      let w = attr_f32(raw, "width", 0.0F)
+      let h = attr_f32(raw, "height", 0.0F)
+      let rx = attr_f32(raw, "rx", 0.0F)
+      let bounds : @moongfx.Bounds = {
+        min_x: x,
+        min_y: y,
+        max_x: x + w,
+        max_y: y + h,
+      }
+      if rx > 0.0F {
+        Some(
+          @moongfx.Path::builder()
+          .rounded_rect(bounds, @moongfx.Corners::same(rx))
+          .build(),
+        )
       } else {
-        break
+        Some(@moongfx.Path::builder().rect(bounds).build())
       }
     }
-    Some(parse_float_slice(sb.to_string()))
+    "circle" => {
+      let cx = attr_f32(raw, "cx", 0.0F)
+      let cy = attr_f32(raw, "cy", 0.0F)
+      let r = attr_f32(raw, "r", 0.0F)
+      Some(
+        @moongfx.Path::builder().circle(@moonmath.Vec2::new(cx, cy), r).build(),
+      )
+    }
+    "ellipse" => {
+      let cx = attr_f32(raw, "cx", 0.0F)
+      let cy = attr_f32(raw, "cy", 0.0F)
+      let rx = attr_f32(raw, "rx", 0.0F)
+      let ry = attr_f32(raw, "ry", 0.0F)
+      Some(
+        @moongfx.Path::builder()
+        .ellipse(@moonmath.Vec2::new(cx, cy), rx, ry)
+        .build(),
+      )
+    }
+    "line" => {
+      let x1 = attr_f32(raw, "x1", 0.0F)
+      let y1 = attr_f32(raw, "y1", 0.0F)
+      let x2 = attr_f32(raw, "x2", 0.0F)
+      let y2 = attr_f32(raw, "y2", 0.0F)
+      Some(
+        @moongfx.Path::builder()
+        .move_to(@moonmath.Vec2::new(x1, y1))
+        .line_to(@moonmath.Vec2::new(x2, y2))
+        .build(),
+      )
+    }
+    "polyline" | "polygon" =>
+      match extract_attr(raw, "points") {
+        Some(ps) => {
+          let nums = parse_nums(ps)
+          let pts : Array[@moonmath.Vec2] = []
+          let mut j = 0
+          while j + 1 < nums.length() {
+            pts.push(@moonmath.Vec2::new(nums[j], nums[j + 1]))
+            j += 2
+          }
+          if pts.length() >= 2 {
+            Some(
+              @moongfx.Path::builder()
+              .polyline(pts, closed=name == "polygon")
+              .build(),
+            )
+          } else {
+            None
+          }
+        }
+        None => None
+      }
+    _ => None
   }
+}
+
+///|
+/// Parse a static SVG 2.0 document including shapes, `<g>` transforms,
+/// `<linearGradient>`/`<radialGradient>`, `<clipPath>`, and `<text>`.
+pub fn parse_svg_doc(src : String) -> SvgDoc {
+  let chars = src.to_array()
+  let n = chars.length()
+  let shapes : Array[SvgShape] = []
+  let gradients : Array[SvgGradient] = []
+  let clips : Array[SvgClip] = []
+  let texts : Array[SvgText] = []
+  let stack : Array[@moonmath.Affine2] = [@moonmath.Affine2::identity()]
+  let mut width = 100.0F
+  let mut height = 100.0F
+  let mut in_clip : SvgClip? = None
+  let mut in_grad : SvgGradient? = None
+  let mut i = 0
   while i < n {
-    skip_ws()
+    while i < n && chars[i] != '<' {
+      i += 1
+    }
     if i >= n {
       break
     }
-    let ch = chars[i]
-    if (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') {
-      cmd = ch
+    let sb = StringBuilder()
+    i += 1
+    while i < n && chars[i] != '>' {
+      sb.write_char(chars[i])
       i += 1
     }
-    match cmd {
-      'M' | 'm' =>
-        match (read_num(), read_num()) {
-          (Some(x), Some(y)) => {
-            let nx = if cmd == 'm' { cx + x } else { x }
-            let ny = if cmd == 'm' { cy + y } else { y }
-            ignore(b.move_to(@moonmath.Vec2::new(nx, ny)))
-            cx = nx
-            cy = ny
-            sx = nx
-            sy = ny
-            cmd = if cmd == 'm' { 'l' } else { 'L' }
-          }
-          _ => break
+    if i < n {
+      i += 1
+    }
+    let raw = trim_ws(sb.to_string())
+    if raw == "" || raw.has_prefix("?") || raw.has_prefix("!") {
+      continue
+    }
+    if raw.has_prefix("/") {
+      let closing = tag_name(raw[1:].to_owned())
+      if closing == "g" && stack.length() > 1 {
+        ignore(stack.pop())
+      } else if closing == "clipPath" {
+        if in_clip is Some(c) {
+          clips.push(c)
+          in_clip = None
         }
-      'L' | 'l' =>
-        match (read_num(), read_num()) {
-          (Some(x), Some(y)) => {
-            let nx = if cmd == 'l' { cx + x } else { x }
-            let ny = if cmd == 'l' { cy + y } else { y }
-            ignore(b.line_to(@moonmath.Vec2::new(nx, ny)))
-            cx = nx
-            cy = ny
-          }
-          _ => break
+      } else if closing == "linearGradient" || closing == "radialGradient" {
+        if in_grad is Some(g) {
+          gradients.push(g)
+          in_grad = None
         }
-      'H' | 'h' =>
-        match read_num() {
-          Some(x) => {
-            let nx = if cmd == 'h' { cx + x } else { x }
-            ignore(b.line_to(@moonmath.Vec2::new(nx, cy)))
-            cx = nx
-          }
-          None => break
-        }
-      'V' | 'v' =>
-        match read_num() {
-          Some(y) => {
-            let ny = if cmd == 'v' { cy + y } else { y }
-            ignore(b.line_to(@moonmath.Vec2::new(cx, ny)))
-            cy = ny
-          }
-          None => break
-        }
-      'Q' | 'q' =>
-        match (read_num(), read_num(), read_num(), read_num()) {
-          (Some(x1), Some(y1), Some(x), Some(y)) => {
-            let rel = cmd == 'q'
-            let c1x = if rel { cx + x1 } else { x1 }
-            let c1y = if rel { cy + y1 } else { y1 }
-            let nx = if rel { cx + x } else { x }
-            let ny = if rel { cy + y } else { y }
-            ignore(
-              b.quad_to(
-                @moonmath.Vec2::new(c1x, c1y),
-                @moonmath.Vec2::new(nx, ny),
-              ),
-            )
-            cx = nx
-            cy = ny
-          }
-          _ => break
-        }
-      'C' | 'c' =>
-        match
-          (
-            read_num(),
-            read_num(),
-            read_num(),
-            read_num(),
-            read_num(),
-            read_num(),
-          ) {
-          (Some(x1), Some(y1), Some(x2), Some(y2), Some(x), Some(y)) => {
-            let rel = cmd == 'c'
-            let c1x = if rel { cx + x1 } else { x1 }
-            let c1y = if rel { cy + y1 } else { y1 }
-            let c2x = if rel { cx + x2 } else { x2 }
-            let c2y = if rel { cy + y2 } else { y2 }
-            let nx = if rel { cx + x } else { x }
-            let ny = if rel { cy + y } else { y }
-            ignore(
-              b.cubic_to(
-                @moonmath.Vec2::new(c1x, c1y),
-                @moonmath.Vec2::new(c2x, c2y),
-                @moonmath.Vec2::new(nx, ny),
-              ),
-            )
-            cx = nx
-            cy = ny
-          }
-          _ => break
-        }
-      'Z' | 'z' => {
-        ignore(b.close())
-        cx = sx
-        cy = sy
       }
-      _ => i += 1
+      continue
+    }
+    let name = tag_name(raw)
+    let top = stack[stack.length() - 1]
+    match name {
+      "svg" => {
+        if extract_attr(raw, "viewBox") is Some(vb) {
+          let nums = parse_nums(vb)
+          if nums.length() == 4 {
+            width = nums[2]
+            height = nums[3]
+          }
+        }
+        if extract_attr(raw, "width") is Some(w) {
+          width = parse_float_slice(w)
+        }
+        if extract_attr(raw, "height") is Some(h) {
+          height = parse_float_slice(h)
+        }
+      }
+      "g" => {
+        let xf = match extract_attr(raw, "transform") {
+          Some(tr) => top * parse_transform(tr)
+          None => top
+        }
+        if !raw.has_suffix("/") {
+          stack.push(xf)
+        }
+      }
+      "linearGradient" | "radialGradient" => {
+        let id = extract_attr(raw, "id").unwrap_or("")
+        let g : SvgGradient = {
+          id,
+          radial: name == "radialGradient",
+          stops: [],
+        }
+        if raw.has_suffix("/") {
+          gradients.push(g)
+        } else {
+          in_grad = Some(g)
+        }
+      }
+      "stop" =>
+        if in_grad is Some(g) {
+          let offset = attr_f32(raw, "offset", 0.0F)
+          let color = match extract_attr(raw, "stop-color") {
+            Some(v) => parse_svg_color(v).unwrap_or((0.0F, 0.0F, 0.0F, 1.0F))
+            None => (0.0F, 0.0F, 0.0F, 1.0F)
+          }
+          g.stops.push({ offset, color, })
+        }
+      "clipPath" => {
+        let id = extract_attr(raw, "id").unwrap_or("")
+        if !raw.has_suffix("/") {
+          in_clip = Some({ id, paths: [], })
+        }
+      }
+      "text" => {
+        let x = attr_f32(raw, "x", 0.0F)
+        let y = attr_f32(raw, "y", 0.0F)
+        let font_size = attr_f32(raw, "font-size", 16.0F)
+        let fill = match extract_attr(raw, "fill") {
+          Some(v) => parse_svg_color(v)
+          None => Some((0.0F, 0.0F, 0.0F, 1.0F))
+        }
+        let xf = match extract_attr(raw, "transform") {
+          Some(tr) => top * parse_transform(tr)
+          None => top
+        }
+        let txt = StringBuilder()
+        while i < n && chars[i] != '<' {
+          txt.write_char(chars[i])
+          i += 1
+        }
+        texts.push({
+          x,
+          y,
+          text: trim_ws(txt.to_string()),
+          fill,
+          font_size,
+          transform: xf,
+        })
+      }
+      _ =>
+        if build_shape_path(name, raw) is Some(path) {
+          match in_clip {
+            Some(c) => c.paths.push(path)
+            None => {
+              let xf = match extract_attr(raw, "transform") {
+                Some(tr) => top * parse_transform(tr)
+                None => top
+              }
+              let fill = match extract_attr(raw, "fill") {
+                Some(v) => parse_svg_color(v)
+                None => Some((0.0F, 0.0F, 0.0F, 1.0F))
+              }
+              let stroke = match extract_attr(raw, "stroke") {
+                Some(v) => parse_svg_color(v)
+                None => None
+              }
+              let stroke_width = attr_f32(raw, "stroke-width", 1.0F)
+              let opacity = attr_f32(raw, "opacity", 1.0F)
+              shapes.push({
+                path,
+                fill,
+                stroke,
+                stroke_width,
+                opacity,
+                transform: xf,
+              })
+            }
+          }
+        }
     }
   }
-  b.build()
+  { width, height, shapes, gradients, clips, texts, }
+}
+
+///|
+/// Parse a static SVG document subset without filesystem I/O.
+pub fn parse_svg(src : String) -> SvgScene {
+  parse_svg_doc(src).to_scene()
 }

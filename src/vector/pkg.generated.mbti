@@ -10,7 +10,11 @@ import {
 // Values
 pub fn ease_cubic(Float, Float, Float, Float, Float) -> Float
 
+pub fn parse_lottie(String) -> LottieAnim?
+
 pub fn parse_svg(String) -> SvgScene
+
+pub fn parse_svg_doc(String) -> SvgDoc
 
 pub fn parse_svg_path(String) -> @moongfx.Path
 
@@ -41,6 +45,16 @@ pub(all) struct LayerState {
   trim_end : Float
 }
 
+pub(all) struct LottieAnim {
+  width : Float
+  height : Float
+  fps : Float
+  in_point : Float
+  out_point : Float
+  layers : Array[LottieLayer]
+}
+pub fn LottieAnim::to_player(Self) -> Player
+
 pub(all) struct LottieLayer {
   tx : Array[Keyframe]
   ty : Array[Keyframe]
@@ -57,15 +71,42 @@ pub struct Player {
   layers : Array[LottieLayer]
 }
 pub fn Player::advance(Self, Float) -> Unit
+pub fn Player::frame(Self) -> Float
 pub fn Player::new(Float, Float, Array[LottieLayer]) -> Self
+pub fn Player::progress(Self) -> Float
+pub fn Player::reset(Self) -> Unit
 pub fn Player::sample(Self) -> Array[LayerState]
+pub fn Player::sample_at(Self, Float) -> Array[LayerState]
 pub fn Player::seek(Self, Float) -> Unit
+pub fn Player::trim_path(Self, Array[@moonmath.Vec2], Int32) -> Array[@moonmath.Vec2]
+
+pub(all) struct SvgClip {
+  id : String
+  paths : Array[@moongfx.Path]
+}
+
+pub(all) struct SvgDoc {
+  width : Float
+  height : Float
+  shapes : Array[SvgShape]
+  gradients : Array[SvgGradient]
+  clips : Array[SvgClip]
+  texts : Array[SvgText]
+}
+pub fn SvgDoc::to_scene(Self) -> SvgScene
+
+pub(all) struct SvgGradient {
+  id : String
+  radial : Bool
+  stops : Array[SvgStop]
+}
 
 pub(all) struct SvgScene {
   width : Float
   height : Float
   shapes : Array[SvgShape]
 }
+pub fn SvgScene::bounds(Self) -> @moongfx.Bounds?
 pub fn SvgScene::shape_count(Self) -> Int32
 
 pub(all) struct SvgShape {
@@ -74,6 +115,20 @@ pub(all) struct SvgShape {
   stroke : (Float, Float, Float, Float)?
   stroke_width : Float
   opacity : Float
+  transform : @moonmath.Affine2
+}
+
+pub(all) struct SvgStop {
+  offset : Float
+  color : (Float, Float, Float, Float)
+}
+
+pub(all) struct SvgText {
+  x : Float
+  y : Float
+  text : String
+  fill : (Float, Float, Float, Float)?
+  font_size : Float
   transform : @moonmath.Affine2
 }
 

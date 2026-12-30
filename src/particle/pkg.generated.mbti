@@ -4,11 +4,32 @@ package "moonbitstack/moongfx/particle"
 // Values
 pub fn sample_color((Float, Float, Float, Float), (Float, Float, Float, Float), Float) -> (Float, Float, Float, Float)
 
+pub fn sample_color_oklab((Float, Float, Float, Float), (Float, Float, Float, Float), Float) -> (Float, Float, Float, Float)
+
 pub fn sample_size(Float, Float, Float) -> Float
 
 // Errors
 
 // Types and methods
+pub struct ColorRamp {
+  stops : Array[ColorStop]
+}
+pub fn ColorRamp::new(Array[ColorStop]) -> Self
+pub fn ColorRamp::sample_oklab(Self, Float) -> (Float, Float, Float, Float)
+pub fn ColorRamp::two((Float, Float, Float, Float), (Float, Float, Float, Float)) -> Self
+
+pub(all) struct ColorStop {
+  t : Float
+  color : (Float, Float, Float, Float)
+}
+
+pub struct CurlNoise {
+  freq : Float
+  strength : Float
+}
+pub fn CurlNoise::new(Float, Float) -> Self
+pub impl Affector for CurlNoise
+
 pub struct Drag {
   factor : Float
 }
@@ -22,8 +43,10 @@ pub struct Emitter {
   life : Float
   mut accum : Float
 }
+pub fn Emitter::burst(Self, ParticleSystem, Int32) -> Int32
 pub fn Emitter::emit(Self, ParticleSystem, Float) -> Int32
 pub fn Emitter::new(EmitterShape, Float, Float, Float) -> Self
+pub fn Emitter::reset(Self) -> Unit
 
 pub(all) enum EmitterShape {
   Point(Float, Float)
@@ -48,21 +71,30 @@ pub struct ParticleSystem {
   life : Array[Float]
   mut rng : UInt32
 }
+pub fn ParticleSystem::age_ratio(Self, Int32) -> Float
+pub fn ParticleSystem::bounds(Self) -> (Float, Float, Float, Float)?
+pub fn ParticleSystem::clear(Self) -> Unit
 pub fn ParticleSystem::len(Self) -> Int32
 pub fn ParticleSystem::new(seed? : UInt32) -> Self
 pub fn ParticleSystem::next_f32(Self) -> Float
 pub fn ParticleSystem::spawn(Self, Float, Float, Float, Float, Float) -> Unit
 pub fn ParticleSystem::step(Self, Float, affectors? : Array[&Affector]) -> Unit
+pub fn ParticleSystem::step_n(Self, Float, Int32, affectors? : Array[&Affector]) -> Unit
+pub fn ParticleSystem::with_capacity(Int32, seed? : UInt32) -> Self
 
 pub struct Trail {
   max_age : Float
   points : Array[TrailPoint]
 }
+pub fn Trail::clear(Self) -> Unit
 pub fn Trail::len(Self) -> Int32
+pub fn Trail::length_world(Self) -> Float
 pub fn Trail::new(Float) -> Self
 pub fn Trail::push(Self, Float, Float, Float) -> Unit
+pub fn Trail::sample_uv(Self) -> Array[(TrailVertex, Float)]
 pub fn Trail::step(Self, Float) -> Unit
 pub fn Trail::strip(Self) -> Array[TrailVertex]
+pub fn Trail::trim_to(Self, Int32) -> Unit
 
 pub(all) struct TrailPoint {
   x : Float

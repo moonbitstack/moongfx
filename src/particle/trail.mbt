@@ -40,9 +40,52 @@ pub fn Trail::len(self : Trail) -> Int32 {
 }
 
 ///|
+/// Remove all control points from the trail.
+pub fn Trail::clear(self : Trail) -> Unit {
+  self.points.clear()
+}
+
+///|
 /// Append a new ribbon sample point.
 pub fn Trail::push(self : Trail, x : Float, y : Float, width : Float) -> Unit {
   self.points.push({ x, y, width, age: 0.0F, })
+}
+
+///|
+/// Keep at most the `max_points` newest ribbon samples.
+pub fn Trail::trim_to(self : Trail, max_points : Int32) -> Unit {
+  if max_points <= 0 {
+    self.points.clear()
+    return
+  }
+  let drop = self.points.length() - max_points
+  if drop <= 0 {
+    return
+  }
+  let kept : Array[TrailPoint] = []
+  for i = drop; i < self.points.length(); i = i + 1 {
+    kept.push(self.points[i])
+  }
+  self.points.clear()
+  for p in kept {
+    self.points.push(p)
+  }
+}
+
+///|
+/// Total world-space arc length of the live trail polyline.
+pub fn Trail::length_world(self : Trail) -> Float {
+  let n = self.points.length()
+  if n < 2 {
+    return 0.0F
+  }
+  let mut total = 0.0F
+  for i = 0; i < n - 1; i = i + 1 {
+    let dx = self.points[i + 1].x - self.points[i].x
+    let dy = self.points[i + 1].y - self.points[i].y
+    total += (dx * dx + dy * dy).sqrt()
+  }
+  total
 }
 
 ///|
@@ -108,6 +151,22 @@ pub fn Trail::strip(self : Trail) -> Array[TrailVertex] {
       ry: p.y - ny * half,
       alpha: fade,
     })
+  }
+  out
+}
+
+///|
+/// Build ribbon vertices paired with normalized arc-length coordinate `u` in `[0, 1]`.
+pub fn Trail::sample_uv(self : Trail) -> Array[(TrailVertex, Float)] {
+  let verts = self.strip()
+  let n = verts.length()
+  if n < 2 {
+    return []
+  }
+  let denom = Float::from_int(n - 1)
+  let out : Array[(TrailVertex, Float)] = []
+  for i = 0; i < n; i = i + 1 {
+    out.push((verts[i], Float::from_int(i) / denom))
   }
   out
 }
