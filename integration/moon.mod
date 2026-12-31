@@ -9,10 +9,10 @@ description = "Reference-image conformance for moongfx: the software backend aga
 source = "src"
 
 import {
-  "moonbitstack/moongfx@0.2.0",
+  "moonbitstack/moongfx@0.4.2",
   "moonbitlang/x@0.5.9",
-  "moonbitstack/moonfont@0.2.0",
-  "moonbitstack/moonmath@0.4.0",
-  "moonbitstack/moonrgba@0.2.3",
-  "moonbitstack/moonimage@0.3.0",
+  "moonbitstack/moonfont@0.5.0",
+  "moonbitstack/moonmath@0.6.2",
+  "moonbitstack/moonrgba@0.4.0",
+  "moonbitstack/moonimage@0.5.2",
 }
